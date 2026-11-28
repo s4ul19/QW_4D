@@ -84,8 +84,9 @@ construct the complete quantum walk in stages. The first four stages
 identify what is present before a coin has been selected; the next three
 read every coin through the same geometric lens and ask how each
 one breaks (or keeps) the exact solvability of the rectangle; the final
-main chapter synthesizes a complete analytical and physical theory of why
-the rectangular Grover walk is integrable.
+two main chapters focus exclusively on the rectangular Grover walk, first
+establishing why it is integrable and then building a physical picture of
+how integrability is gradually lost.
 \begin{center}\small
 \begin{tabularx}{\textwidth}{@{}lYY@{}}\toprule
 Stage & Question & Ingredients fixed so far\\\midrule
@@ -104,7 +105,9 @@ Stage & Question & Ingredients fixed so far\\\midrule
 7. Mechanisms & By which route does each coin leave exact solvability?
 & The demonstrated reduction families and the coins placed among them\\
 8. Grover integrability & Why is the rectangular Grover walk integrable, and what are its physical integrals and modes?
-& Method of images, local commuting observables, acoustic wave equation, and plaquette caging\\\bottomrule
+& Method of images, local commuting observables, acoustic wave equation, and plaquette caging\\
+9. Breaking Grover & How does a single continuous perturbation destroy Grover integrability and produce Wigner--Dyson statistics?
+& Dipole-current deflection, breaking one versus both charges, mode-network percolation, cage melting, and level repulsion\\\bottomrule
 \end{tabularx}
 \end{center}
 
@@ -3104,7 +3107,7 @@ diffraction at the edges and zero vertex scattering at the four corners
 \end{scope}
 
 % Panel (b): Plaquette, wall half-plaquette, and corner trap
-\begin{scope}[shift={(7.6,0)}]
+\begin{scope}[shift={(8.1,0)}]
 \draw[thick,ink] (0,0) rectangle (5.2,4.0);
 % Grid dots 4x3
 \foreach \ix in {0.65,1.95,3.25,4.55}{
@@ -3130,13 +3133,13 @@ diffraction at the edges and zero vertex scattering at the four corners
 \fill[ink] (4.55,0.65) circle (2.2pt);
 \draw[->,thick,ink] (4.55,0.65) -- ++(0.42,0);
 \draw[->,thick,ink] (4.55,0.65) -- ++(0,0.42);
-\node[accent,font=\scriptsize] at (3.9,0.28) {wall trap (\(+1\))};
+\node[accent,font=\scriptsize] at (3.9,0.26) {wall trap (\(+1\))};
 
 % Corner quarter-plaquette at (0.65,0.65)
 \fill[accent] (0.65,0.65) circle (2.6pt);
 \draw[->,very thick,accent] (0.65,0.65) -- ++(0.48,0);
 \draw[->,very thick,accent] (0.65,0.65) -- ++(0,0.48);
-\node[accent,font=\scriptsize,align=left] at (1.35,0.32) {corner trap (\(+1\))};
+\node[accent,font=\scriptsize,align=left] at (1.35,0.26) {corner trap (\(+1\))};
 \node[font=\bfseries\small] at (2.6,4.65) {(b) Compactly localized flat-band cages};
 \end{scope}
 \end{tikzpicture}
@@ -3456,6 +3459,8 @@ which is why an arbitrary numerical eigenbasis inside \(\lambda=\pm1\) mixes
 extended superpositions (\(\mathrm{IPR}\sim N^{-1}\)) with localized corner
 and plaquette cages (\(\mathrm{IPR}\) up to \(O(1)\)).
 
+\clearpage
+
 \begin{lesson}{Summary: why the rectangular Grover billiard is integrable}
 Maximal ray splitting in the Grover coin is coherent Huygens scattering
 through the isotropic monopole \(\ket s\), with zero transverse coupling
@@ -3467,6 +3472,964 @@ explicit nearest-neighbor commuting integrals of motion \(\mathcal I_x\) and
 \(\mathcal I_y\) that resolve the full dynamics into a separable lattice
 acoustic wave equation on \(\HH_{\mathrm{disp}}\) and compactly localized
 destructive-interference plaquette cages on \(\HH_{\mathrm{flat}}\).
+\end{lesson}
+
+\begin{lesson}{Complete set of commuting integrals of motion}
+On \(\HH=\HH_x\otimes\HH_y\otimes\mathbb C^4\):
+\begin{align*}
+\mathcal I_x&=\frac12(\tau_x+\tau_x^\dagger)\otimes\Id_y\otimes\Id_4
++\frac12\big(\ket1\bra1+\ket{N_x}\bra{N_x}\big)\otimes\Id_y\otimes\sigma_x,\\
+\mathcal I_y&=\frac12\Id_x\otimes(\tau_y+\tau_y^\dagger)\otimes\Id_4
++\frac12\Id_x\otimes\big(\ket1\bra1+\ket{N_y}\bra{N_y}\big)\otimes\sigma_y,
+\end{align*}
+with \([\mathcal I_x,\mathcal I_y]=[\mathcal I_x,U_G]=[\mathcal I_y,U_G]=0\).
+The complete commuting set generating a \(4N_xN_y\)-dimensional maximal
+abelian subalgebra is
+\[
+\Big\{\mathcal I_x,\;\mathcal I_y,\;\frac{U_G+U_G^\dagger}{2},\;
+\frac{U_G-U_G^\dagger}{2i}\Big\}.
+\]
+\end{lesson}
+
+\begin{lesson}{Wave equation and analytical eigenvalues of the Floquet operator}
+On the entire Hilbert space \(\HH\), \(U_G\) and \((\mathcal I_x,\mathcal I_y)\)
+obey the exact polynomial and dispersive wave equations
+(Eqs.~\eqref{eq:globalcayley}--\eqref{eq:acousticwave}):
+\begin{align*}
+(U_G^2-\Id)\Big[U_G^2+(\mathcal I_x+\mathcal I_y)\,U_G+\Id\Big]&=0,\\
+\frac{\ket{\psi_{n+1}}+\ket{\psi_{n-1}}}{2}
+&=-\frac12(\mathcal I_x+\mathcal I_y)\ket{\psi_n}
+\qquad(\ket{\psi_n}\in\HH_{\mathrm{disp}}).
+\end{align*}
+\textbf{Dispersive bands} (\((m,n)\neq(0,0),\ 0\le m<N_x,\ 0\le n<N_y\)):
+\[
+\lambda_{mn}^\pm=e^{\pm i\varphi_{mn}},\qquad
+\cos\varphi_{mn}=-\frac12\left(\cos\frac{\pi m}{N_x}+\cos\frac{\pi n}{N_y}\right).
+\]
+\textbf{Flat bands:}
+\[
+\lambda=+1\ \ \big(n(+1)=N+N_x+N_y\big),\qquad
+\lambda=-1\ \ \big(n(-1)=N-N_x-N_y+2\big).
+\]
+\end{lesson}
+
+
+\chapter{Gradual integrability breaking in the rectangular Grover walk: a physical picture}
+\label{ch:groverbreaking}
+
+Chapter~\ref{ch:groverintegrability} explained why the unperturbed Grover
+walk in a rectangle is integrable: local scattering communicates solely
+through the isotropic scalar pressure \(\ket s\) without rotating the
+dipole currents \((\ket{h_-},\ket{v_-})\), both orthogonal walls act as
+transparent optical mirrors that unfold the billiard onto a torus, two
+independent spatial charges \(\mathcal I_x\) and \(\mathcal I_y\) are
+conserved alongside the Floquet quasi-energy, and the spectrum splits into
+separable lattice sound waves and compact plaquette cages.
+
+This chapter asks what happens physically when we gently perturb the Grover
+coin away from that integrable point. Rather than developing new algebraic
+machinery, we use the physical concepts of Chapter~\ref{ch:groverintegrability}
+and visual diagrams to answer four questions:
+\begin{enumerate}
+\item Is the single-parameter modified Grover deformation \(C_G(\theta)\)
+used earlier in these notes natural within the new multipole and mirror
+framework, or is a different deformation needed?
+\item Can we break \emph{only one} of the two spatial conservation laws
+(\(\mathcal I_x\) or \(\mathcal I_y\)) without breaking the other---and if
+so, is breaking one charge already enough to trigger quantum chaos?
+\item What does the earlier sine--cosine 16-cell picture explain well, what
+does it miss, and how do mode-network and cage-leakage diagrams complete
+the physical picture?
+\item Why do the Floquet eigenphases transition smoothly from uncorrelated
+Poisson crossings (\(\langle r\rangle\simeq0.386\)) to Wigner--Dyson
+orthogonal repulsion (\(\langle r\rangle\simeq0.531\)) as \(\theta\) grows?
+\end{enumerate}
+
+\section{Why the dipole-rotation knob \(\theta\) is the natural physical perturbation}
+
+In Chapter~\ref{ch:groverintegrability}, the key local property protecting
+Grover's integrability was the absence of transverse coupling between the
+horizontal dipole current \(\ket{h_-}\) (\(p_x\)-wave) and the vertical
+dipole current \(\ket{v_-}\) (\(p_y\)-wave). At \(\theta=0\), horizontal
+and vertical motions talk to each other \emph{only} by compressing and
+expanding the shared scalar pressure \(\ket s\); a net horizontal current
+is reversed onsite without ever being deflected sideways into a vertical
+current.
+
+Now revisit the single-parameter modified Grover coin \(C_G(\theta)\) of
+Chapters~\ref{ch:coins}--\ref{ch:mechanisms}. Read in the multipole picture
+of Chapter~\ref{ch:groverintegrability}, it is the simplest and most
+surgical perturbation imaginable:
+\begin{itemize}
+\item It leaves the isotropic monopole \(\ket s\) and quadrupole \(\ket d\)
+\emph{completely untouched} at every \(\theta\). The acoustic bulk medium
+retains its scalar pressure response.
+\item Controlled by a single continuous angle \(\theta\), it turns on a
+direct transverse rotation between the two dipole currents
+\(\ket{h_-}\leftrightarrow\ket{v_-}\). Physically, \(\theta\) acts like a
+local gyrotropic or Coriolis deflection: at every site and time step, a
+fraction \(\sin^2\theta\) of any horizontal current is diverted directly
+into a vertical current (and vice versa).
+\item Crucially, the deflection enters with a pure phase factor \(-i\) that
+keeps the coin matrix symmetric. As established in Chapter~\ref{ch:assembled},
+a symmetric coin preserves exact Floquet time-reversal symmetry
+(\(A^2=+\Id\)).
+\end{itemize}
+Thus no alternative coin family is needed. Within the physical framework of
+Chapter~\ref{ch:groverintegrability}, \(C_G(\theta)\) isolates the exact
+mechanism responsible for integrability---the independence of the two
+orthogonal dipole currents---and dials its violation smoothly with one
+parameter \(\theta\), driving \(\langle r\rangle\) continuously from the
+Poisson benchmark (\(\simeq0.386\)) to the Wigner--Dyson orthogonal
+benchmark (\(\simeq0.531\)) over \(0\le\theta\lesssim0.4\pi\).
+
+\section{Breaking one conserved charge versus breaking both}
+
+Before following \(C_G(\theta)\), we must settle a foundational physical
+question. At \(\theta=0\) the walk possesses three commuting conserved
+quantities: the Floquet evolution \(U\) itself (quasi-energy \(\varphi\),
+playing the role of total energy) and the two longitudinal charges
+\(\mathcal I_x\) and \(\mathcal I_y\). Does breaking one spatial charge
+inevitably destroy the other? And if only one spatial charge is broken,
+does quantum chaos already set in?
+
+\subsection{One conservation law can be broken while the other stays exact}
+
+Recall from Chapter~\ref{ch:groverintegrability} that \(\mathcal I_x\) is
+protected by vertical-wall mirror symmetry (\(\sigma_x\)), whereas
+\(\mathcal I_y\) is protected by horizontal-wall mirror symmetry
+(\(\sigma_y\)). Because \(\sigma_x\) flips \(\ket{h_-}\) alone while
+\(\sigma_y\) flips \(\ket{v_-}\) alone, the two conservation laws are
+controlled by \emph{different} channels of the coin:
+\begin{itemize}
+\item If a coin deformation mixes the horizontal current \(\ket{h_-}\) only
+with the scalar monopole \(\ket s\) (or with \(\ket{h_+}\)), while leaving
+the vertical current \(\ket{v_-}\) uncoupled, it breaks \(\sigma_x\) while
+preserving \(\sigma_y\) exactly.
+\item Consequently, \(\mathcal I_x\) is destroyed, whereas \(\mathcal I_y\)
+remains an \emph{exact} conserved charge of the full two-dimensional walk at
+every coupling strength!
+\end{itemize}
+Breaking one conservation law therefore does \emph{not} automatically break
+all of them. Physically, we have roughened the left and right vertical
+mirrors so that they scatter horizontal wavelengths, while keeping the top
+and bottom horizontal mirrors optically perfect
+(Fig.~\ref{fig:mirror_mode_network}(b), top).
+
+\subsection{Why breaking only one spatial charge never produces quantum chaos}
+
+Suppose we do break \(\mathcal I_x\) alone while keeping \(\mathcal I_y\)
+conserved. Do we observe Wigner--Dyson level repulsion? \textbf{No---never.}
+Degree-of-freedom counting (the quantum analogue of Liouville's theorem for
+a two-dimensional billiard) explains why:
+\begin{enumerate}
+\item A walker in a rectangle has \emph{two} spatial degrees of freedom,
+\(x\) and \(y\).
+\item Every time-periodic walk automatically conserves quasi-energy
+\(\varphi\) (one integral of motion). When \(\mathcal I_y\) also remains
+conserved, the system still possesses \emph{two} independent commuting
+conservation laws for \emph{two} spatial degrees of freedom---the exact
+threshold for complete integrability.
+\item Physically, conservation of \(\mathcal I_y\) locks the vertical
+standing-wave index \(n\) forever. Because horizontal mirrors remain
+transparent, the two-dimensional billiard slices into \(N_y\) completely
+decoupled \textbf{one-dimensional waveguides} (Fig.~\ref{fig:mirror_mode_network}(b)).
+\item Inside any single waveguide of fixed \(n\), the walker simply bounces
+back and forth between two endpoints in one dimension. A one-dimensional
+homogeneous cavity cannot be chaotic: at any quasi-energy, only one
+right-going wave and one left-going wave exist, quantizing into a regular,
+nearly rigid ladder of cavity resonances with no chaotic level repulsion.
+\item When all \(N_y\) decoupled waveguides are viewed together in the
+spectrum, eigenphases from different \(n\)-channels cannot interact or
+repel one another. Their independent ladders superimpose with random
+offsets, producing uncorrelated level crossings and keeping the spacing
+ratio near the Poisson value (\(\langle r\rangle\simeq0.39\)).
+\end{enumerate}
+
+\subsection{Why \(C_G(\theta)\) triggers chaos with a single parameter}
+
+To reach genuine two-dimensional quantum chaos, \emph{both} spatial charges
+\(\mathcal I_x\) and \(\mathcal I_y\) must be broken so that quasi-energy
+remains the only continuous-like conservation law in a two-dimensional box.
+This is precisely what makes the dipole-rotation coin \(C_G(\theta)\) so
+effective: because \(\ket{h_-}\) is odd under the vertical mirror and
+\(\ket{v_-}\) is odd under the horizontal mirror, rotating
+\(\ket{h_-}\leftrightarrow\ket{v_-}\) violates \emph{both} mirror symmetries
+simultaneously with a single knob \(\theta\)! Both pairs of optical mirrors
+shatter at once (Fig.~\ref{fig:mirror_mode_network}(c), top), the torus
+unfolding collapses along both \(x\) and \(y\), and only the coarse
+\(180^\circ\) point-inversion parity \(\mathcal R\) survives (merely
+halving the space into two extensive two-dimensional sectors).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ================= COLUMN (a): INTEGRABLE =================
+\begin{scope}[shift={(0,0)}]
+\node[font=\bfseries\footnotesize,align=center] at (2.0,6.50)
+  {(a) Unperturbed (\(\theta=0\))\\Both \(\mathcal I_x,\mathcal I_y\) conserved};
+% Top box: unfolded mirrors
+\fill[soft] (0.2,3.4) rectangle (2.0,4.6);
+\draw[thick,ink] (0.2,3.4) rectangle (3.8,5.8);
+\draw[dashed,thick,accent] (2.0,3.25) -- (2.0,5.95);
+\draw[dashed,thick,accent] (0.05,4.6) -- (3.95,4.6);
+\node[ink,font=\scriptsize] at (1.1,4.0) {\(\Omega\)};
+\node[gray!80!black,font=\scriptsize] at (2.9,4.0) {image};
+\node[gray!80!black,font=\scriptsize] at (1.1,5.2) {image};
+\node[gray!80!black,font=\scriptsize] at (2.9,5.2) {image};
+\node[accent,font=\scriptsize] at (2.0,2.98) {both mirrors transparent};
+
+% Bottom box: (m,n) mode grid
+\draw[gray!60, rounded corners=2pt] (0.2,0.2) rectangle (3.8,2.6);
+\foreach \mx in {0.72,1.57,2.43,3.28}{
+  \foreach \ny in {0.55,1.12,1.68,2.25}{
+    \fill[ink] (\mx,\ny) circle (2.1pt);
+  }
+}
+\node[font=\scriptsize,ink,align=center] at (2.0,-0.32)
+  {Mode grid \((m,n)\): isolated islands\\(\(\langle r\rangle\simeq0.39\), Poisson)};
+\end{scope}
+
+% ================= COLUMN (b): ONE CHARGE BROKEN =================
+\begin{scope}[shift={(5.45,0)}]
+\node[font=\bfseries\footnotesize,align=center] at (2.0,6.50)
+  {(b) Break \(\mathcal I_x\) alone (\(\mathcal I_y\) intact)\\One mirror broken, one intact};
+% Top box: cylinder waveguides
+\fill[soft] (0.2,3.4) rectangle (2.0,4.6);
+\draw[thick,ink] (0.2,3.4) rectangle (3.8,5.8);
+% Horizontal mirror stays smooth; horizontal waveguides
+\draw[dashed,thick,accent] (0.05,4.6) -- (3.95,4.6);
+\foreach \wy in {3.8,4.2,5.0,5.4}{
+  \draw[accent!45,thin] (0.25,\wy) -- (1.95,\wy);
+}
+% Vertical mirror jagged/diffractive
+\draw[very thick,red!70!black] (2.0,3.4)
+  \foreach \yy in {3.5,3.7,...,5.7} { -- (2.08,\yy) -- (1.92,\yy+0.1) } -- (2.0,5.8);
+\node[red!70!black,font=\scriptsize] at (2.0,2.98) {1D waveguides (fixed \(n\))};
+
+% Bottom box: (m,n) mode grid with 1D horizontal chains ONLY
+\draw[gray!60, rounded corners=2pt] (0.2,0.2) rectangle (3.8,2.6);
+\foreach \ny in {0.55,1.12,1.68,2.25}{
+  \draw[thick,accent] (0.72,\ny) -- (1.57,\ny) -- (2.43,\ny) -- (3.28,\ny);
+  \draw[accent,bend left=22] (0.72,\ny) to (3.28,\ny);
+  \foreach \mx in {0.72,1.57,2.43,3.28}{
+    \fill[ink] (\mx,\ny) circle (2.1pt);
+  }
+}
+\node[font=\scriptsize,ink,align=center] at (2.0,-0.32)
+  {Decoupled 1D rows: no \(n\leftrightarrow n'\) links\\(still integrable, \(\langle r\rangle\simeq0.39\))};
+\end{scope}
+
+% ================= COLUMN (c): BOTH CHARGES BROKEN =================
+\begin{scope}[shift={(10.9,0)}]
+\node[font=\bfseries\footnotesize,align=center] at (2.0,6.50)
+  {(c) Dipole rotation (\(\theta>0\))\\Both \(\mathcal I_x,\mathcal I_y\) broken at once};
+% Top box: both mirrors shattered
+\fill[soft] (0.2,3.4) rectangle (2.0,4.6);
+\draw[thick,ink] (0.2,3.4) rectangle (3.8,5.8);
+\draw[very thick,red!70!black] (2.0,3.4)
+  \foreach \yy in {3.5,3.7,...,5.7} { -- (2.08,\yy) -- (1.92,\yy+0.1) } -- (2.0,5.8);
+\draw[very thick,red!70!black] (0.2,4.6)
+  \foreach \xx in {0.35,0.65,...,3.65} { -- (\xx,4.68) -- (\xx+0.15,4.52) } -- (3.8,4.6);
+% Clean non-overlapping curved turn arrow above label inside Omega
+\draw[<->,thick,red!70!black] (0.68,4.35) to[bend left=35] (1.38,3.95);
+\node[red!70!black,font=\scriptsize] at (1.08,3.66) {\(p_x\leftrightarrow p_y\)};
+\node[red!70!black,font=\scriptsize] at (2.0,2.98) {both mirrors diffractive};
+
+% Bottom box: (m,n) 2D checkerboard percolation
+\draw[gray!60, rounded corners=2pt] (0.2,0.2) rectangle (3.8,2.6);
+\foreach \xa/\xb in {0.72/1.57, 1.57/2.43, 2.43/3.28}{
+  \foreach \ya/\yb in {0.55/1.12, 1.12/1.68, 1.68/2.25}{
+    \draw[thick,red!65!black] (\xa,\ya) -- (\xb,\yb);
+    \draw[thick,red!65!black] (\xa,\yb) -- (\xb,\ya);
+  }
+}
+\draw[red!45!black,dashed] (0.72,0.55) -- (3.28,2.25);
+\draw[red!45!black,dashed] (0.72,2.25) -- (3.28,0.55);
+\foreach \mx in {0.72,1.57,2.43,3.28}{
+  \foreach \ny in {0.55,1.12,1.68,2.25}{
+    \fill[ink] (\mx,\ny) circle (2.1pt);
+  }
+}
+\node[font=\scriptsize,ink,align=center] at (2.0,-0.32)
+  {Percolating 2D mode web\\(quantum chaos, \(\langle r\rangle\to0.53\))};
+\end{scope}
+\end{tikzpicture}
+\caption{Why breaking one conserved charge is not enough for quantum chaos,
+and how \(C_G(\theta)\) breaks both at once. Top: Kelvin's mirror-unfolding
+picture. Bottom: coupling graph on the two-dimensional standing-wave mode
+grid \((m,n)\). (a) At \(\theta=0\), both mirrors are transparent and every
+mode \((m,n)\) is isolated. (b) Breaking \(\mathcal I_x\) alone roughens
+only the vertical mirrors; \(\mathcal I_y\) keeps horizontal rows \(n\)
+completely decoupled as integrable 1D waveguides. (c) Rotating
+\(p_x\leftrightarrow p_y\) shatters both mirrors simultaneously and links
+modes diagonally across the entire 2D plane (within each \(\mathcal R=\pm1\)
+checkerboard), producing Wigner--Dyson chaos.}
+\label{fig:mirror_mode_network}
+\end{figure}
+
+\section{What the sine--cosine picture explains, and what diagrams must add}
+
+Is the sine--cosine standing-wave representation of Chapter~\ref{ch:sixteen}
+useful for understanding the onset of non-integrability? It is indispensable
+for the \emph{local scattering step}, but incomplete for the \emph{global
+onset of chaos}. Seeing both sides clarifies why three complementary
+diagrams are needed.
+
+\subsection{Strength of the sine--cosine picture: boundary-node mismatch}
+
+In an unperturbed standing wave \((m,n)\), the horizontal current
+\(\ket{h_-}\) carries a sine along \(x\) and a cosine along \(y\): its
+amplitude vanishes on the left and right walls (where normal flow is
+blocked) but reaches an \emph{antinode} right along the top and bottom
+walls (where horizontal flow runs parallel to the boundary). Conversely,
+the vertical current \(\ket{v_-}\) requires a cosine along \(x\) and a sine
+along \(y\), vanishing on the top and bottom walls.
+
+When \(\theta>0\) diverts part of \(\ket{h_-}\) onsite into \(\ket{v_-}\),
+the coin changes the direction of flow \emph{without reshaping its spatial
+envelope} (Fig.~\ref{fig:sine_cosine_vs_cages}(a)). Suddenly, vertical
+current appears with maximal amplitude right against the top and bottom
+walls, violating the node condition required by horizontal reflection! That
+mismatched profile cannot bounce back as a single mode: upon hitting the
+wall it splashes into a broad superposition of new mode pairs \((p,q)\)
+whose parities flip along both axes (\(p+m\) odd and \(q+n\) odd).
+
+\subsection{What the 16-cell square misses---and what mode-web and cage diagrams supply}
+
+By itself, however, the static \(4\times4\) 16-cell square only counts how
+much single-step weight falls into forbidden cells. It cannot show three
+essential physical ingredients:
+\begin{enumerate}
+\item \textbf{Dimensionality of the mode-space graph (Fig.~\ref{fig:mirror_mode_network}, bottom):}
+Two different coins can have comparable forbidden weight in the 16-cell
+square while producing completely different physics. A coin that fills only
+\((h_+,h_-)\) links modes strictly along 1D horizontal chains (leaving
+\(\mathcal I_y\) conserved and the walk integrable), whereas \(C_G(\theta)\)
+fills \((h_-,v_-)\), creating \emph{two-dimensional diagonal bridges} across
+the \((m,n)\) grid so a wave packet diffuses ergodically over all mode
+numbers.
+\item \textbf{Gauge transparency:} A coin like the compass Fourier matrix
+puts half its weight in forbidden cells yet merely shifts standing waves by
+a harmless site-dependent phase (Appendix~\ref{app:gauge}). For
+\(C_G(\theta)\), no phase twist can repair the boundary mismatch because
+two genuinely orthogonal currents are mixed.
+\item \textbf{Melting of the real-space plaquette cages (Fig.~\ref{fig:sine_cosine_vs_cages}(b)):}
+More than half of Grover's eigenstates at \(\theta=0\) are not extended
+sine--cosine waves at all, but compactly localized \(2\times2\) plaquette,
+wall, and corner cages at \(\lambda=\pm1\)
+(Section~\ref{sec:acousticsplaquettes}). In real space, a cage traps
+amplitude because Grover's \(-1/2\) back-reflection and \(+1/2\) turn
+amplitudes cancel outgoing rays to zero at every corner of the square. As
+soon as \(\theta>0\) rotates \(\ket{h_-}\leftrightarrow\ket{v_-}\), the
+horizontal and vertical legs acquire unequal phases; destructive
+interference outside the square is spoiled, radiative leaks open at all
+four corners of the plaquette, and the \(2N+2\) frozen states dissolve into
+propagating bulk states (visible immediately at \(\theta=\pi/32\) in
+Fig.~\ref{fig:collagegrover}, where the red spikes at \(\pm1\) vanish).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ================= PANEL (a): ENVELOPE MISMATCH =================
+\begin{scope}[shift={(0,0)}]
+\node[font=\bfseries\footnotesize] at (3.05,4.45)
+  {(a) Acoustic branch: wall-node mismatch};
+% Left mini-box: h- input
+\draw[thick,ink] (0.0,1.4) rectangle (2.2,3.5);
+\fill[accent!20] (0.25,1.4) rectangle (0.95,3.5);
+\fill[red!18] (1.25,1.4) rectangle (1.95,3.5);
+\draw[<->,thick,ink] (0.35,2.45) -- (0.85,2.45);
+\draw[<->,thick,ink] (1.35,2.45) -- (1.85,2.45);
+\node[font=\scriptsize,ink,align=center,anchor=north] at (1.1,1.18)
+  {\(\ket{h_-}\) envelope:\\zero at \(x\)-walls,\\antinode at \(y\)-walls};
+
+% Arrow: onsite dipole deflection theta
+\draw[->,very thick,red!70!black] (2.35,2.45) -- (3.65,2.45)
+  node[midway,above,font=\scriptsize,align=center] {coin \(\theta>0\)\\\(p_x\to p_y\)};
+
+% Right mini-box: v- output with WRONG envelope crashing into y-walls!
+\draw[thick,ink] (3.8,1.4) rectangle (6.0,3.5);
+\fill[accent!20] (4.05,1.4) rectangle (4.75,3.5);
+\fill[red!18] (5.05,1.4) rectangle (5.75,3.5);
+\draw[<->,thick,red!70!black] (4.4,1.6) -- (4.4,3.3);
+\draw[<->,thick,red!70!black] (5.4,1.6) -- (5.4,3.3);
+% Splash marks at top/bottom walls!
+\foreach \sx in {4.4,5.4}{
+  \draw[->,thick,red!75!black] (\sx,3.5) -- ++(-0.28,0.38);
+  \draw[->,thick,red!75!black] (\sx,3.5) -- ++(0.28,0.38);
+  \draw[->,thick,red!75!black] (\sx,1.4) -- ++(-0.28,-0.38);
+  \draw[->,thick,red!75!black] (\sx,1.4) -- ++(0.28,-0.38);
+}
+\node[font=\scriptsize,red!70!black,align=center,anchor=north] at (4.9,0.86)
+  {Wrong envelope for \(\ket{v_-}\):\\hits \(y\)-walls at antinodes,\\splashes into many \((p,q)\)};
+\end{scope}
+
+% ================= PANEL (b): PLAQUETTE CAGE MELTING =================
+\begin{scope}[shift={(8.05,0)}]
+\node[font=\bfseries\footnotesize] at (3.25,4.45)
+  {(b) Flat bands: plaquette cage melts};
+% Left: theta = 0 closed cage
+\fill[soft] (0.4,1.8) rectangle (2.0,3.4);
+\draw[very thick,accent] (0.4,1.8) rectangle (2.0,3.4);
+\foreach \px/\py in {0.4/1.8, 0.4/3.4, 2.0/1.8, 2.0/3.4}{
+  \fill[ink] (\px,\py) circle (2.2pt);
+}
+\draw[->,thick,accent] (0.6,3.4) -- (1.8,3.4);
+\draw[->,thick,accent] (2.0,3.2) -- (2.0,2.0);
+\draw[->,thick,accent] (1.8,1.8) -- (0.6,1.8);
+\draw[->,thick,accent] (0.4,2.0) -- (0.4,3.2);
+\node[font=\scriptsize,ink,align=center,anchor=north] at (1.2,1.18)
+  {\(\theta=0\): exact two-ray\\cancellation traps \(\lambda=\pm1\)\\(zero escape)};
+
+% Arrow: turn on theta
+\draw[->,very thick,red!70!black] (2.3,2.6) -- (3.55,2.6)
+  node[midway,above,font=\scriptsize] {\(\theta>0\)};
+
+% Right: theta > 0 leaking cage
+\fill[soft!50] (4.25,1.8) rectangle (5.85,3.4);
+\draw[thick,dashed,accent] (4.25,1.8) rectangle (5.85,3.4);
+\foreach \px/\py/\dx/\dy in {4.25/1.8/-0.48/-0.48, 4.25/3.4/-0.48/0.48, 5.85/1.8/0.48/-0.48, 5.85/3.4/0.48/0.48}{
+  \fill[ink] (\px,\py) circle (2.2pt);
+  \draw[->,thick,red!75!black] (\px,\py) -- ++(\dx,0);
+  \draw[->,thick,red!75!black] (\px,\py) -- ++(0,\dy);
+}
+\node[font=\scriptsize,red!70!black,align=center,anchor=north] at (5.05,1.10)
+  {Phase imbalance spoils\\cancellation: cage leaks\\into bulk continuum};
+\end{scope}
+\end{tikzpicture}
+\caption{What happens inside a single Floquet step when \(\theta\) is turned
+on. (a) On the acoustic branch, converting \(\ket{h_-}\) into \(\ket{v_-}\)
+places vertical flow at an antinode against the horizontal walls where a
+node is required, scattering a pure mode \((m,n)\) into a cascade of modes
+\((p,q)\). (b) In the flat bands, the phase mismatch between horizontal and
+vertical currents breaks Grover's exact two-ray destructive interference,
+causing the \(2N+2\) compact plaquette and boundary cages to leak and
+dispersively hybridize.}
+\label{fig:sine_cosine_vs_cages}
+\end{figure}
+
+\section{Gradual route from Poisson (\(0.38\)) to Wigner--Dyson (\(0.53\))}
+
+Putting the mirror, mode-web, and cage-melting pictures together explains
+step by step how the Floquet spectrum evolves as \(\theta\) increases from
+\(0\), and why the nearest-neighbor gap ratio \(\langle r\rangle\) settles
+specifically at the Wigner--Dyson orthogonal value \(\simeq0.531\)
+(examined in detail in Figs.~\ref{fig:level_dynamics} and
+\ref{fig:r_crossover} below).
+
+\begin{enumerate}
+\item \textbf{At \(\theta=0\) --- Isolated islands and uncorrelated crossings (\(\langle r\rangle\simeq0.386\)):}
+Each standing-wave sector \((m,n)\) is sealed off by its conserved pair of
+charges \((\mathcal I_x,\mathcal I_y)\). Two states with very different
+wavelengths---say a steep vertical wave \((1,14)\) and a steep horizontal
+wave \((16,2)\)---can happen to land at almost the exact same Floquet
+eigenphase \(\varphi\). Because no matrix element connects their islands,
+their eigenphases feel zero mutual force: as parameters or aspect ratios
+vary, levels pass straight through one another (open circle in
+Fig.~\ref{fig:level_dynamics}). Tiny gaps \(s\approx0\) are
+abundant, yielding the exponential Poisson spacing law with
+\(\langle r\rangle=2\ln2-1\simeq0.386\). Meanwhile, \(2N+2\) caged states
+pile up macroscopically at \(\varphi=0\) and \(\varphi=\pi\).
+
+\item \textbf{Very small \(\theta\) (\(0<\theta\lesssim\pi/32\)) --- Cage dissolution and resonant avoided crossings:}
+The moment \(\theta\) becomes nonzero, two immediate changes occur
+(Fig.~\ref{fig:level_dynamics}):
+\begin{itemize}
+\item Inside the hugely degenerate flat bands at \(\varphi=0,\pi\),
+neighboring leaking plaquettes hybridize at first order in \(\theta\),
+splitting the spikes into dispersing fans of states.
+\item Among the acoustic states, most \((m,n)\) pairs still sit far apart in
+quasi-energy compared with their weak \(\theta\)-coupling, so they barely
+mix. However, pairs of modes from different islands that happened to lie
+nearly degenerate (\(\Delta\varphi\lesssim\theta\)) hybridize strongly and
+push each other apart into \textbf{avoided crossings}. Because \(\langle r\rangle\)
+is sensitive to the smallest nearest-neighbor gaps, wiping out these
+accidental near-degeneracies produces the steep initial rise of
+\(\langle r\rangle\) from \(\simeq0.39\) toward \(\simeq0.48\) even when
+the single-step leakage \(\tfrac12\sin^2\theta\) is still tiny.
+\end{itemize}
+
+\item \textbf{Intermediate \(\theta\) (\(\pi/16\lesssim\theta\lesssim\pi/5\)) --- Percolation across the 2D mode web:}
+As \(\theta\) grows, the coupling width between parity-linked nodes of the
+two-dimensional \((m,n)\) web exceeds the local mean level spacing. Avoided
+crossings no longer occur in isolated pairs; instead, levels undergo
+overlapping multi-state collisions across the entire checkerboard network of
+Fig.~\ref{fig:mirror_mode_network}(c). In real space, standing-wave nodal
+grids wash out as waves scatter repeatedly across many wavelengths at the
+walls, causing the spatial IPR curves to collapse toward a narrow,
+ergodic band (Fig.~\ref{fig:collagegrover}).
+
+\item \textbf{Strong coupling (\(\pi/4\lesssim\theta\lesssim0.4\pi\)) --- Why Wigner--Dyson \(\beta=1\) (\(\langle r\rangle\simeq0.531\))?}
+Once every eigenstate inside a fixed-\(\mathcal R\) sector spreads
+statistically across the entire two-dimensional mode network without any
+remaining conserved spatial charge, individual states lose all memory of
+particular \((m,n)\) labels. Every pair of neighboring levels now shares
+spatial and directional overlap, so every close approach is repelled
+linearly (\(P(s)\propto s\) at small spacing \(s\)).
+
+Why does \(\langle r\rangle\) plateau at \(\simeq0.531\) (the orthogonal
+class, \(\beta=1\)) rather than \(\simeq0.600\) (the unitary class,
+\(\beta=2\))? Because \(C_G(\theta)\) preserves Floquet time-reversal
+symmetry (\(A^2=+\Id\)). Physically, any chaotic multi-bounce loop around
+the rectangle has a time-reversed partner loop that traverses the exact
+same sequence of walls and bulk sites in reverse order with \emph{identical
+quantum phase}. Constructive interference between forward and time-reversed
+loops makes the effective coupling matrix real and symmetric in an
+appropriate basis, locking the Floquet spectrum into Dyson's Circular
+Orthogonal Ensemble (COE, \(\langle r\rangle\simeq0.5307\)).
+\end{enumerate}
+
+\emph{Remark on the special point \(\theta=\pi/2\).} Increasing \(\theta\)
+all the way to \(\pi/2\) does not make the walk ``more chaotic.'' At
+\(\theta=\pi/2\) the diagonal back-reflection of \(C_G(\theta)\) vanishes
+completely and the coin becomes pure axis-swapping, restoring a special
+quarter-circle spectral symmetry (Chapter~\ref{ch:assembled}); beyond
+\(\pi/2\) the walk mirrors back toward the integrable limit at \(\theta=\pi\).
+The physical transition from integrability to generic time-reversal-symmetric
+quantum chaos therefore lives cleanly on the interval
+\(0\le\theta\lesssim0.4\pi\).
+
+\section{Detailed anatomy of the spectral crossover: level dynamics and spacing ratios}
+\label{sec:fig93anatomy}
+
+To see clearly how a continuous coin deformation turns an integrable spectrum
+into a random-matrix-like spectrum, we now separate the transition into two
+views: first a \emph{microscopic} view of individual Floquet eigenphases
+colliding on the unit circle (Fig.~\ref{fig:level_dynamics}), and second a
+\emph{macroscopic} view comparing the spacing-ratio curve
+\(\langle r\rangle(\theta)\) directly against the single-step envelope
+leakage and the symmetry ceilings of random-matrix theory
+(Fig.~\ref{fig:r_crossover}).
+
+\subsection{Microscopic view: level trajectories, avoided crossings, and spacing combs}
+
+Treat the dipole-rotation angle \(\theta\) as a continuous ``fictitious
+time'' and watch the eigenphases \(\varphi_j(\theta)\) move along a zoomed-in
+arc of the Floquet circle (Fig.~\ref{fig:level_dynamics}). Every spectral
+feature of the crossover has a direct counterpart in the trajectory map and
+its two companion insets on the right:
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ================= LEFT: LARGE LEVEL DYNAMICS PLOT =================
+\begin{scope}[shift={(0,0)}]
+\begin{axis}[
+  scale only axis,
+  width=8.2cm, height=6.4cm,
+  xmin=0, xmax=1.0, ymin=0, ymax=1.18,
+  xlabel={Dipole-rotation angle \(\theta\)},
+  ylabel={Quasi-energy \(\varphi\) (window)},
+  xtick={0.07,0.36,0.78},
+  xticklabels={\(\theta=0\),\(\text{Small }\theta\),\(\text{Chaotic }\theta\)},
+  ytick=\empty,
+  title style={font=\bfseries\footnotesize},
+  title={Eigenphase trajectories \(\varphi_j(\theta)\) in one \(\mathcal R\) sector},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize}
+]
+% Subtle vertical regime dividers
+\draw[gray!35, dashed] (axis cs:0.18,0) -- (axis cs:0.18,1.18);
+\draw[gray!35, dashed] (axis cs:0.56,0) -- (axis cs:0.56,1.18);
+
+% Flat band macroscopic dot & linear fan at bottom (x=0..0.38)
+\fill[red!75!black] (axis cs:0.0,0.05) circle (2.6pt);
+\addplot[red!70!black,thick,domain=0:0.38,samples=40] {0.05 + 0.44*x};
+\addplot[red!70!black,thick,domain=0:0.42,samples=40] {0.05 + 0.27*x};
+\addplot[red!70!black,thick,domain=0:0.46,samples=40] {0.05 + 0.13*x};
+\addplot[red!70!black,thick,domain=0:0.48,samples=40] {0.05 + 0.03*x};
+% Clean unobstructed label to the right of the fan!
+\node[red!75!black,font=\scriptsize,anchor=west,align=left] at (axis cs:0.49,0.09)
+  {\(2N{+}2\) cages split\\linearly (\(\Delta\varphi\propto\theta\))};
+
+% Dotted integrable counterfactual lines + exact crossing circle
+\addplot[gray!80,dotted,thick,domain=0:0.45] {0.37 + 0.30*x};
+\addplot[gray!80,dotted,thick,domain=0:0.45] {0.57 - 0.30*x};
+\draw[gray!85!black,thick] (axis cs:0.333,0.470) circle (2.5pt);
+% Horizontal pointer in the open wedge between repelling branches!
+\draw[->,gray!75!black,thin] (axis cs:0.555,0.470) -- (axis cs:0.355,0.470);
+\node[gray!80!black,font=\scriptsize,align=left,anchor=west] at (axis cs:0.565,0.470)
+  {exact crossing (\(s{=}0\))\\if \(\mathcal I_y\) stayed intact};
+
+% Primary avoided crossing (highlight box around it)
+\draw[accent!80!black, rounded corners=2pt, densely dashed]
+  (axis cs:0.24,0.405) rectangle (axis cs:0.42,0.535);
+\addplot[ink,very thick,domain=0:1,samples=90]
+  {0.47 + 0.03*x^2 - 0.5*sqrt((0.60*x - 0.20)^2 + (0.24*x)^2/(1 + 3*x^2))};
+\addplot[accent,very thick,domain=0:1,samples=90]
+  {0.47 - 0.04*x^3 + 0.5*sqrt((0.60*x - 0.20)^2 + (0.24*x)^2/(1 + 3*x^2))};
+
+% Mode labels placed in open pockets strictly away from curves and dotted lines!
+\node[ink,font=\scriptsize,anchor=north west] at (axis cs:0.015,0.340) {mode \(A\)};
+\node[accent!85!black,font=\scriptsize,anchor=south west] at (axis cs:0.015,0.595) {mode \(B\)};
+\node[ink,font=\scriptsize,anchor=south] at (axis cs:0.45,0.555) {\(A\)-like};
+\node[accent!85!black,font=\scriptsize,anchor=north] at (axis cs:0.45,0.385) {\(B\)-like};
+
+% Upper non-crossing multi-level cascade
+\addplot[ink,thick,domain=0:1,samples=90]
+  {0.84 - 0.02*x - 0.5*sqrt((0.40*x - 0.248)^2 + (0.11*x)^2)};
+\addplot[accent,thick,domain=0:1,samples=90]
+  {0.84 - 0.02*x + 0.5*sqrt((0.40*x - 0.248)^2 + (0.11*x)^2)};
+
+% Multi-level repulsion brackets on the right + clean header at top-right pocket!
+\draw[<->,red!70!black,thick] (axis cs:0.88,0.630) -- (axis cs:0.88,0.738);
+\draw[<->,red!70!black,thick] (axis cs:0.88,0.764) -- (axis cs:0.88,0.880);
+\node[red!70!black,font=\scriptsize,align=left,anchor=north east] at (axis cs:0.985,1.155)
+  {overlapping repulsion:\\uniform ``personal space''};
+\end{axis}
+\end{scope}
+
+% ================= RIGHT TOP: ZOOM OF ONE AVOIDED CROSSING =================
+\begin{scope}[shift={(8.85,3.35)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!45] (0,0) rectangle (5.65,3.05);
+\node[font=\bfseries\scriptsize,ink] at (2.82,2.80)
+  {Zoom: two-mode avoided crossing};
+% Dotted diabatic X (kept well above bottom caption band y < 0.78!)
+\draw[gray,dotted,thick] (0.95,0.98) -- (4.70,2.42);
+\draw[gray,dotted,thick] (0.95,2.42) -- (4.70,0.98);
+% Hyperbolic adiabatic curves
+\draw[very thick,accent] plot[smooth,domain=0.95:4.70,samples=40]
+  (\x, {1.70 + sqrt(0.145*(\x-2.825)^2 + 0.075)});
+\draw[very thick,ink] plot[smooth,domain=0.95:4.70,samples=40]
+  (\x, {1.70 - sqrt(0.145*(\x-2.825)^2 + 0.075)});
+% Gap arrow at center + pointer into open right V away from dotted lines!
+\draw[<->,red!75!black,thick] (2.825,1.44) -- (2.825,1.96);
+\draw[->,red!75!black,thin] (3.56,1.70) -- (2.90,1.70);
+\node[red!75!black,font=\scriptsize,right] at (3.58,1.70) {\(\Delta\varphi_{\min}\)};
+% State labels well inside left/right box walls!
+\node[ink,font=\scriptsize,left] at (0.92,1.02) {\(\ket A\)};
+\node[accent!85!black,font=\scriptsize,left] at (0.92,2.38) {\(\ket B\)};
+\node[ink,font=\scriptsize,right] at (4.73,2.38) {\(\ket A\)};
+\node[accent!85!black,font=\scriptsize,right] at (4.73,1.02) {\(\ket B\)};
+% Bottom caption cleanly separated below curves!
+\node[font=\scriptsize,ink,align=center] at (2.82,0.40)
+  {Center: \((\ket A\pm\ket B)/\sqrt2\) hybrids;\\branches swap identity};
+\end{scope}
+
+% ================= RIGHT BOTTOM: POISSON VS W-D LEVEL COMBS =================
+\begin{scope}[shift={(8.85,0.0)}]
+\draw[ink!70, rounded corners=3pt] (0,0) rectangle (5.65,3.05);
+\node[font=\bfseries\scriptsize,ink] at (2.82,2.80)
+  {Consecutive spacings \(s_1,s_2\)};
+
+% Left comb: Poisson (theta=0)
+\node[font=\scriptsize,gray!85!black,align=center] at (1.38,2.35)
+  {Poisson (\(\theta=0\))\\clusters \& voids};
+\foreach \yy in {0.72, 0.84, 1.52, 1.61, 2.02}{
+  \draw[thick,ink] (0.35,\yy) -- (1.40,\yy);
+}
+\draw[<->,red!75!black] (1.52,0.70) -- (1.52,0.86);
+\node[red!75!black,font=\scriptsize,right] at (1.56,0.78) {\(s_1{\approx}0\)};
+\draw[<->,ink] (1.52,0.86) -- (1.52,1.52);
+\node[ink,font=\scriptsize,right] at (1.56,1.19) {\(s_2\)};
+\node[font=\scriptsize,red!75!black] at (1.38,0.28) {\(r=s_1/s_2\approx0\)};
+
+% Divider
+\draw[gray!45] (2.82,0.18) -- (2.82,2.52);
+
+% Right comb: Wigner-Dyson (chaotic theta)
+\node[font=\scriptsize,red!70!black,align=center] at (4.24,2.35)
+  {Wigner--Dyson\\repelled levels};
+\foreach \yy in {0.72, 1.06, 1.38, 1.71, 2.02}{
+  \draw[thick,red!70!black] (3.20,\yy) -- (4.25,\yy);
+}
+\draw[<->,accent!85!black,thick] (4.38,0.72) -- (4.38,1.06);
+\node[accent!85!black,font=\scriptsize,right] at (4.42,0.89) {\(s_1\)};
+\draw[<->,accent!85!black,thick] (4.38,1.06) -- (4.38,1.38);
+\node[accent!85!black,font=\scriptsize,right] at (4.42,1.22) {\(s_2\)};
+\node[font=\scriptsize,accent!85!black] at (4.24,0.28) {\(s_1\sim s_2\ (r\simeq0.53)\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Microscopic mechanism of level repulsion in the perturbed Grover
+walk. \emph{Left:} Eigenphase trajectories \(\varphi_j(\theta)\) inside a
+single \(\mathcal R\) sector as \(\theta\) grows, showing linear splitting
+of the \(2N+2\) caged flat-band states (red fan), an integrable would-be
+crossing (dotted lines, open circle), isolated two-level avoided crossings
+at small \(\theta\), and overlapping multi-level repulsion at large
+\(\theta\). \emph{Top right:} Zoom of the dashed box: wall-induced mode
+coupling mixes \(\ket A\) and \(\ket B\) into \(50\text{--}50\) hybrids at
+closest approach, opening a gap \(\Delta\varphi_{\min}\) and swapping their
+physical character across the encounter. \emph{Bottom right:} Resulting
+level combs: Poisson spectra contain tight accidental doublets
+(\(s_1\ll s_2\implies r\approx0\)), whereas avoided crossings push doublets
+apart so neighboring gaps become comparable (\(r\sim0.53\)).}
+\label{fig:level_dynamics}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{Linear fan-out of the \(2N+2\) flat-band cages (bottom left, red rays):}
+At \(\theta=0\), all \(N+N_x+N_y\) positive-band plaquette, wall, and corner
+cages sit at the exact same phase \(\varphi=0\) (and \(N-N_x-N_y+2\) cages
+sit at \(\varphi=\pi\)). Normally, a weak perturbation shifts energy levels
+only quadratically (\(\propto\theta^2\)) when they are separated from other
+states by a finite gap. Inside a flat band, however, neighboring \(2\times2\)
+plaquettes have \emph{zero} quasi-energy denominator between them! As soon
+as \(\theta>0\) opens radiative corner leaks (Fig.~\ref{fig:sine_cosine_vs_cages}(b)),
+adjacent cages hybridize at first order (\(\Delta\varphi\propto\theta\)),
+launching a dense fan of newly mobile states out of \(\varphi=0\) and
+\(\varphi=\pi\) into the acoustic bulk.
+
+\item \textbf{The integrable counterfactual: exact crossings and \(r\approx0\) doublets (dotted lines and bottom-right comb):}
+Follow two acoustic standing waves, labeled mode~\(A\) (say predominantly
+horizontal) and mode~\(B\) (predominantly vertical), whose phases drift
+toward each other. Whenever at least one spatial charge (\(\mathcal I_x\) or
+\(\mathcal I_y\)) is conserved, modes \(A\) and \(B\) carry incompatible
+quantum numbers and have strictly zero coupling matrix element. Their
+trajectories follow the dotted grey lines right through an \textbf{exact
+crossing} (open circle). Just before or after such a crossing, the spectrum
+contains a tiny doublet spacing \(s_1\approx0\) sitting right next to a
+normal spacing \(s_2\) (bottom-right inset, left comb). Ratios
+\(r_j=\min(s_1,s_2)/\max(s_1,s_2)\approx0\) occur frequently, pulling the
+ensemble average down to \(\langle r\rangle_{\mathrm{Poisson}}=2\ln2-1\simeq0.3863\).
+
+\item \textbf{Anatomy of an avoided crossing and state-character swap (top-right zoom):}
+In \(C_G(\theta)\), breaking both \(\mathcal I_x\) and \(\mathcal I_y\) links
+mode~\(A\) and mode~\(B\) across the 2D checkerboard web whenever they share
+the same \(180^\circ\)-rotation parity \(\mathcal R\). Near their would-be
+crossing, even a small wall-splashing amplitude mixes \(\ket A\) and
+\(\ket B\) strongly because their unperturbed phases nearly match. At the
+point of closest approach they form equal-weight bonding and antibonding
+standing-wave hybrids \((\ket A\pm\ket B)/\sqrt2\), separated by a minimum
+repulsion gap \(\Delta\varphi_{\min}\) proportional to the off-diagonal
+coupling. Passing through the encounter, the upper branch smoothly emerges
+with \(\ket A\)'s spatial character while the lower branch emerges with
+\(\ket B\)'s character.
+
+\item \textbf{Multi-level collisions and spectral rigidity (right side of main plot and right comb):}
+At small \(\theta\), \(\Delta\varphi_{\min}\) is much narrower than the mean
+level spacing, so only rare resonant pairs repel. As \(\theta\) enters the
+chaotic regime, \(\Delta\varphi_{\min}\) grows comparable to the average gap
+between all neighboring levels. Every trajectory is now trapped in a tug-of-war
+between neighbors above and below it: if a level is pushed upward to avoid a
+lower neighbor, it immediately bumps into the neighbor above and is pushed
+back! Accidental doublets are ironed out (bottom-right inset, right comb),
+giving consecutive gaps a balanced ratio around \(0.53\) without freezing
+them into an equal-spacing crystal.
+\end{enumerate}
+
+\subsection{Macroscopic view: comparing \(\langle r\rangle(\theta)\), single-step leakage, and symmetry ceilings}
+
+Separating the statistical plot into its own full-width view
+(Fig.~\ref{fig:r_crossover}) allows us to align the resolved spacing ratio
+\(\langle r\rangle(\theta)\) directly above the exact single-step forbidden
+weight \(\mathcal L_{\sw}(\theta)=\tfrac12\sin^2\theta\), while displaying
+error bars, the finite-size random-matrix confidence band, and all three
+symmetry benchmarks on the same scale.
+
+\begin{figure}[htbp]
+\centering
+\colorlet{gradStart}{soft!70}
+\colorlet{gradBlueA}{accent!12}
+\colorlet{gradBlueB}{accent!15}
+\colorlet{gradBlend}{accent!5!red!6}
+\colorlet{gradRed}{red!12}
+\pgfdeclarehorizontalshading{crossovergrad}{100bp}{
+  color(0bp)=(gradStart);
+  color(25bp)=(gradStart);
+  color(34bp)=(gradBlueA);
+  color(43bp)=(gradBlueB);
+  color(53bp)=(gradBlend);
+  color(64bp)=(gradRed);
+  color(75bp)=(gradRed);
+  color(100bp)=(gradRed)
+}
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ================= TOP PLOT: <r> VS THETA =================
+\begin{scope}[shift={(0,3.45)}]
+\shade[shading=crossovergrad] (0,0) rectangle (12.6,4.8);
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  axis background/.style={fill=none},
+  width=12.6cm, height=4.8cm,
+  xmin=0, xmax=0.44, ymin=0.355, ymax=0.635,
+  xticklabels=\empty,
+  xtick={0,0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40},
+  ylabel={Mean spacing ratio \(\langle r\rangle\)},
+  ytick={0.386,0.45,0.531,0.600},
+  yticklabels={\(0.386\),\(0.450\),\(0.531\),\(0.600\)},
+  title style={font=\bfseries\footnotesize},
+  title={Macroscopic spectral crossover \(\langle r\rangle(\theta)\) on a \(31\times23\) rectangle (resolved \(\mathcal R=\pm1\) sectors)},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize}
+]
+
+% Finite-size GOE/COE +-1 sigma band (0.530 +- 0.010 from Ch. 6)
+\fill[green!45!black, opacity=0.14] (axis cs:0,0.520) rectangle (axis cs:0.44,0.540);
+
+% Three symmetry benchmarks: Poisson, COE (beta=1), and CUE (beta=2)!
+\addplot[gray!85!black, densely dotted, very thick, domain=0:0.44] {0.3863};
+\addplot[red!70!black, dashed, very thick, domain=0:0.44] {0.5307};
+\addplot[violet!75!black, dashdotted, thick, domain=0:0.44] {0.5996};
+
+\node[gray!85!black,font=\scriptsize,anchor=south east] at (axis cs:0.435,0.388)
+  {Poisson (\(0.386\)): integrable / 1-charge-broken walks};
+\node[green!35!black,font=\scriptsize,anchor=south west] at (axis cs:0.008,0.541)
+  {Wigner--Dyson COE (\(\beta=1,\ 0.531\); green band = finite-size GOE \(\pm1\sigma\))};
+\node[violet!80!black,font=\scriptsize,anchor=south west] at (axis cs:0.008,0.602)
+  {Unitary CUE ceiling (\(\beta=2,\ 0.600\)): forbidden while time reversal \(A^2=+\Id\) holds};
+
+% Data curve with error bars (from Chapter 6 31x23 sweep + resolved theta=0)
+\addplot[
+  ink, very thick, mark=*, mark size=1.9pt,
+  error bars/.cd, y dir=both, y explicit
+] coordinates {
+  (0.0,0.386)     +- (0,0.010)
+  (0.03125,0.486) +- (0,0.007)
+  (0.05,0.476)    +- (0,0.007)
+  (0.0625,0.502)  +- (0,0.007)
+  (0.10,0.488)    +- (0,0.007)
+  (0.15,0.500)    +- (0,0.007)
+  (0.20,0.512)    +- (0,0.007)
+  (0.25,0.521)    +- (0,0.007)
+  (0.30,0.521)    +- (0,0.007)
+  (0.3333,0.535)  +- (0,0.007)
+  (0.35,0.535)    +- (0,0.007)
+  (0.40,0.537)    +- (0,0.007)
+};
+
+% Clean Zone annotations placed strictly away from data curve!
+\node[ink,font=\scriptsize,align=center] at (axis cs:0.048,0.418)
+  {\textbf{Zone I}\\cages melt};
+
+\node[accent!80!black,font=\scriptsize,align=center] at (axis cs:0.16,0.442)
+  {\textbf{Zone II:} multi-hop\\percolation on 2D\\mode checkerboard};
+
+\node[red!70!black,font=\scriptsize,align=center] at (axis cs:0.34,0.468)
+  {\textbf{Zone III:} full ergodic\\mixing across \(\Omega\)\\(COE plateau)};
+\end{axis}
+\end{scope}
+
+% ================= BOTTOM ALIGNED STRIP: LEAKAGE L_SW(THETA) =================
+\begin{scope}[shift={(0,0)}]
+\shade[shading=crossovergrad] (0,0) rectangle (12.6,2.8);
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  axis background/.style={fill=none},
+  width=12.6cm, height=2.8cm,
+  xmin=0, xmax=0.44, ymin=0, ymax=0.58,
+  xlabel={Dipole-rotation angle \(\theta/\pi\)},
+  ylabel={\(\mathcal L_{\sw}(\theta)\)},
+  xtick={0,0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40},
+  xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+  ytick={0,0.25,0.50},
+  yticklabels={\(0\),\(0.25\),\(0.50\)},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize}
+]
+
+\addplot[red!70!black, very thick, domain=0:0.44, samples=100]
+  {0.5 * sin(deg(pi*x))^2};
+\fill[red!70!black] (axis cs:0.03125,0.0048) circle (2.1pt);
+
+% Labels placed entirely in the open upper-left white space ABOVE the curve!
+\node[ink,font=\scriptsize,anchor=north west] at (axis cs:0.008,0.555)
+  {Single-step forbidden weight \(\mathcal L_{\sw}=\mathcal L^*_{\sw}=\tfrac12\sin^2\theta\)};
+\draw[->,red!70!black,thin] (axis cs:0.041,0.29) -- (axis cs:0.032,0.025);
+\node[red!70!black,font=\scriptsize,anchor=west,align=left] at (axis cs:0.043,0.335)
+  {\(\theta=\pi/32\): leakage is only \(0.48\%\),\\yet \(\langle r\rangle\) above already jumps to \(0.486\)!};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{Macroscopic spectral transition compared directly with single-step
+mode leakage across the continuous finite-size crossover (smooth background
+gradient; Zones~I--III mark qualitative stages rather than sharp phase
+boundaries). \emph{Top:} Sector-resolved
+spacing ratio \(\langle r\rangle(\theta)\) on \(31\times23\) with
+\(\pm1\sigma\) statistical error bars, shown against the Poisson benchmark
+(\(0.386\)), the time-reversal-symmetric COE benchmark (\(0.531\), with the
+green band marking the finite-size GOE \(\pm1\sigma\) range
+\(0.530\pm0.010\)), and the unreachable unitary CUE ceiling (\(0.600\)).
+\emph{Bottom:} Exact single-step standing-wave leakage
+\(\mathcal L_{\sw}(\theta)=\tfrac12\sin^2\theta\) on the identical
+\(\theta/\pi\) axis, highlighting why multi-step Floquet coherence triggers
+strong level repulsion long before single-step leakage becomes large.}
+\label{fig:r_crossover}
+\end{figure}
+
+Comparing the top and bottom panels of Fig.~\ref{fig:r_crossover} reveals
+four physical lessons that are hidden when \(\langle r\rangle\) or the
+16-cell square is viewed in isolation:
+
+\begin{enumerate}
+\item \textbf{Why a \(0.5\%\) single-step leak already triggers a huge jump in Zone~I (\(0<\theta/\pi\lesssim0.08\)):}
+Glancing vertically from the bottom curve to the top curve at
+\(\theta=\pi/32\) (\(\theta/\pi\simeq0.031\)), the walker has less than a
+\(0.5\%\) chance of leaking out of its standing-wave sector in a \emph{single}
+step, yet \(\langle r\rangle\) has already leaped nearly two-thirds of the
+way from Poisson (\(0.386\)) to COE (\(0.486\))! The reason is that
+eigenstates describe \emph{infinite-time} stationary patterns: a walker
+bounces across the finite box indefinitely, accumulating that small wall
+splashing step after step. Whenever two unperturbed modes sit closer in
+quasi-energy than their coupling amplitude, infinite-time coherent feedback
+hybridizes them completely into a \(50\text{--}50\) avoided crossing, wiping
+out the \(r_j\approx0\) doublets of Fig.~\ref{fig:level_dynamics} immediately.
+At the same time, the melted flat-band fans inject roughly \(700\) new
+dispersive levels per sector into \((0,\pi)\) on \(31\times23\); their
+sweep across the acoustic band edges produces the small finite-size
+reorganization wiggles around \(\theta/\pi\in[0.03,0.10]\).
+
+\item \textbf{Why Zone~II (\(0.08\lesssim\theta/\pi\lesssim0.24\)) climbs gradually:}
+Removing near-zero doublets is only the first step toward chaos. At the
+start of Zone~II, modes whose unperturbed quasi-energies differ by several
+mean spacings still barely talk to one another, leaving eigenstates confined
+to localized neighborhoods of the \((m,n)\) grid (corresponding to the
+partially smeared IPR arcs at \(\theta=\pi/16,\pi/8\) in
+Fig.~\ref{fig:collagegrover}). As \(\mathcal L_{\sw}(\theta)\) rises from
+\(\sim0.05\) to \(\sim0.25\) in the bottom strip, multi-step hybridization
+bridges wider and wider neighborhoods of the 2D checkerboard mode web until
+every state communicates across the entire Brillouin zone, pushing
+\(\langle r\rangle\) steadily from \(0.488\) to \(0.521\).
+
+\item \textbf{Why Zone~III (\(\theta/\pi\gtrsim0.24\)) saturates inside the green COE band even while \(\mathcal L_{\sw}\) keeps rising:}
+Notice the contrast on the right half of Fig.~\ref{fig:r_crossover}: in the
+bottom strip, single-step leakage \(\mathcal L_{\sw}(\theta)\) continues to
+climb steeply from \(0.25\) toward \(0.50\), yet in the top panel
+\(\langle r\rangle\) stops rising and sits flat inside the green finite-size
+GOE/COE band (\(0.530\pm0.010\)). Once the hybridization width exceeds the
+scale needed to mix the whole finite rectangle ergodically, eigenstates are
+already statistically uniform speckles over all sites and directions;
+speeding up local mode scrambling further cannot make an already ergodic
+state ``more ergodic.'' Because all exact conservation laws break immediately
+at \(\theta=0^+\), the continuous background gradient emphasizes that
+Zones~I--III are smooth, finite-size crossover scales (controlled by when the
+mode-scrambling rate catches up with the finite \(N_x\times N_y\) level
+spacing) rather than sharp critical phase boundaries.
+
+\item \textbf{Visualizing the role of symmetries through the three horizontal lines:}
+The three horizontal lines in the top panel summarize the entire symmetry
+hierarchy of the rectangular Grover problem:
+\begin{itemize}
+\item Staying on the \textbf{dotted grey Poisson line (\(0.386\))} means at least
+one spatial conservation law (\(\mathcal I_x\) or \(\mathcal I_y\)) survives
+to partition the spectrum into non-interacting channels.
+\item Reaching the \textbf{dashed red COE plateau (\(0.531\))} proves that
+\emph{both} spatial charges have been broken inside each \(\mathcal R=\pm1\)
+sector, while \textbf{time-reversal loop reciprocity (\(A^2=+\Id\))} remains
+intact so forward and reversed multi-bounce paths interfere constructively.
+\item Reaching the \textbf{dash-dotted purple CUE ceiling (\(0.600\))} is
+strictly forbidden for \(C_G(\theta)\) at every \(\theta\): climbing from
+\(0.531\) to \(0.600\) requires breaking time-reversal symmetry itself (for
+example by threading a magnetic Peierls flux through the rectangle so
+clockwise and counterclockwise loops acquire opposite phases).
+\end{itemize}
+\end{enumerate}
+
+\begin{lesson}{The physical mechanism of Grover integrability breaking}
+Breaking only one spatial conservation law (\(\mathcal I_x\) or
+\(\mathcal I_y\)) roughens one pair of mirrors while leaving the other
+intact; the rectangle slices into decoupled one-dimensional waveguides and
+\emph{never} becomes chaotic. The single-parameter dipole rotation
+\(C_G(\theta)\) reaches chaos because deflecting horizontal current directly
+into vertical current (\(p_x\leftrightarrow p_y\)) shatters \emph{both}
+mirrors at once, melts the destructive-interference plaquette cages, links
+the \((m,n)\) standing waves into a single two-dimensional network of
+avoided crossings, and---because time-reversal symmetry \(A^2=+\Id\)
+survives---locks the Floquet eigenvalues onto the Wigner--Dyson orthogonal
+plateau (\(\langle r\rangle\simeq0.531\)).
 \end{lesson}
 
 

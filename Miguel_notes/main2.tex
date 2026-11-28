@@ -1,0 +1,3706 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{graphicx}
+\graphicspath{{Figures/}}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{17354B}
+\definecolor{accent}{HTML}{267C84}
+\definecolor{soft}{HTML}{EDF4F6}
+
+\pgfplotsset{
+  colormap={signedenv}{color(0cm)=(ink); color(1cm)=(white); color(2cm)=(red!75!black)},
+  colormap={probden}{color(0cm)=(white); color(1cm)=(accent!45); color(2cm)=(ink)}
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ink,
+  urlcolor=accent,
+  citecolor=ink,
+  pdftitle={The Rectangular Grover Billiard: Exact Integrability and Quantum Chaos},
+  pdfauthor={DQW project}
+}
+
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\Id}{I}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\spanof}{\operatorname{span}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\sw}{\mathrm{SW}}
+\newcommand{\exact}{\textbf{Exact result.}\ }
+\newcommand{\recorded}{\textbf{Recorded numerical result.}\ }
+\newcommand{\session}{\textbf{Computed result.}\ }
+
+\newtcolorbox{lesson}[1]{breakable,colback=soft,colframe=accent,
+boxrule=.5pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
+title={#1},fonttitle=\bfseries,coltitle=white}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.45em}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.15}
+\setcounter{tocdepth}{2}
+\renewcommand{\bibname}{References}
+\numberwithin{equation}{chapter}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\vspace*{16mm}
+{\color{accent}\large DISCRETE-TIME QUANTUM WALKS\par}
+\vspace{10mm}
+{\color{ink}\Huge\bfseries The Rectangular Grover Billiard\par}
+\vspace{8mm}
+{\Large Exact Integrability, Spatial Eigenstate Anatomy,\\[1.5mm]
+and the Gradual Onset of Quantum Chaos\par}
+\vspace{14mm}
+{\large Focused three-chapter notes\par}
+\vspace{3mm}
+\vfill
+\begin{lesson}{The guiding question}
+Why does a two-dimensional discrete-time quantum walk driven by the
+four-way-splitting Grover coin remain completely integrable inside a finite
+reflecting rectangle---shaping both its exact spectrum and its characteristic
+eigenstate participation profile---and how does a single continuous local
+deformation gradually shatter those conservation laws and drive the Floquet
+spectrum into Wigner--Dyson quantum chaos?
+\end{lesson}
+\vspace{10mm}
+November 2026
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+
+\chapter*{A reading guide}
+\addcontentsline{toc}{chapter}{A reading guide}
+
+These notes present a self-contained treatment of a single physical model: the
+two-dimensional discrete-time quantum walk in a finite \(N_x\times N_y\)
+reflecting rectangular billiard driven by the Grover coin \(G\) and its
+continuous integrability-breaking deformation \(C_G(\theta)\). Separating what
+belongs to the domain and the shift from what belongs to the coin organizes the
+monograph into three chapters:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}\toprule
+Chapter & Central question & Main ingredients established\\\midrule
+1. Foundations and notation & How is the rectangular quantum billiard defined, and what geometric, symmetry, and mode structures exist before diagonalizing the walk?
+& Hilbert space \(\HH\), ordered Floquet step \(U=S\CC\), stay-and-reverse boundary shift, row/column cycles, \(D_2\) reflections, time reversal, spacing ratios \(\langle r\rangle\) and IPR, coherent wall channels, standing-wave envelopes, the 16-cell compatibility map, and the Grover coin \(G\)\\
+2. Exact integrability of the Grover walk & Why is \(U_G=S(\Id_{\mathrm{pos}}\otimes G)\) completely integrable, why does its eigenstate IPR have a tent-cusp shape, and does the side ratio \(N_x/N_y\) matter?
+& Multipole anatomy of \(G\), Kelvin's method-of-images torus unfolding, local commuting charges \((\mathcal I_x,\mathcal I_y)\), maximal abelian algebra, lattice acoustic wave equation, real-space plaquette caging, closed-form dispersive IPR envelope, and commensurate (\(\gcd>1\)) vs.\ coprime (\(\gcd=1\)) side-ratio physics\\
+3. Integrability breaking and quantum chaos & How does a single continuous parameter destroy Grover integrability and drive \(\langle r\rangle\) from Poisson (\(0.386\)) to Wigner--Dyson COE (\(0.531\))?
+& Dipole-current deflection \(C_G(\theta)\), exact gauge-invariant leakage \(\tfrac12\sin^2\theta\), why breaking only one conserved charge leaves the walk integrable, wall-node splashing, plaquette-cage melting, avoided-crossing level dynamics, and the smooth finite-size crossover\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{One fixed convention throughout.} Internal directions are always
+ordered \((R,L,U,D)\). Position comes first in the tensor product
+\(\HH=\HH_{\mathrm{pos}}\otimes\HH_{\mathrm{coin}}\). Within each discrete
+time step, the homogeneous \(4\times4\) coin acts first at every site and the
+reflecting shift acts second: \(U=S(\Id_{\mathrm{pos}}\otimes C)\). On an
+interior link the shift advances one lattice spacing while keeping the
+direction label; on a blocked boundary link it stays at the site and reverses
+direction with amplitude \(+1\). Moderate coprime rectangles (such as
+\(9\times7\) and \(19\times13\)) are used where individual modes and envelopes
+are visualized, alongside commensurate controls (\(20\times15\)) and larger
+statistical sweeps (\(31\times23\)).
+
+\begingroup
+\setlength{\parskip}{0pt}
+\small
+\tableofcontents
+\endgroup
+
+\clearpage
+\pagenumbering{arabic}
+
+
+% =============================================================================
+% CHAPTER 1
+% =============================================================================
+\chapter{Introduction, Notation, and the Rectangular Walk Framework}
+\label{ch:foundations}
+
+\section{Scope and physical motivation}
+
+In classical mechanics, a point particle bouncing elastically inside a
+two-dimensional \(N_x\times N_y\) rectangle is the canonical example of an
+integrable billiard. Straight-line motion in the interior and specular
+reflections at the flat, orthogonal walls preserve the magnitudes of both
+momentum components, \(|p_x|\) and \(|p_y|\), confining every trajectory to an
+invariant two-dimensional torus in phase space regardless of the aspect ratio
+of the box.
+
+Translating this billiard into a discrete-time quantum walk (DTQW) introduces
+two genuinely new physical ingredients. First, space and time are discrete, so
+evolution is governed directly by a one-step unitary Floquet operator \(U\)
+rather than by a continuum Helmholtz operator \(-\nabla^2\). Second, the walker
+carries a four-dimensional internal ``coin'' state labeling the lattice
+directions \((R,L,U,D)\). At every integer step and at every lattice
+site---even deep inside the bulk, far from any wall---the coin mixes the four
+directions before the shift moves the walker. For the Grover diffusion coin
+\(G\), every incoming direction splits with equal probability \(1/4\) into all
+four outgoing directions. Naive ray intuition suggests that four-way bulk
+diffraction repeated at every site, combined with hard-wall reflections, ought
+to scramble trajectories immediately. Yet the rectangular Grover walk is
+\emph{completely integrable} in an exact operator-algebraic and analytical
+sense, while a single continuous phase-preserving rotation of the Grover coin
+destroys that integrability and drives the Floquet spectrum into random-matrix
+universality.
+
+Before proving exact integrability in Chapter~\ref{ch:integrability} and
+exploring its breakdown in Chapter~\ref{ch:breaking}, this chapter establishes
+all required mathematical definitions, notation, boundary rules, symmetry
+classifications, spectral diagnostics, and geometric standing-wave tools. A
+single principle organizes the setup: \emph{separate what is fixed by the
+lattice domain and the reflecting shift from what depends on the coin.}
+
+
+\section{Hilbert space, onsite coin, shift, and the Floquet step}
+\label{sec:hilbertstep}
+
+\subsection{Position space and the four internal direction states}
+
+Let \(\Omega\) denote the finite rectangular set of allowed lattice positions,
+\begin{equation}
+\Omega=\{1,\ldots,N_x\}\times\{1,\ldots,N_y\},\qquad
+N=N_xN_y.
+\label{eq:omegadef}
+\end{equation}
+Unless a square control (\(N_x=N_y\)) is explicitly noted, we consider
+nonsquare rectangles \(N_x\neq N_y\), where \(N_x\) and \(N_y\) count discrete
+sites along the horizontal (\(x\)) and vertical (\(y\)) axes. At each site
+\(\mathbf r=(x,y)\in\Omega\), the walker carries one of four orthonormal
+internal states ordered throughout these notes as
+\begin{equation}
+(R,L,U,D),
+\end{equation}
+representing rightward, leftward, upward, and downward motion. The full
+Hilbert space is the tensor product
+\begin{equation}
+\HH=\HH_{\mathrm{pos}}\otimes\HH_{\mathrm{coin}}
+=\HH_x\otimes\HH_y\otimes\mathbb C^4,\qquad
+\dim\HH=4N_xN_y\equiv D,
+\label{eq:Hdef}
+\end{equation}
+with \(\HH_x=\mathbb C^{N_x}\), \(\HH_y=\mathbb C^{N_y}\), and orthonormal
+computational basis \(\{\ket{x,y,d}:(x,y)\in\Omega,\ d\in\{R,L,U,D\}\}\). A
+basis vector specifies \emph{both} where the walker sits and which direction
+label it carries. At integer time \(n\in\mathbb Z_{\ge0}\), a normalized state
+is a coherent superposition
+\begin{equation}
+\ket{\psi_n}=\sum_{(x,y)\in\Omega}\sum_{d\in\{R,L,U,D\}}
+\psi_d(x,y;n)\,\ket{x,y,d},\qquad
+\sum_{x,y,d}|\psi_d(x,y;n)|^2=1.
+\end{equation}
+Because complex amplitudes \(\psi_d(x,y;n)\in\mathbb C\) add before squared
+moduli are taken, single-step transition probabilities alone never determine
+the multi-step quantum walk.
+
+\subsection{The homogeneous coin, transport shift, and ordered Floquet product}
+
+One discrete time step combines two unitary operations on \(\HH\):
+\begin{enumerate}
+\item \textbf{The onsite coin \(\CC\):} Let \(C\in U(4)\) be a \(4\times4\)
+unitary matrix. Throughout this work the coin is \emph{homogeneous}---the exact
+same matrix \(C\) acts at every site \((x,y)\in\Omega\) and at every step:
+\begin{equation}
+\CC=\Id_{\mathrm{pos}}\otimes C,\qquad
+\CC\ket{x,y,a}=\sum_{d\in\{R,L,U,D\}} C_{da}\ket{x,y,d}.
+\end{equation}
+Rows of \(C\) label output directions \(d\) and columns label input directions
+\(a\). Acting trivially on \(\HH_{\mathrm{pos}}\), \(\CC\) mixes internal
+amplitudes onsite without moving weight between sites.
+\item \textbf{The shift \(S\):} Transport across the lattice and reflection at
+its walls are implemented by a \(D\times D\) unitary operator \(S\) on \(\HH\),
+specified in Section~\ref{sec:shiftrules}.
+\end{enumerate}
+
+One complete step of the quantum walk is the ordered product
+\begin{equation}
+\boxed{
+U_C=S\CC=S(\Id_{\mathrm{pos}}\otimes C),\qquad
+\ket{\psi_{n+1}}=U_C\ket{\psi_n}.
+}
+\label{eq:step}
+\end{equation}
+Operators act from right to left: \emph{coin first, shift second}. On any basis
+ket,
+\begin{equation}
+U_C\ket{x,y,a}=\sum_{d\in\{R,L,U,D\}} C_{da}\,S\ket{x,y,d}.
+\end{equation}
+In general \(S\CC\neq\CC S\), so fixing this order is part of defining the
+walk. Evolution is strictly deterministic and unitary:
+\begin{equation}
+U_C^\dagger U_C=\CC^\dagger S^\dagger S\CC=\Id_D.
+\end{equation}
+
+Because the same update \(U_C\) is iterated at every integer time
+(\(\ket{\psi_n}=U_C^n\ket{\psi_0}\)), \(U_C\) is the \textbf{Floquet operator}
+of the system. Unitarity guarantees an orthonormal eigenbasis
+\(\{\ket{\phi_j}\}_{j=1}^D\) with unit-modulus eigenvalues:
+\begin{equation}
+U_C\ket{\phi_j}=\lambda_j\ket{\phi_j}=e^{i\varphi_j}\ket{\phi_j},\qquad
+\varphi_j\equiv\varphi_j+2\pi.
+\end{equation}
+The real angles \(\varphi_j\in(-\pi,\pi]\) are the \textbf{quasi-energies} (or
+eigenphases), playing the role of energy in time-periodic dynamics without
+invoking any continuous-time approximation.
+
+\subsection{Keeping operator dimensions distinct}
+
+Local \(4\times4\) matrices on coin space will repeatedly be compared against
+full \(D\times D\) operators on \(\HH\) and restricted sector matrices:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}\toprule
+Object & Space on which it acts & Matrix size\\\midrule
+Local coin \(C\), direction reflection \(\sigma_{x,y}\), reversal \(J\) & Internal coin space \(\mathbb C^4\) & \(4\times4\)\\
+Full coin \(\CC=\Id_{\mathrm{pos}}\otimes C\) & Full space \(\HH=\HH_{\mathrm{pos}}\otimes\mathbb C^4\) & \(D\times D\)\\
+Shift \(S\), Floquet step \(U_C\), global symmetry or mode projector \(P_a\) & Full space \(\HH\) & \(D\times D\)\\
+Restricted sector block \(U_a\) on \(\HH_a=\operatorname{im}P_a\) & Invariant subspace of rank \(r_a=\Tr P_a\) & \(r_a\times r_a\)\\\bottomrule
+\end{tabularx}
+\end{center}
+
+
+\section{The reflecting shift on the rectangle}
+\label{sec:shiftrules}
+
+\subsection{Interior transport and the stay-and-reverse wall prescription}
+
+Associate the four internal labels with unit lattice displacements
+\begin{equation}
+\delta_R=(1,0),\qquad \delta_L=(-1,0),\qquad
+\delta_U=(0,1),\qquad \delta_D=(0,-1),
+\end{equation}
+and write \(\bar d\) for the opposite direction (\(\bar R=L\), \(\bar L=R\),
+\(\bar U=D\), \(\bar D=U\)). On any finite site set \(\Omega\), the
+\textbf{moving, stay-and-reverse shift} is defined by
+\begin{equation}
+\boxed{
+S\ket{\mathbf r,d}=
+\begin{cases}
+\ket{\mathbf r+\delta_d,d},&\mathbf r+\delta_d\in\Omega,\\
+\ket{\mathbf r,\bar d},&\mathbf r+\delta_d\notin\Omega.
+\end{cases}
+}
+\label{eq:moving}
+\end{equation}
+On the \(N_x\times N_y\) rectangle \(\Omega\), Eq.~\eqref{eq:moving} reads
+explicitly along \(x\):
+\begin{align}
+S\ket{x,y,R}&=
+\begin{cases}\ket{x+1,y,R},&1\le x<N_x,\\\ket{N_x,y,L},&x=N_x,\end{cases}
+&
+S\ket{x,y,L}&=
+\begin{cases}\ket{x-1,y,L},&1<x\le N_x,\\\ket{1,y,R},&x=1,\end{cases}
+\label{eq:shifth}
+\end{align}
+and along \(y\):
+\begin{align}
+S\ket{x,y,U}&=
+\begin{cases}\ket{x,y+1,U},&1\le y<N_y,\\\ket{x,N_y,D},&y=N_y,\end{cases}
+&
+S\ket{x,y,D}&=
+\begin{cases}\ket{x,y-1,D},&1<y\le N_y,\\\ket{x,1,U},&y=1.\end{cases}
+\label{eq:shiftv}
+\end{align}
+
+Four exact properties of Eqs.~\eqref{eq:shifth}--\eqref{eq:shiftv} underpin all
+subsequent results:
+\begin{enumerate}
+\item \emph{Timing of wall reflection:} Arriving at \(x=N_x\) with label \(R\)
+does not flip the direction yet; reversal occurs on the next step when the
+blocked outward move keeps the site fixed and flips \(R\mapsto L\) with
+amplitude \(+1\).
+\item \emph{Corners need no extra prescription:} Because moves are purely
+axial, a corner site such as \((1,1)\) simply presents two independent blocked
+outward channels (\(L\mapsto R\) and \(D\mapsto U\)).
+\item \emph{Permutation unitarity:} Every basis state \(\ket{x,y,d}\) has a
+unique image and unique predecessor under \(S\), making \(S\) a real
+\(D\times D\) permutation matrix with \(S^{-1}=S^{\mathsf T}=S^\dagger\).
+\item \emph{Direction-reversal relation:} With the local direction-exchange
+matrix
+\begin{equation}
+J=\begin{pmatrix}
+0&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&0
+\end{pmatrix},\qquad J^2=\Id_4,\qquad \mathcal J=\Id_{\mathrm{pos}}\otimes J,
+\label{eq:Jdef}
+\end{equation}
+reversing direction before and after \(S\) retraces every interior and wall
+step:
+\begin{equation}
+\boxed{\mathcal J S\mathcal J=S^{-1}.}
+\label{eq:reverser}
+\end{equation}
+Equation~\eqref{eq:reverser} is a \emph{reversing} identity, not a commutation
+relation.
+\end{enumerate}
+
+Away from the boundaries, bulk plane waves \(\ket{x,y}\mapsto e^{i(k_x x+k_y y)}\)
+evolve locally under the \(4\times4\) Bloch matrix
+\begin{equation}
+U_{\mathrm{bulk}}(k_x,k_y)=\Lambda(k_x,k_y)C,\qquad
+\Lambda(k_x,k_y)=\diag(e^{-ik_x},e^{ik_x},e^{-ik_y},e^{ik_y}),
+\label{eq:ubulk}
+\end{equation}
+but hard walls break translation symmetry so plane waves alone do not solve the
+bounded rectangle.
+
+\subsection{Row and column cycles and the coinless baseline \texorpdfstring{\(C=\Id_4\)}{C = I}}
+\label{sec:identitycoin}
+
+Before inserting a nontrivial coin, inspect \(S\) on its own---the coinless
+reference walk \(U_{\Id}=S(\Id_{\mathrm{pos}}\otimes\Id_4)=S\). Because
+horizontal steps preserve \(y\) and vertical steps preserve \(x\), \(\HH\)
+splits into \(N_y\) horizontal row spaces \(\HH_y^H=\spanof\{\ket{x,y,R},\ket{x,y,L}\}\)
+(\(\dim=2N_x\)) and \(N_x\) vertical column spaces
+\(\HH_x^V=\spanof\{\ket{x,y,U},\ket{x,y,D}\}\) (\(\dim=2N_y\)):
+\begin{equation}
+\HH=\left(\bigoplus_{y=1}^{N_y}\HH_y^H\right)
+\oplus\left(\bigoplus_{x=1}^{N_x}\HH_x^V\right),\qquad
+N_y(2N_x)+N_x(2N_y)=4N_xN_y.
+\label{eq:rowsum}
+\end{equation}
+Along each row \(y\), \(S\) cycles through all \(2N_x\) states
+(\(\ket{1,y,R}\to\cdots\to\ket{N_x,y,R}\to\ket{N_x,y,L}\to\cdots\to\ket{1,y,L}\to\ket{1,y,R}\)),
+and similarly along each column \(x\) in a cycle of length \(2N_y\). Discrete
+Fourier transformation along each cycle gives the minimal shift period
+\begin{equation}
+S^{\,2\operatorname{lcm}(N_x,N_y)}=\Id_D,\qquad
+2\operatorname{lcm}(N_x,N_y)=\frac{2N_xN_y}{\gcd(N_x,N_y)},
+\end{equation}
+and the exact root-of-unity spectrum (Fig.~\ref{fig:identitycycles}):
+\begin{equation}
+\spec S=\Big\{e^{i\pi k/N_x}\Big\}_{k=0}^{2N_x-1}\ \text{(each }N_y\text{ times)}
+\;\cup\;
+\Big\{e^{i\pi k/N_y}\Big\}_{k=0}^{2N_y-1}\ \text{(each }N_x\text{ times)}.
+\label{eq:identityspectrum}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ================= TOP LEFT: ROW SHIFT CYCLE =================
+\begin{scope}[shift={(0,3.15)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!45] (0,0) rectangle (5.80,2.95);
+\node[font=\bfseries\scriptsize,ink] at (2.90,2.68)
+  {(a) Row cycle of \(S\) (\(N_x=4\), length \(8\))};
+\foreach \ix/\xx in {1/0.95, 2/2.25, 3/3.55, 4/4.85}{
+  \fill[ink] (\xx,1.90) circle (2.2pt);
+  \node[ink,font=\tiny,above] at (\xx,1.98) {\(\ket{\ix,R}\)};
+  \fill[red!70!black] (\xx,0.78) circle (2.2pt);
+  \node[red!70!black,font=\tiny,below] at (\xx,0.70) {\(\ket{\ix,L}\)};
+}
+\foreach \xa/\xb in {1.12/2.08, 2.42/3.38, 3.72/4.68}{
+  \draw[->,thick,accent] (\xa,1.90) -- (\xb,1.90);
+  \draw[->,thick,red!70!black] (\xb,0.78) -- (\xa,0.78);
+}
+\draw[->,thick,ink] (4.97,1.82) to[bend left=42] node[right,font=\tiny]{wall} (4.97,0.86);
+\draw[->,thick,ink] (0.83,0.86) to[bend left=42] node[left,font=\tiny]{wall} (0.83,1.82);
+\end{scope}
+
+% ================= BOTTOM LEFT: SPECTRUM ON UNIT CIRCLE =================
+\begin{scope}[shift={(0,0)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!45] (0,0) rectangle (5.80,2.95);
+\node[font=\bfseries\scriptsize,ink] at (2.90,2.68)
+  {(b) Exact spectrum of \(U=S\) on \(8\times5\)};
+\draw[gray!60, thin] (1.45,1.32) circle (0.96cm);
+\foreach \k in {0,...,15}{
+  \pgfmathsetmacro{\ang}{\k*22.5}
+  \draw[ink, thick] ({1.45+0.96*cos(\ang)},{1.32+0.96*sin(\ang)}) circle (2.0pt);
+}
+\foreach \k in {0,...,9}{
+  \pgfmathsetmacro{\ang}{\k*36.0}
+  \fill[red!70!black] ({1.45+0.96*cos(\ang)-0.052},{1.32+0.96*sin(\ang)-0.052}) rectangle ++(0.104,0.104);
+}
+% Legend inside right half of card
+\draw[ink, thick] (2.82,1.86) circle (2.1pt);
+\node[ink,font=\tiny,right] at (2.94,1.86) {rows: \(e^{i\pi k/8}\) (\(\times5\))};
+\fill[red!70!black] (2.768,1.348) rectangle ++(0.104,0.104);
+\node[red!70!black,font=\tiny,right] at (2.94,1.40) {cols: \(e^{i\pi k/5}\) (\(\times8\))};
+\node[gray!85!black,font=\tiny,align=left,right] at (2.72,0.72)
+  {Period \(2\operatorname{lcm}(8,5)=80\);\\rows \& cols decoupled};
+\end{scope}
+
+% ================= RIGHT: STANDING-WAVE ROTATION =================
+\begin{scope}[shift={(7.35,0.45)}]
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  width=6.55cm, height=5.15cm,
+  xmin=0, xmax=16, ymin=-0.04, ymax=1.34,
+  xlabel={Step \(t\)},
+  ylabel={Channel weight},
+  xtick={0,4,8,12,16},
+  ytick={0,0.5,1.0},
+  yticklabels={\(0\),\(0.5\),\(1.0\)},
+  title style={font=\bfseries\scriptsize,ink,align=center},
+  title={(c) Standing-wave view of \(S\) (\(N_x=8,\ m=2\))},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize}
+]
+\addplot[accent!85!black, dashed, thick, domain=0:16] {1.0};
+\addplot[ink, thick, domain=0:16, samples=120] {cos(deg(pi*x/4))^2};
+\addplot[red!70!black, thick, domain=0:16, samples=120] {sin(deg(pi*x/4))^2};
+\addplot[ink, only marks, mark=*, mark size=1.7pt, domain=0:16, samples=17]
+  {cos(deg(pi*x/4))^2};
+\addplot[red!70!black, only marks, mark=square*, mark size=1.5pt, domain=0:16, samples=17]
+  {sin(deg(pi*x/4))^2};
+
+\node[ink,font=\scriptsize,anchor=west] at (axis cs:0.4,1.24)
+  {\(\bullet\) cosine state \(\ket{f_2^x;h_+}\)};
+\node[red!70!black,font=\scriptsize,anchor=west] at (axis cs:0.4,1.12)
+  {\(\blacksquare\) sine state \(\ket{g_2^x;h_-}\)};
+\node[accent!85!black,font=\scriptsize,anchor=east] at (axis cs:15.7,1.12)
+  {dashed: sum \(=1\)};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{The coinless baseline \(U=S\) (\(C=\Id_4\)).
+(a) Along each row, \(S\) forms a closed cycle of \(2N_x\) basis states via
+wall reversals.
+(b) Exact root-of-unity spectrum \eqref{eq:identityspectrum} on an \(8\times5\)
+rectangle.
+(c) Viewed in the standing-wave basis of Section~\ref{sec:sixteen}, \(S\)
+rotates \(\ket{f_m^x;h_+}\) into \(\ket{g_m^x;h_-}\) and back by angle
+\(\pi m/N_x\) per step while keeping total weight strictly inside the pair.}
+\label{fig:identitycycles}
+\end{figure}
+
+
+\section{Symmetries, time reversal, and spectral diagnostics}
+\label{sec:symdiagnostics}
+
+\subsection{Conserved observables and invariant sector decompositions}
+
+A linear operator \(Q\) on \(\HH\) is a \textbf{conserved observable} of \(U\)
+if \([U,Q]=0\). By the product identity
+\begin{equation}
+[U,Q]=S[\CC,Q]+[S,Q]\CC,
+\label{eq:prodcomm}
+\end{equation}
+any shift-conserved operator (\([S,Q]=0\)) survives in the full walk if and
+only if it commutes with the coin:
+\begin{equation}
+[U,Q]=0\quad\Longleftrightarrow\quad [\CC,Q]=0
+\qquad(\text{whenever }[S,Q]=0).
+\label{eq:shiftbridge}
+\end{equation}
+A complete family of mutually orthogonal conserved projectors \(\{P_a\}\)
+(\(\sum_a P_a=\Id_D\)) decomposes \(\HH=\bigoplus_a\HH_a\) and
+\(U=\bigoplus_a U_a\). Crucially, \emph{coarse point-group symmetries} (a fixed
+handful of parity blocks whose dimensions \(r_a\propto N\) grow with the area)
+must be distinguished from \emph{complete integrable reductions} (\(\sim N\)
+explicit sectors of bounded \(O(1)\) dimension constructed prior to
+diagonalizing \(U\)).
+
+\subsection{Geometric reflections of the rectangle}
+\label{sec:rectsym}
+
+Reflecting site coordinates in a rectangle must simultaneously reflect internal
+directions. Define the \(4\times4\) local mirror matrices on \((R,L,U,D)\):
+\begin{equation}
+\sigma_x=\begin{pmatrix}
+0&1&0&0\\1&0&0&0\\0&0&1&0\\0&0&0&1
+\end{pmatrix},\qquad
+\sigma_y=\begin{pmatrix}
+1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0
+\end{pmatrix},\qquad
+\sigma_x\sigma_y=\sigma_y\sigma_x=J,
+\label{eq:sigmaxydef}
+\end{equation}
+and the combined full-space midline reflections:
+\begin{align}
+\mathcal P_x\ket{x,y,d}&=\ket{N_x+1-x,\,y,\,\sigma_x(d)},\\
+\mathcal P_y\ket{x,y,d}&=\ket{x,\,N_y+1-y,\,\sigma_y(d)},\\
+\mathcal R\ket{x,y,d}&=\mathcal P_x\mathcal P_y\ket{x,y,d}
+=\ket{N_x+1-x,\,N_y+1-y,\,\bar d}.
+\end{align}
+The shift commutes with all three involutions on both interior and wall states:
+\begin{equation}
+\boxed{[S,\mathcal P_x]=[S,\mathcal P_y]=[S,\mathcal R]=0.}
+\end{equation}
+For \(N_x\neq N_y\), they form the abelian group
+\(D_2=\{\Id,\mathcal P_x,\mathcal P_y,\mathcal R\}\cong\mathbb Z_2\times\mathbb Z_2\),
+with joint parity projectors
+\begin{equation}
+\Pi_{p_xp_y}=\frac14(\Id+p_x\mathcal P_x)(\Id+p_y\mathcal P_y),\qquad
+p_x,p_y\in\{+1,-1\}.
+\label{eq:parityproj}
+\end{equation}
+When \(\mathcal R\) alone survives, \(\Tr\mathcal R=0\), so
+\(\Pi_\pm=\tfrac12(\Id\pm\mathcal R)\) split \(\HH\) into two equal sectors of
+dimension \(2N\). By Eq.~\eqref{eq:shiftbridge}, a homogeneous coin \(C\)
+preserves \(\mathcal P_x\), \(\mathcal P_y\), or \(\mathcal R\) iff
+\([C,\sigma_x]=0\), \([C,\sigma_y]=0\), or \([C,J]=0\), respectively (plus
+diagonal reflection when \(N_x=N_y\) and \([C,\tau]=0\)).
+
+\subsection{Time reversal, conjugate pairing, and spectral rotations}
+\label{sec:TR}
+
+Let \(K\) denote complex conjugation in the computational basis
+\(\ket{x,y,d}\). Four distinct symmetry-type relations occur in rectangular
+walks:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}\toprule
+Operator relation & Nature of \(A\) or \(V\) & Spectral / physical consequence\\\midrule
+\([U,Q]=0\) & Linear Hermitian or unitary & Invariant eigenspaces; must be resolved before spacing analysis\\
+\(AUA^{-1}=U\) & Commuting antiunitary (e.g.\ \(K\) for real \(U\), or \(\mathcal P_x K\)) & Pairs \(e^{i\varphi}\) with \(e^{-i\varphi}\) inside preserved sectors; restricts independent phases to \((0,\pi)\)\\
+\(AUA^{-1}=U^{-1}\) & Reversing antiunitary (\textbf{Floquet time reversal}) & If \(A^2=+\Id\) inside a chaotic sector, places level repulsion in the orthogonal class (COE, \(\beta=1\)) rather than unitary (CUE, \(\beta=2\))\\
+\(VUV^\dagger=e^{i\alpha}U\) & Unitary spectral rotation & Rotates the spectrum rigidly by angle \(\alpha\); \(V\) does \emph{not} commute with \(U\)\\\bottomrule
+\end{tabularx}
+\end{center}
+
+Using the spatial inversion \(P_0=\mathcal R\mathcal J\) (which reflects
+\((x,y)\mapsto(N_x+1-x,N_y+1-y)\) without changing \(d\) and satisfies
+\(P_0 S P_0=S^{-1}\)), any \emph{symmetric} homogeneous coin (\(C=C^{\mathsf T}\),
+so \(K\CC K=\CC^\dagger\)) admits an exact orthogonal-class Floquet time
+reversal:
+\begin{equation}
+\boxed{
+A=\CC^\dagger P_0 K
+\quad\Longrightarrow\quad
+AUA^{-1}=U^{-1},\qquad A^2=+\Id.
+}
+\label{eq:TRconstruction}
+\end{equation}
+
+\subsection{Spectral spacing ratios and eigenstate participation (IPR)}
+\label{sec:r_and_ipr}
+
+Within a single resolved unitary symmetry sector and independent phase window
+\((0,\pi)\) (with exact flat bands at \(0,\pi\) removed), let
+\(\varphi_1<\varphi_2<\cdots<\varphi_M\) be the sorted eigenphases and
+\(s_j=\varphi_{j+1}-\varphi_j\) the consecutive spacings. The adjacent spacing
+ratio \cite{atas} is
+\begin{equation}
+\widetilde r_j=\frac{\min(s_j,s_{j+1})}{\max(s_j,s_{j+1})}\in[0,1],\qquad
+\langle r\rangle=\frac1{M-2}\sum_{j=1}^{M-2}\widetilde r_j,
+\label{eq:rdef}
+\end{equation}
+with large-size benchmarks
+\begin{equation}
+\boxed{
+\langle r\rangle_{\mathrm{Poisson}}=2\ln2-1\simeq0.3863,\quad
+\langle r\rangle_{\mathrm{COE/GOE}\,(\beta=1)}\simeq0.5307,\quad
+\langle r\rangle_{\mathrm{CUE/GUE}\,(\beta=2)}\simeq0.5996.
+}
+\label{eq:rbenchmarks}
+\end{equation}
+For each normalized Floquet eigenstate \(\ket{\phi_j}\), we also measure
+real-space localization via its site probability
+\(P_j(x,y)=\sum_d|\langle x,y,d|\phi_j\rangle|^2\) and \textbf{spatial inverse
+participation ratio (IPR)}:
+\begin{equation}
+\mathrm{IPR}(\ket{\phi_j})=\sum_{(x,y)\in\Omega}P_j(x,y)^2\in\Big[\frac1N,\,1\Big],
+\qquad
+N\,\mathrm{IPR}(\ket{\phi_j})\in[1,\,N].
+\label{eq:iprdef}
+\end{equation}
+Rescaling by \(N=N_xN_y\) makes \(N\,\mathrm{IPR}\) directly comparable across
+different rectangle sizes: \(N\,\mathrm{IPR}=1\) for a spatially uniform state,
+\(N\,\mathrm{IPR}=N\) for a state trapped on a single site, and
+\(N\,\mathrm{IPR}\simeq1.50\) for a four-component real Gaussian (COE) chaotic
+eigenstate.
+
+
+\section{Coherent wall channels, standing waves, and the 16-cell map}
+\label{sec:sixteen}
+
+Before specializing to Grover, we construct the geometric standing-wave basis
+fixed by the rectangle and its reflecting shift alone (Fig.~\ref{fig:wallmask}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ================= TOP LEFT: WALL REVERSAL & COHERENT CHANNELS =================
+\begin{scope}[shift={(0,4.85)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!45] (0,0) rectangle (5.75,4.25);
+\node[font=\bfseries\scriptsize,ink,align=center] at (2.875,3.88)
+  {(a) Wall exchange \(J\) and channels};
+% Two grey walls + 4 sites
+\fill[gray!65] (0.44,1.65) rectangle (0.60,3.25);
+\fill[gray!65] (5.15,1.65) rectangle (5.31,3.25);
+\foreach \ix/\xx in {1/1.15, 2/2.30, 3/3.45, 4/4.60}{
+  \fill[ink] (\xx,2.45) circle (2.4pt);
+  \node[ink,font=\tiny] at (\xx,2.12) {\(x{=}\ix\)};
+}
+\foreach \xa/\xb in {1.33/2.12, 2.48/3.27, 3.63/4.42}{
+  \draw[->,thick,accent] (\xa,2.82) -- (\xb,2.82);
+  \draw[->,thick,red!70!black] (\xb,1.82) -- (\xa,1.82);
+}
+\node[accent!85!black,font=\tiny] at (2.875,3.12) {\(\ket R\): moves right};
+\node[red!70!black,font=\tiny] at (2.875,1.52) {\(\ket L\): moves left};
+\draw[->,thick,ink] (4.76,2.78) to[bend left=45] (4.76,1.88);
+\draw[->,thick,ink] (0.99,1.88) to[bend left=45] (0.99,2.78);
+\node[ink,font=\tiny,align=center] at (2.875,0.68)
+  {Walls act as \(R\leftrightarrow L\) and \(U\leftrightarrow D\):\\[2pt]
+   \(\ket{h_\pm}=\tfrac{\ket R\pm\ket L}{\sqrt2},\ \ \ket{v_\pm}=\tfrac{\ket U\pm\ket D}{\sqrt2}\ \ (J=\pm1)\)};
+\end{scope}
+
+% ================= TOP RIGHT: COSINE & SINE ENVELOPES =================
+\begin{scope}[shift={(7.25,5.25)}]
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  width=6.75cm, height=3.65cm,
+  xmin=-0.35, xmax=7.35, ymin=-0.88, ymax=1.05,
+  xlabel={Site \(x\) (open marks = mirror images)},
+  ylabel={Amplitude},
+  xtick={0,1,2,3,4,5,6,7},
+  ytick={-0.5,0,0.5},
+  yticklabels={\(-0.5\),\(0\),\(0.5\)},
+  title style={font=\bfseries\scriptsize,ink},
+  title={(b) Half-site envelopes (\(L=6,\ m=2\))},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize}
+]
+\draw[gray!55, very thick] (axis cs:0.5,-0.88) -- (axis cs:0.5,0.72);
+\draw[gray!55, very thick] (axis cs:6.5,-0.88) -- (axis cs:6.5,0.72);
+\draw[gray!45, thin] (axis cs:-0.35,0) -- (axis cs:7.35,0);
+
+\addplot[ink, thick, domain=-0.1:7.1, samples=100]
+  {sqrt(2/6)*cos(deg(2*pi*(x-0.5)/6))};
+\addplot[red!70!black, thick, domain=-0.1:7.1, samples=100]
+  {sqrt(2/6)*sin(deg(2*pi*(x-0.5)/6))};
+
+% Interior sites x=1..6
+\addplot[ink, only marks, mark=*, mark size=1.9pt] coordinates {
+  (1,0.5000) (2,0.0000) (3,-0.5000) (4,-0.5000) (5,0.0000) (6,0.5000)
+};
+\addplot[red!70!black, only marks, mark=square*, mark size=1.7pt] coordinates {
+  (1,0.2887) (2,0.5774) (3,0.2887) (4,-0.2887) (5,-0.5774) (6,-0.2887)
+};
+% Mirror sites x=0, 7
+\addplot[ink, only marks, mark=o, mark size=2.1pt, thick] coordinates {
+  (0,0.5000) (7,0.5000)
+};
+\addplot[red!70!black, only marks, mark=square, mark size=1.9pt, thick] coordinates {
+  (0,-0.2887) (7,0.2887)
+};
+
+\node[ink,font=\tiny,anchor=west] at (axis cs:-0.18,0.88)
+  {\(\bullet\ f_m(x)\): even (\(h_+,v_+\))};
+\node[red!70!black,font=\tiny,anchor=east] at (axis cs:7.18,0.88)
+  {\(\blacksquare\ g_m(x)\): odd (\(h_-,v_-\))};
+\node[gray!80!black,font=\tiny] at (axis cs:3.5,-0.74)
+  {\(f_m(0)=+f_m(1),\ \ g_m(0)=-g_m(1)\)};
+\end{axis}
+\end{scope}
+
+% ================= BOTTOM: 16-CELL COHERENT MASK =================
+\begin{scope}[shift={(2.90,0.35)}]
+\node[font=\bfseries\scriptsize,ink] at (4.20,3.70)
+  {(c) The 16-cell coherent coin square \(\widetilde C=Q^\dagger CQ\) and envelope compatibility rule};
+% 4x4 grid of 2.1cm x 0.85cm cells -> 8.4cm x 3.4cm anchored at (0,0)
+\fill[soft!55] (0,0) rectangle (8.40,3.40);
+\draw[pattern=north east lines, pattern color=red!20, draw=none]
+  (0,0) rectangle (8.40,3.40);
+% Allowed 2+1+1 green/accent cells
+\fill[accent!22] (0,1.70) rectangle (4.20,3.40);
+\fill[accent!22] (4.20,0.85) rectangle (6.30,1.70);
+\fill[accent!22] (6.30,0.00) rectangle (8.40,0.85);
+\draw[gray!55, thin] (0,0) grid[xstep=2.10,ystep=0.85] (8.40,3.40);
+\draw[accent!90!black, very thick, densely dashed] (0,1.70) rectangle (4.20,3.40);
+\draw[accent!90!black, very thick, densely dashed] (4.20,0.85) rectangle (6.30,1.70);
+\draw[accent!90!black, very thick, densely dashed] (6.30,0.00) rectangle (8.40,0.85);
+\draw[ink, thick] (0,0) rectangle (8.40,3.40);
+
+% Cell text
+\foreach \cx/\cy in {1.05/2.975, 3.15/2.975, 1.05/2.125, 3.15/2.125, 5.25/1.275, 7.35/0.425}{
+  \node[accent!70!black,font=\bfseries\scriptsize] at (\cx,\cy) {allowed};
+}
+\foreach \cx/\cy in {5.25/2.975, 7.35/2.975, 5.25/2.125, 7.35/2.125,
+                     1.05/1.275, 3.15/1.275, 7.35/1.275,
+                     1.05/0.425, 3.15/0.425, 5.25/0.425}{
+  \node[red!70!black,font=\scriptsize] at (\cx,\cy) {forbidden};
+}
+% Row & Column labels
+\foreach \lbl/\env/\ix/\iy in {
+  {h_+}/{f^xf^y}/1.05/2.975,
+  {v_+}/{f^xf^y}/3.15/2.125,
+  {h_-}/{g^xf^y}/5.25/1.275,
+  {v_-}/{f^xg^y}/7.35/0.425
+}{
+  \node[ink,font=\scriptsize,align=center] at (\ix,-0.32) {\(\lbl\ (\env)\)};
+  \node[ink,font=\scriptsize,left] at (-0.12,\iy) {\(\lbl\ (\env)\)};
+}
+\node[ink,font=\scriptsize] at (4.20,-0.78) {Input channel (column)};
+\node[ink,font=\scriptsize,rotate=90] at (-1.85,1.70) {Output channel (row)};
+\end{scope}
+\end{tikzpicture}
+\caption{Construction of the standing-wave compatibility test before choosing
+a coin.
+(a) Wall reflections act as \(R\leftrightarrow L\) and \(U\leftrightarrow D\),
+singling out the coherent eigenvectors \(\ket{h_\pm}\) and \(\ket{v_\pm}\).
+(b) Even (\(f_m\), parity \(+1\)) and odd (\(g_m\), parity \(-1\)) half-site
+standing-wave envelopes on \(L=6\) sites (\(m=2\)).
+(c) Any homogeneous coin written in the coherent basis \((h_+,v_+,h_-,v_-)\):
+only the six dashed cells preserve the channel envelopes of \(\mathcal K_{mn}\).}
+\label{fig:wallmask}
+\end{figure}
+
+\subsection{The coherent wall-adapted internal basis}
+
+Diagonalizing the wall exchanges \(R\leftrightarrow L\) and
+\(U\leftrightarrow D\) defines the orthonormal \textbf{coherent basis} of
+\(\mathbb C^4\):
+\begin{equation}
+\boxed{
+\ket{h_\pm}=\frac{\ket R\pm\ket L}{\sqrt2},\qquad
+\ket{v_\pm}=\frac{\ket U\pm\ket D}{\sqrt2},\qquad
+J\ket{h_\pm}=\pm\ket{h_\pm},\quad J\ket{v_\pm}=\pm\ket{v_\pm}.
+}
+\label{eq:coherentvectors}
+\end{equation}
+In the channel order \((\ket{h_+},\ket{v_+},\ket{h_-},\ket{v_-})\), the unitary
+transformation from coherent to physical coordinates is
+\begin{equation}
+Q=\frac1{\sqrt2}\begin{pmatrix}
+1&0&1&0\\
+1&0&-1&0\\
+0&1&0&1\\
+0&1&0&-1
+\end{pmatrix},\qquad
+\widetilde C=Q^\dagger C Q,\qquad
+\widetilde C_{ij}=\bra i C\ket j.
+\label{eq:Qdef}
+\end{equation}
+
+\subsection{Cosine and sine envelopes and complete standing-wave sectors}
+\label{sec:projectors}
+
+On \(L\) sites (\(j=1,\ldots,L\)), even and odd continuations across the
+half-site mirror planes \(j=\tfrac12\) and \(j=L+\tfrac12\) define two complete
+orthonormal standing-wave bases:
+\begin{align}
+f_m^{(L)}(j)&=\sqrt{\frac{2-\delta_{m0}}{L}}
+\cos\!\left[\frac{\pi m}{L}\Big(j-\frac12\Big)\right],
+&&m=0,\ldots,L-1,\label{eq:fgdef}\\
+g_m^{(L)}(j)&=\sqrt{\frac{2-\delta_{mL}}{L}}
+\sin\!\left[\frac{\pi m}{L}\Big(j-\frac12\Big)\right],
+&&m=1,\ldots,L.\label{eq:gdef}
+\end{align}
+Writing \(f_m^x=f_m^{(N_x)}\), \(g_m^x=g_m^{(N_x)}\), and \(k_m=\pi m/N_x\),
+for every \(1\le m<N_x\) the shift rotates cosine-\(h_+\) and sine-\(h_-\) into
+each other while conserving \(m\):
+\begin{align}
+S\ket{f_m^x f_n^y;h_+}
+&=\cos k_m\ket{f_m^x f_n^y;h_+}+\sin k_m\ket{g_m^x f_n^y;h_-},
+\label{eq:moderot1}\\
+S\ket{g_m^x f_n^y;h_-}
+&=-\sin k_m\ket{f_m^x f_n^y;h_+}+\cos k_m\ket{g_m^x f_n^y;h_-},
+\label{eq:moderot2}
+\end{align}
+along with \(S\ket{f_0^x f_n^y;h_+}=+\ket{f_0^x f_n^y;h_+}\),
+\(S\ket{g_{N_x}^x f_n^y;h_-}=-\ket{g_{N_x}^x f_n^y;h_-}\), and analogous
+vertical equations for \((v_+,v_-)\) with \(q_n=\pi n/N_y\).
+
+For each \((m,n)\) with \(0\le m<N_x\) and \(0\le n<N_y\), the orthonormal kets
+\begin{align}
+\ket{a_{mn}}&=\ket{f_m^x}\otimes\ket{f_n^y}\otimes\ket{h_+},&
+\ket{b_{mn}}&=\ket{f_m^x}\otimes\ket{f_n^y}\otimes\ket{v_+},\\
+\ket{c_{mn}}&=\ket{g_m^x}\otimes\ket{f_n^y}\otimes\ket{h_-}\quad(m>0),&
+\ket{d_{mn}}&=\ket{f_m^x}\otimes\ket{g_n^y}\otimes\ket{v_-}\quad(n>0),
+\end{align}
+span a shift-invariant standing-wave sector \(\mathcal K_{mn}\) of dimension
+\(r_{mn}=2+\mathbf 1_{m>0}+\mathbf 1_{n>0}\le4\), with projector
+\begin{equation}
+\boxed{
+P_{mn}=\ket{a_{mn}}\bra{a_{mn}}+\ket{b_{mn}}\bra{b_{mn}}
++\mathbf 1_{m>0}\ket{c_{mn}}\bra{c_{mn}}
++\mathbf 1_{n>0}\ket{d_{mn}}\bra{d_{mn}}.
+}
+\label{eq:pmn}
+\end{equation}
+Adding the \(N_y+N_x\) terminal singletons
+\begin{equation}
+\mathcal E_n^H=\spanof\{\ket{g_{N_x}^x f_n^y;h_-}\}\ \ (0\le n<N_y),\qquad
+\mathcal E_m^V=\spanof\{\ket{f_m^x g_{N_y}^y;v_-}\}\ \ (0\le m<N_x),
+\label{eq:terminals}
+\end{equation}
+completes an orthogonal decomposition \(\mathscr P_{\sw}=\{P_a\}\) of \(\HH\)
+(\(\sum_{m,n}r_{mn}+N_x+N_y=4N_xN_y\)) satisfying \([S,P_a]=0\) for every
+\(P_a\in\mathscr P_{\sw}\).
+
+\subsection{The 16-cell envelope mask, mode leakage, and gauge freedom}
+\label{sec:envelope}
+
+Inside \(\mathcal K_{mn}\), \(\ket{h_+}\) and \(\ket{v_+}\) share the envelope
+\(f_m^x f_n^y\), whereas \(\ket{h_-}\) carries \(g_m^x f_n^y\) and \(\ket{v_-}\)
+carries \(f_m^x g_n^y\). Because \(\CC=\Id_{\mathrm{pos}}\otimes C\) changes the
+channel without altering the spatial envelope, \(\widetilde C_{ij}\) keeps
+\(\mathcal K_{mn}\) invariant iff channels \(i\) and \(j\) carry the same
+envelope (the 6 allowed cells of Fig.~\ref{fig:wallmask}(c)). Averaging the
+one-step escape probability from \(\mathscr P_{\sw}\) uniformly over \(\HH\)
+gives the exact identity
+\begin{equation}
+\boxed{
+\begin{aligned}
+\mathcal L_{\sw}(U_C)
+&=\frac1{2D}\sum_{P_a\in\mathscr P_{\sw}}\norm{[U_C,P_a]}_F^2
+=\frac14\sum_{(i,j)\ \mathrm{forbidden}}|\widetilde C_{ij}|^2\\
+&=1-\frac14\left(\sum_{a,b=1}^2|\widetilde C_{ab}|^2
++|\widetilde C_{33}|^2+|\widetilde C_{44}|^2\right).
+\end{aligned}
+}
+\label{eq:Lswcells}
+\end{equation}
+Thus \(\mathcal L_{\sw}(U_C)=0\) iff \([U_C,P_a]=0\) for all
+\(P_a\in\mathscr P_{\sw}\), i.e.\ iff
+\(\widetilde C=C_+\oplus e^{i\alpha}\oplus e^{i\beta}\) with \(C_+\in U(2)\).
+
+\textbf{Two-phase gauge equivalence.} For any real phases \((\alpha,\beta)\),
+define
+\begin{align}
+D_{\alpha\beta}&=\diag(e^{-i\alpha/2},e^{i\alpha/2},e^{-i\beta/2},e^{i\beta/2}),\\
+W_{\alpha\beta}\ket{x,y,d}&=e^{i(\alpha x+\beta y)}(D_{\alpha\beta})_{dd}\ket{x,y,d},
+\end{align}
+which yields the exact similarity
+\begin{equation}
+\boxed{
+W_{\alpha\beta}\,U_C\,W_{\alpha\beta}^\dagger
+=U_{\bar D_{\alpha\beta}C\bar D_{\alpha\beta}},\qquad
+\mathcal L^*_{\sw}(C)
+=\min_{D=\diag(e^{ia},e^{-ia},e^{ib},e^{-ib})}\mathcal L_{\sw}(DCD),
+}
+\label{eq:Lstar}
+\end{equation}
+so \(\mathcal L^*_{\sw}(C)\) measures genuine, gauge-irremovable escape from
+the standing-wave family.
+
+\subsection{Local splitting and direction-pair diagnostics}
+\label{sec:localmixing}
+
+In the physical basis \((R,L,U,D)\), local ray splitting and pair redistribution
+are quantified by
+\begin{equation}
+\mathcal M_{\mathrm{split}}(C)
+=-\frac1{4\ln4}\sum_{d,d'}|C_{d'd}|^2\ln|C_{d'd}|^2\in[0,1],
+\label{eq:split}
+\end{equation}
+and, for the three pair partitions \(q_1=\diag(1,1,-1,-1)\),
+\(q_2=\diag(1,-1,1,-1)\), \(q_3=\diag(1,-1,-1,1)\),
+\begin{equation}
+\mathcal M_{q_\alpha}(C)
+=\frac18\min\big\{\norm{[C,q_\alpha]}_F^2,\,\norm{\{C,q_\alpha\}}_F^2\big\}
+\in[0,1],\qquad
+\mathcal M_{\mathrm{dir}}(C)=\min_{\alpha=1,2,3}\mathcal M_{q_\alpha}(C).
+\label{eq:Mqdef}
+\end{equation}
+
+
+\section{Introducing the Grover coin \texorpdfstring{\(G\)}{G}}
+\label{sec:groverintro}
+
+With \(\ket s=\tfrac12(\ket R+\ket L+\ket U+\ket D)\), the four-dimensional
+\textbf{Grover diffusion coin} is
+\begin{equation}
+\boxed{
+G=2\ket s\bra s-\Id_4
+=\frac12\begin{pmatrix}
+-1&1&1&1\\
+1&-1&1&1\\
+1&1&-1&1\\
+1&1&1&-1
+\end{pmatrix}.
+}
+\label{eq:Gdef}
+\end{equation}
+It is real, symmetric, Hermitian, and involutive (\(G^2=\Id_4\)), with maximal
+local ray splitting and pair mixing:
+\begin{equation}
+\mathcal M_{\mathrm{split}}(G)=1,\qquad
+\big(\mathcal M_{q_1}(G),\mathcal M_{q_2}(G),\mathcal M_{q_3}(G)\big)=(1,1,1).
+\end{equation}
+Yet in the coherent wall basis (Fig.~\ref{fig:readsquare}), \(G\) becomes a
+sparse signed permutation with zero forbidden weight:
+\begin{equation}
+\boxed{
+\widetilde G=Q^\dagger G Q=
+\begin{pmatrix}
+0&1&0&0\\
+1&0&0&0\\
+0&0&-1&0\\
+0&0&0&-1
+\end{pmatrix}
+=\sigma_x^{(2)}\oplus(-1)\oplus(-1),\qquad
+\mathcal L_{\sw}(G)=\mathcal L^*_{\sw}(G)=0.
+}
+\label{eq:Gtilde}
+\end{equation}
+Coupling \(h_+\leftrightarrow v_+\) inside \(\mathcal K_{mn}\) joins the
+horizontal and vertical shift pairs into genuine two-dimensional cavity standing
+waves, illustrated on a compact \(9\times7\) rectangle in
+Fig.~\ref{fig:standingwaves}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ================= LEFT: PHYSICAL BASIS SQUARE =================
+\begin{scope}[shift={(0,0)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!35] (-0.95,-0.80) rectangle (4.85,4.90);
+\node[font=\bfseries\scriptsize,ink,align=center] at (1.95,4.42)
+  {(a) Physical basis \((R,L,U,D)\)\\Maximal ray splitting (\(\mathcal M_{\mathrm{split}}=1\))};
+\fill[accent!32] (0,0) rectangle (3.80,3.80);
+\draw[gray!55, thin] (0,0) grid[step=0.95] (3.80,3.80);
+\draw[ink, thick] (0,0) rectangle (3.80,3.80);
+\foreach \r/\ry in {0/3.325, 1/2.375, 2/1.425, 3/0.475}{
+  \foreach \c/\cx in {0/0.475, 1/1.425, 2/2.375, 3/3.325}{
+    \ifnum\r=\c
+      \node[ink,font=\bfseries\scriptsize] at (\cx,\ry) {\(-0.5\)};
+    \else
+      \node[ink,font=\scriptsize] at (\cx,\ry) {\(+0.5\)};
+    \fi
+  }
+}
+\foreach \lbl/\pos in {R/0.475, L/1.425, U/2.375, D/3.325}{
+  \node[ink,font=\scriptsize] at (\pos,-0.32) {\(\lbl\)};
+}
+\foreach \lbl/\pos in {R/3.325, L/2.375, U/1.425, D/0.475}{
+  \node[ink,font=\scriptsize,left] at (-0.12,\pos) {\(\lbl\)};
+}
+\end{scope}
+
+% ================= RIGHT: COHERENT BASIS SQUARE =================
+\begin{scope}[shift={(7.10,0)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!35] (-1.15,-0.80) rectangle (4.85,4.90);
+\node[font=\bfseries\scriptsize,ink,align=center] at (1.85,4.42)
+  {(b) Coherent basis \((h_+,v_+,h_-,v_-)\)\\Zero mode leakage (\(\mathcal L_{\sw}=0\))};
+\fill[soft!60] (0,0) rectangle (3.80,3.80);
+\draw[pattern=north east lines, pattern color=red!22, draw=none] (0,0) rectangle (3.80,3.80);
+\fill[white] (0,1.90) rectangle (1.90,3.80);
+\fill[ink!80] (0.95,2.85) rectangle (1.90,3.80);
+\fill[ink!80] (0,1.90) rectangle (0.95,2.85);
+\fill[ink!80] (1.90,0.95) rectangle (2.85,1.90);
+\fill[ink!80] (2.85,0.0) rectangle (3.80,0.95);
+\draw[gray!55, thin] (0,0) grid[step=0.95] (3.80,3.80);
+\draw[accent!90!black, very thick, densely dashed] (0,1.90) rectangle (1.90,3.80);
+\draw[accent!90!black, very thick, densely dashed] (1.90,0.95) rectangle (2.85,1.90);
+\draw[accent!90!black, very thick, densely dashed] (2.85,0.0) rectangle (3.80,0.95);
+\draw[ink, thick] (0,0) rectangle (3.80,3.80);
+% Entries
+\node[ink,font=\scriptsize] at (0.475,3.325) {\(0\)};
+\node[white,font=\bfseries\scriptsize] at (1.425,3.325) {\(+1\)};
+\node[white,font=\bfseries\scriptsize] at (0.475,2.375) {\(+1\)};
+\node[ink,font=\scriptsize] at (1.425,2.375) {\(0\)};
+\node[white,font=\bfseries\scriptsize] at (2.375,1.425) {\(-1\)};
+\node[white,font=\bfseries\scriptsize] at (3.325,0.475) {\(-1\)};
+\foreach \zx/\zy in {2.375/3.325, 3.325/3.325, 2.375/2.375, 3.325/2.375,
+                     0.475/1.425, 1.425/1.425, 3.325/1.425,
+                     0.475/0.475, 1.425/0.475, 2.375/0.475}{
+  \node[gray!75!black,font=\scriptsize] at (\zx,\zy) {\(0\)};
+}
+\foreach \lbl/\pos in {{h_+}/0.475, {v_+}/1.425, {h_-}/2.375, {v_-}/3.325}{
+  \node[ink,font=\scriptsize] at (\pos,-0.32) {\(\lbl\)};
+}
+\foreach \lbl/\pos in {{h_+}/3.325, {v_+}/2.375, {h_-}/1.425, {v_-}/0.475}{
+  \node[ink,font=\scriptsize,left] at (-0.12,\pos) {\(\lbl\)};
+}
+\end{scope}
+\end{tikzpicture}
+\caption{The Grover coin \(G\) as a 16-cell square in two orthonormal bases.
+(a) In the physical direction basis \((R,L,U,D)\), every entry has modulus
+\(1/2\), splitting each incoming ray equally into all four directions.
+(b) In the coherent basis \((h_+,v_+,h_-,v_-)\), relative signs cancel all ten
+hatched forbidden cells to zero while swapping \(h_+\leftrightarrow v_+\) and
+multiplying \(h_-,v_-\) by \(-1\).}
+\label{fig:readsquare}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+% Top row: 3 signed envelope heatmaps on 9x7, mode (3,2)
+\foreach \idx/\fname/\tstr in {
+  0/m2_9x7_env_pp.dat/{(a) \(h_+,v_+\): \(f_3^x(x)f_2^y(y)\)},
+  1/m2_9x7_env_hm.dat/{(b) \(h_-\): \(g_3^x(x)f_2^y(y)\)},
+  2/m2_9x7_env_vm.dat/{(c) \(v_-\): \(f_3^x(x)g_2^y(y)\)}
+}{
+  \begin{scope}[shift={(\idx*4.75,4.35)}]
+  \begin{axis}[
+    scale only axis,
+    axis on top,
+    width=3.45cm, height=2.50cm,
+    xmin=0.5, xmax=9.5, ymin=0.5, ymax=7.5,
+    xtick={1,3,5,7,9}, ytick={1,3,5,7},
+    xlabel={\(x\)},
+    ylabel={\ifnum\idx=0 \(y\)\fi},
+    colormap name=signedenv,
+    point meta min=-0.23, point meta max=0.23,
+    title style={font=\bfseries\scriptsize,ink},
+    title={\tstr},
+    tick label style={font=\tiny},
+    label style={font=\scriptsize},
+    colorbar={\ifnum\idx=2 true\else false\fi},
+    colorbar style={
+      width=0.20cm,
+      ytick={-0.2,0,0.2},
+      yticklabels={\(-0.2\),\(0\),\(+0.2\)},
+      tick label style={font=\tiny}
+    }
+  ]
+  \addplot[matrix plot*, point meta=explicit, mesh/cols=9]
+    table[x=x, y=y, meta=z] {Figures/\fname};
+  \end{axis}
+  \end{scope}
+}
+
+% Bottom row: 2 spatial probability densities N*P(x,y) + 1 summary card
+\foreach \idx/\fname/\tstr in {
+  0/m2_9x7_den_id.dat/{(d) \(C=\Id_4\): \(N\,P(x,y)\) (1D)},
+  1/m2_9x7_den_gr.dat/{(e) \(C=G\): \(N\,P(x,y)\) (2D)}
+}{
+  \begin{scope}[shift={(\idx*4.75,0)}]
+  \begin{axis}[
+    scale only axis,
+    axis on top,
+    width=3.45cm, height=2.50cm,
+    xmin=0.5, xmax=9.5, ymin=0.5, ymax=7.5,
+    xtick={1,3,5,7,9}, ytick={1,3,5,7},
+    xlabel={\(x\)},
+    ylabel={\ifnum\idx=0 \(y\)\fi},
+    colormap name=probden,
+    point meta min=0.0, point meta max=1.85,
+    title style={font=\bfseries\scriptsize,ink},
+    title={\tstr},
+    tick label style={font=\tiny},
+    label style={font=\scriptsize},
+    colorbar={\ifnum\idx=1 true\else false\fi},
+    colorbar style={
+      width=0.20cm,
+      ytick={0,0.9,1.8},
+      yticklabels={\(0\),\(0.9\),\(1.8\)},
+      tick label style={font=\tiny}
+    }
+  ]
+  \addplot[matrix plot*, point meta=explicit, mesh/cols=9]
+    table[x=x, y=y, meta=z] {Figures/\fname};
+  \end{axis}
+  \end{scope}
+}
+
+% Bottom-right explanatory card
+\begin{scope}[shift={(9.65,0.0)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!45] (0,0) rectangle (4.55,3.05);
+\node[font=\bfseries\scriptsize,ink,align=center] at (2.275,2.74)
+  {Mode \((m,n)=(3,2)\) on \(9\times7\)};
+\node[ink,align=left] at (2.275,1.32) {\parbox{4.10cm}{\tiny
+  \(\bullet\) \textbf{Top:} Red/blue \(=\) sign of envelope; walls match nodes.\\[3pt]
+  \(\bullet\) \textbf{\(C=\Id_4\):} \((a_{32}-ic_{32})/\sqrt2\) runs along \(x\) (\((f_3^x)^2+(g_3^x)^2\) flat); only \(y\)-nodes survive.\\[3pt]
+  \(\bullet\) \textbf{\(C=G\):} \(h_+\leftrightarrow v_+\) locks all 4 channels into a 2D standing wave.}};
+\end{scope}
+\end{tikzpicture}
+\caption{Standing-wave envelopes and exact Floquet eigenstate densities on a
+compact \(9\times7\) rectangle in sector \(\mathcal K_{32}\) (\((m,n)=(3,2)\)).
+(a)--(c) Signed spatial envelopes of the coherent channels.
+(d) Rescaled site density \(N\cdot P(x,y)\) of an exact eigenstate for
+\(C=\Id_4\), uniform along \(x\).
+(e) Rescaled site density \(N\cdot P(x,y)\) of the Grover dispersive eigenstate
+\(\ket{\psi_{32}^+}\), forming a coupled two-dimensional standing-wave pattern.}
+\label{fig:standingwaves}
+\end{figure}
+
+\begin{lesson}{Summary of Chapter 1: ingredients in place}
+The rectangular quantum billiard combines the stay-and-reverse boundary shift
+\(S\) on \(\Omega=\{1,\ldots,N_x\}\times\{1,\ldots,N_y\}\) with a homogeneous
+coin \(\CC=\Id_{\mathrm{pos}}\otimes C\) in the ordered step \(U_C=S\CC\).
+Before any coin is diagonalized, the walls single out the coherent channels
+\((h_+,v_+,h_-,v_-)\), the half-site cosine/sine standing-wave sectors
+\(\mathscr P_{\sw}\), \(D_2\) reflections, and exact \(A^2=+\Id\) time reversal
+for symmetric coins. Locally \(G\) splits every ray maximally
+(\(\mathcal M_{\mathrm{split}}=1\)), yet in the coherent basis it puts zero
+weight in all ten forbidden cells (\(\mathcal L_{\sw}=0\)).
+Chapter~\ref{ch:integrability} now proves why this makes \(U_G\) completely
+integrable and derives the exact analytical form of both its spectrum and its
+spatial eigenstate IPR.
+\end{lesson}
+
+
+% =============================================================================
+% CHAPTER 2
+% =============================================================================
+\chapter{Exact Integrability of the Rectangular Grover Walk}
+\label{ch:integrability}
+
+\section{The apparent paradox and overview of Chapter 2}
+
+Why does four-way Huygens diffraction at every bulk lattice site combined with
+hard-wall reflections never scramble wavelengths or trigger wave chaos in the
+rectangular Grover walk \(U_G=S(\Id_{\mathrm{pos}}\otimes G)\)? And why do its
+Floquet eigenstates arrange into such a distinctive tent-and-cusp spatial IPR
+profile?
+
+This chapter develops the complete analytical and physical solution of \(U_G\)
+in seven stages:
+\begin{enumerate}
+\item \textbf{Multipole selection and mirror invariance (Section~\ref{sec:multipole}):}
+\(G\) scatters exclusively through the isotropic scalar monopole \(\ket s\)
+without rotating horizontal and vertical dipole currents
+(\(\ket{h_-}\nleftrightarrow\ket{v_-}\)), preserving both wall-mirror operators
+\(\sigma_x\) and \(\sigma_y\).
+\item \textbf{Kelvin's method of images (Section~\ref{sec:images}):} Mirror
+symmetry unfolds the bounded \(N_x\times N_y\) rectangle isometrically onto the
+mirror-even sector of a wall-free \(2N_x\times2N_y\) periodic torus.
+\item \textbf{Local commuting charges (Section~\ref{sec:localintegrals}):}
+Folding the torus quasi-momenta yields two explicit nearest-neighbor Hermitian
+integrals of motion \(\mathcal I_x\) and \(\mathcal I_y\) that generate a
+maximal abelian subalgebra of dimension \(D=4N_xN_y\).
+\item \textbf{Global lattice wave equation and exact spectrum
+(Section~\ref{sec:acousticsplaquettes}):} \(U_G\) obeys a fourth-order operator
+identity splitting \(\HH\) into a separable second-order lattice sound wave
+(\(2N-2\) dispersive states) and \(2N+2\) flat-band states at \(\lambda=\pm1\).
+\item \textbf{Real-space plaquette caging (Section~\ref{sec:caging}):}
+Two-ray destructive interference traps the \(2N+2\) flat-band states inside
+compact \(2\times2\) plaquettes, two-site wall traps, and single-site corner
+traps.
+\item \textbf{Exact analytical anatomy of the eigenstate IPR, side-ratio
+effects, and real-space morphologies (Section~\ref{sec:ipranatomy}):}
+Closed-form summation explains the \(5/(4N)\) node-filled floor, the
+\(\varphi=\pm\pi/2\) saddle-point cusp at \(9/(4N)\), the \(m=0\) and
+\(m=N_x/2\) sub-bulk branches, the role of commensurate versus coprime side
+ratios, and the real-space localization morphologies across flat and dispersive
+bands.
+\item \textbf{Entanglement entropy of the Floquet eigenstates
+(Section~\ref{sec:entanglement}):} Exact Schmidt decomposition yields closed-form
+coin--position and inter-axis entanglement entropies versus \(\varphi\),
+revealing an exact inverse duality with the spatial IPR tent and an \(N\)-independent
+channel-entanglement ceiling.
+\end{enumerate}
+
+
+\section{Multipole anatomy and group-theoretic origin of the 16-cell rule}
+\label{sec:multipole}
+
+\subsection{Monopole pressure, quadrupole anisotropy, and dipole currents}
+
+Organize the four internal states at any site into irreducible point-group
+multipoles of the square lattice:
+\begin{align}
+\ket s&=\frac{\ket R+\ket L+\ket U+\ket D}{2}
+=\frac{\ket{h_+}+\ket{v_+}}{\sqrt2}
+&&\text{(scalar }s\text{-wave monopole: isotropic pressure)},\\
+\ket d&=\frac{\ket R+\ket L-\ket U-\ket D}{2}
+=\frac{\ket{h_+}-\ket{v_+}}{\sqrt2}
+&&\text{(quadrupole }d_{x^2-y^2}\text{-wave: axis anisotropy)},\\
+\ket{h_-}&=\frac{\ket R-\ket L}{\sqrt2}
+&&\text{(horizontal }p_x\text{-dipole: net }x\text{-current)},\\
+\ket{v_-}&=\frac{\ket U-\ket D}{\sqrt2}
+&&\text{(vertical }p_y\text{-dipole: net }y\text{-current)}.
+\end{align}
+In this orthonormal multipole basis, \(G=2\ket s\bra s-\Id_4\) is diagonal:
+\begin{equation}
+\boxed{
+G=\ket s\bra s-\ket d\bra d-\ket{h_-}\bra{h_-}-\ket{v_-}\bra{v_-}.
+}
+\label{eq:Gmultipole}
+\end{equation}
+Equation~\eqref{eq:Gmultipole} reveals why maximal four-way splitting remains
+non-chaotic:
+\begin{itemize}
+\item On the wall-even subspace \(\spanof\{\ket{h_+},\ket{v_+}\}
+=\spanof\{\ket s,\ket d\}\), \(G\) preserves the scalar pressure \(\ket s\)
+(\(+1\)) and flips the quadrupole \(\ket d\) (\(-1\)), exchanging
+\(\ket{h_+}\leftrightarrow\ket{v_+}\). Horizontal and vertical motions
+communicate \emph{only} by compressing and expanding the shared scalar monopole.
+\item On the wall-odd dipole subspace \(\spanof\{\ket{h_-},\ket{v_-}\}\), \(G\)
+acts as \(-\Id_2\): both currents reverse with phase \(-1\) and \emph{zero
+transverse rotation} between \(p_x\) and \(p_y\).
+\end{itemize}
+
+\subsection{Why mirror symmetry equals zero standing-wave leakage}
+
+In the coherent basis \((\ket{h_+},\ket{v_+},\ket{h_-},\ket{v_-})\), the local
+mirror reflections \(\sigma_x\) and \(\sigma_y\) of Eq.~\eqref{eq:sigmaxydef}
+are diagonal projectors onto channel parities:
+\begin{equation}
+\boxed{
+\sigma_x=\Id_4-2\ket{h_-}\bra{h_-},\qquad
+\sigma_y=\Id_4-2\ket{v_-}\bra{v_-}.
+}
+\label{eq:sigmaproj}
+\end{equation}
+Under \(D_2=\{\Id_4,\sigma_x,\sigma_y,J\}\cong\mathbb Z_2\times\mathbb Z_2\),
+\(\mathbb C^4\) splits into \(2A_{++}\oplus A_{-+}\oplus A_{+-}\). By Schur's
+lemma, a unitary coin \(C\) commutes with both orthogonal wall mirrors iff it
+preserves these three isotypic blocks:
+\begin{equation}
+\boxed{
+[C,\sigma_x]=0\ \text{and}\ [C,\sigma_y]=0
+\quad\Longleftrightarrow\quad
+\widetilde C=C_+\oplus e^{i\alpha}\oplus e^{i\beta}
+\quad\Longleftrightarrow\quad
+\mathcal L_{\sw}(C)=0.
+}
+\label{eq:schursw}
+\end{equation}
+Because \(\ket s\) is symmetric under all \(24\) direction permutations, \(G\)
+satisfies \([G,\sigma_x]=[G,\sigma_y]=0\) identically.
+
+
+\section{Kelvin's method of images: exact unfolding onto a wall-free torus}
+\label{sec:images}
+
+Embed \(\Omega=\{1,\ldots,N_x\}\times\{1,\ldots,N_y\}\) into the doubled
+periodic torus \(\widetilde\Omega=\{1,\ldots,2N_x\}\times\{1,\ldots,2N_y\}\)
+with Hilbert space \(\HH_{\mathrm{torus}}=\mathbb C^{2N_x}\otimes\mathbb C^{2N_y}\otimes\mathbb C^4\)
+and periodic shift \(S_{\mathrm{torus}}\ket{x,y,d}
+=\ket{(x+\delta_{d,x})\bmod2N_x,\,(y+\delta_{d,y})\bmod2N_y,\,d}\). Define two
+commuting wall-mirror involutions across the half-integer mirror planes
+\(x\in\{\tfrac12,N_x+\tfrac12\}\) and \(y\in\{\tfrac12,N_y+\tfrac12\}\):
+\begin{align}
+M_x\ket{x,y,d}&=\ket{2N_x+1-x,\,y,\,\sigma_x(d)},\\
+M_y\ket{x,y,d}&=\ket{x,\,2N_y+1-y,\,\sigma_y(d)}.
+\end{align}
+Unlike the midline reflections \(\mathcal P_x,\mathcal P_y\), \(M_x\) and
+\(M_y\) reflect \(\Omega\) across its walls into the three image chambers of
+\(\widetilde\Omega\) with no fixed points (Fig.~\ref{fig:groverunfolding}(a)).
+The \textbf{method-of-images lift} \(\mathcal V:\HH\to\HH_{\mathrm{torus}}\),
+\begin{equation}
+\boxed{
+\mathcal V\ket{x,y,d}=\frac12(\Id+M_x)(\Id+M_y)\ket{x,y,d},\qquad
+\mathcal V^\dagger\mathcal V=\Id_D,
+}
+\label{eq:isometryV}
+\end{equation}
+is an exact unitary isometry onto the mirror-even torus subspace
+\(\HH_{\mathrm{even}}=\{M_x=M_y=+1\}\).
+
+At every wall and corner, an outgoing physical ket such as \(\ket{N_x,y,R}\)
+and its mirror partner \(M_x\ket{N_x,y,R}=\ket{N_x+1,y,L}\) cross the mirror
+simultaneously under \(S_{\mathrm{torus}}\), yielding
+\(S_{\mathrm{torus}}\mathcal V=\mathcal V S\). Since \(G\) is homogeneous and
+commutes with \(\sigma_x,\sigma_y\), \(\CC_{G,\mathrm{torus}}\) commutes with
+\(M_x,M_y\), establishing the exact unfolding theorem:
+\begin{equation}
+\boxed{
+U_{G,\mathrm{torus}}\,\mathcal V=\mathcal V\,U_G,\qquad
+U_G=\mathcal V^\dagger U_{G,\mathrm{torus}}\,\mathcal V.
+}
+\label{eq:unfolding}
+\end{equation}
+Every wall bounce on \(\Omega\) is the diffraction-free ballistic passage of a
+mirror image on the translationally invariant \(2N_x\times2N_y\) torus
+(\(K_{\mathrm{corner}}=+1\)).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+% Panel (a): Method of images unfolding
+\begin{scope}[shift={(0,0)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!35] (-0.45,-0.80) rectangle (6.85,4.95);
+\node[font=\bfseries\scriptsize,ink] at (3.20,4.55)
+  {(a) Kelvin unfolding onto the \(2N_x\times2N_y\) torus};
+\fill[white] (0.2,0.15) rectangle (5.4,4.05);
+\fill[soft] (0.2,0.15) rectangle (2.8,2.10);
+\draw[thick,ink] (0.2,0.15) rectangle (5.4,4.05);
+\draw[dashed,thick,accent] (2.8,-0.08) -- (2.8,4.22);
+\draw[dashed,thick,accent] (-0.02,2.10) -- (5.56,2.10);
+\node[ink,font=\bfseries\scriptsize] at (1.5,0.50) {\(\Omega\) (\(N_x\times N_y\))};
+\node[gray!80!black,font=\scriptsize] at (4.1,0.50) {\(M_x(\Omega)\)};
+\node[gray!80!black,font=\scriptsize] at (1.5,3.70) {\(M_y(\Omega)\)};
+\node[gray!80!black,font=\scriptsize] at (4.1,3.70) {\(M_xM_y(\Omega)\)};
+\fill[ink] (2.35,1.35) circle (2pt);
+\draw[->,thick,ink] (2.35,1.35) -- (2.73,1.35) node[midway,above,font=\tiny] {\(R\)};
+\fill[accent] (3.25,1.35) circle (2pt);
+\draw[->,thick,accent] (3.25,1.35) -- (2.87,1.35) node[midway,above,font=\tiny] {\(L\)};
+\fill[ink] (1.3,1.65) circle (2pt);
+\draw[->,thick,ink] (1.3,1.65) -- (1.3,2.03) node[midway,left,font=\tiny] {\(U\)};
+\fill[accent] (1.3,2.55) circle (2pt);
+\draw[->,thick,accent] (1.3,2.55) -- (1.3,2.17) node[midway,left,font=\tiny] {\(D\)};
+\fill[ink] (2.35,2.95) circle (1.6pt);
+\fill[accent] (3.25,2.95) circle (1.6pt);
+\node[accent!90!black,font=\tiny,below] at (2.8,-0.08) {\(x=N_x+\tfrac12\)};
+\node[accent!90!black,font=\tiny,right] at (5.56,2.10) {\(y{=}N_y{+}\tfrac12\)};
+\end{scope}
+
+% Panel (b): Plaquette, wall half-plaquette, and corner trap
+\begin{scope}[shift={(7.75,0)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!35] (-0.45,-0.80) rectangle (6.25,4.95);
+\node[font=\bfseries\scriptsize,ink] at (2.90,4.55)
+  {(b) Flat-band cages (\(\lambda=\pm1\))};
+\fill[white] (0.3,0.15) rectangle (5.5,4.05);
+\draw[thick,ink] (0.3,0.15) rectangle (5.5,4.05);
+\foreach \ix in {0.95,2.25,3.55,4.85}{
+  \foreach \iy in {0.80,2.12,3.42}{
+    \fill[gray!55] (\ix,\iy) circle (1.7pt);
+  }
+}
+% Bulk 2x2 plaquette
+\fill[soft] (2.25,2.12) rectangle (3.55,3.42);
+\draw[thick,accent] (2.25,2.12) rectangle (3.55,3.42);
+\foreach \px/\py/\dx/\dy in {2.25/2.12/-0.40/-0.40, 2.25/3.42/-0.40/0.40, 3.55/2.12/0.40/-0.40, 3.55/3.42/0.40/0.40}{
+  \fill[ink] (\px,\py) circle (2.2pt);
+  \draw[->,thick,ink] (\px,\py) -- ++(\dx,0);
+  \draw[->,thick,ink] (\px,\py) -- ++(0,\dy);
+}
+\node[ink,font=\tiny,align=center] at (2.90,2.77) {\(\Phi^\pm_{x,y}\)\\(\(\lambda=\pm1\))};
+% Bottom wall half-plaquette
+\draw[thick,accent] (3.55,0.80) -- (4.85,0.80);
+\fill[ink] (3.55,0.80) circle (2.2pt);
+\draw[->,thick,ink] (3.55,0.80) -- ++(-0.40,0);
+\draw[->,thick,ink] (3.55,0.80) -- ++(0,0.40);
+\fill[ink] (4.85,0.80) circle (2.2pt);
+\draw[->,thick,ink] (4.85,0.80) -- ++(0.40,0);
+\draw[->,thick,ink] (4.85,0.80) -- ++(0,0.40);
+\node[accent!90!black,font=\tiny] at (4.20,0.38) {wall trap (\(+1\))};
+% Corner quarter-plaquette
+\fill[red!70!black] (0.95,0.80) circle (2.5pt);
+\draw[->,very thick,red!70!black] (0.95,0.80) -- ++(0.46,0);
+\draw[->,very thick,red!70!black] (0.95,0.80) -- ++(0,0.46);
+\node[red!70!black,font=\tiny] at (1.60,0.38) {corner trap (\(+1\))};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) Kelvin's method of images unfolds the reflecting \(N_x\times N_y\)
+rectangle \(\Omega\) onto a \(2N_x\times2N_y\) periodic torus across half-site
+mirrors when \([C,\sigma_x]=[C,\sigma_y]=0\).
+(b) Real-space flat-band eigenstates of \(U_G\) (Section~\ref{sec:caging}):
+bulk \(2\times2\) plaquettes \(\ket{\Phi^\pm_{x,y}}\), two-site wall
+half-plaquettes, and single-site corner traps.}
+\label{fig:groverunfolding}
+\end{figure}
+
+
+\section{Explicit local integrals of motion and quantum Liouville integrability}
+\label{sec:localintegrals}
+
+On \(\widetilde\Omega\), the symmetric torus translation operators
+\(\cos\hat k_x=\tfrac12(T_x^{\mathrm{torus}}+T_x^{\mathrm{torus}\dagger})\) and
+\(\cos\hat k_y=\tfrac12(T_y^{\mathrm{torus}}+T_y^{\mathrm{torus}\dagger})\)
+commute with \(M_x\), \(M_y\), and \(U_{G,\mathrm{torus}}\). Projecting them
+onto \(\HH\) via \(\mathcal I_{x,y}=\mathcal V^\dagger(\cos\hat k_{x,y})\mathcal V\)
+yields two explicit nearest-neighbor Hermitian integrals of motion on
+\(\HH=\HH_x\otimes\HH_y\otimes\mathbb C^4\):
+\begin{align}
+\mathcal I_x&=\frac12(\tau_x+\tau_x^\dagger)\otimes\Id_y\otimes\Id_4
++\frac12\big(\ket1\bra1+\ket{N_x}\bra{N_x}\big)\otimes\Id_y\otimes\sigma_x,
+\label{eq:Ixdef}\\
+\mathcal I_y&=\frac12\Id_x\otimes(\tau_y+\tau_y^\dagger)\otimes\Id_4
++\frac12\Id_x\otimes\big(\ket1\bra1+\ket{N_y}\bra{N_y}\big)\otimes\sigma_y,
+\label{eq:Iydef}
+\end{align}
+where \(\tau_x=\sum_{x=1}^{N_x-1}\ket{x+1}\bra x\) and
+\(\tau_y=\sum_{y=1}^{N_y-1}\ket{y+1}\bra y\). With the tridiagonal
+Neumann/Dirichlet matrices
+\(T_x^\pm=\tfrac12(\tau_x+\tau_x^\dagger)\pm\tfrac12(\ket1\bra1+\ket{N_x}\bra{N_x})\),
+\begin{align}
+\mathcal I_x&=T_x^+\otimes\Id_y\otimes(\Id_4-\ket{h_-}\bra{h_-})
++T_x^-\otimes\Id_y\otimes\ket{h_-}\bra{h_-},\label{eq:Ixchan}\\
+\mathcal I_y&=\Id_x\otimes T_y^+\otimes(\Id_4-\ket{v_-}\bra{v_-})
++\Id_x\otimes T_y^-\otimes\ket{v_-}\bra{v_-}.\label{eq:Iychan}
+\end{align}
+
+Direct operator algebra proves complete quantum Liouville integrability:
+\begin{enumerate}
+\item \textbf{Exact involution and conservation:} \([\mathcal I_x,\mathcal I_y]=0\)
+and \([\mathcal I_x,S]=[\mathcal I_y,S]=0\) hold identically. For any
+homogeneous coin \(\CC=\Id_{\mathrm{pos}}\otimes C\), bulk hopping cancels out,
+leaving pure boundary commutators:
+\begin{align}
+[\mathcal I_x,\CC]&=\frac12\big(\ket1\bra1+\ket{N_x}\bra{N_x}\big)\otimes\Id_y\otimes[\sigma_x,C],\label{eq:IxCcomm}\\
+[\mathcal I_y,\CC]&=\frac12\Id_x\otimes\big(\ket1\bra1+\ket{N_y}\bra{N_y}\big)\otimes[\sigma_y,C].\label{eq:IyCcomm}
+\end{align}
+Since \([G,\sigma_x]=[G,\sigma_y]=0\),
+\begin{equation}
+\boxed{
+[\mathcal I_x,U_G]=0,\qquad [\mathcal I_y,U_G]=0,\qquad [\mathcal I_x,\mathcal I_y]=0.
+}
+\label{eq:groverintegrals}
+\end{equation}
+\item \textbf{Unique sector labeling and maximal abelian subalgebra:} The joint
+eigenvalues \((\mu_m^x,\mu_n^y)=(\cos\frac{\pi m}{N_x},\cos\frac{\pi n}{N_y})\)
+of \((\mathcal I_x,\mathcal I_y)\) uniquely separate every \(\mathcal K_{mn}\),
+\(\mathcal E_n^H\) (\(\mu_x=-1\)), and \(\mathcal E_m^V\) (\(\mu_y=-1\)).
+Because \(U_G\) has strictly nondegenerate eigenvalues inside each joint
+eigenspace of \((\mathcal I_x,\mathcal I_y)\), the commuting local set
+\begin{equation}
+\Big\{\mathcal I_x,\;\mathcal I_y,\;\frac{U_G+U_G^\dagger}{2},\;
+\frac{U_G-U_G^\dagger}{2i}\Big\}
+\end{equation}
+possesses a nondegenerate joint eigenbasis across \(\HH\) and generates a
+\(4N_xN_y\)-dimensional maximal abelian subalgebra.
+\end{enumerate}
+
+
+\section{Exact block solution and the global lattice acoustic wave equation}
+\label{sec:acousticsplaquettes}
+
+For \(1\le m<N_x\) and \(1\le n<N_y\), write \(k_m=\pi m/N_x\),
+\(q_n=\pi n/N_y\), \(c_x=\cos k_m\), \(s_x=\sin k_m\), \(c_y=\cos q_n\), and
+\(s_y=\sin q_n\). In \((\ket{a_{mn}},\ket{b_{mn}},\ket{c_{mn}},\ket{d_{mn}})\),
+the restricted Grover step is
+\begin{equation}
+U_{mn}=\begin{pmatrix}
+0&c_x&s_x&0\\
+c_y&0&0&s_y\\
+0&s_x&-c_x&0\\
+s_y&0&0&-c_y
+\end{pmatrix},\qquad
+\det(\lambda\Id_4-U_{mn})
+=(\lambda^2-1)\big[\lambda^2+(c_x+c_y)\lambda+1\big].
+\label{eq:Umnblock}
+\end{equation}
+Each interior block contributes \(\{+1,-1,e^{+i\varphi_{mn}},e^{-i\varphi_{mn}}\}\)
+with
+\begin{equation}
+\boxed{
+\cos\varphi_{mn}=-\frac12(c_x+c_y)
+=-\frac12\left(\cos\frac{\pi m}{N_x}+\cos\frac{\pi n}{N_y}\right),
+}
+\label{eq:groverspectrum}
+\end{equation}
+and exact orthonormal eigenstates
+\begin{align}
+\ket{\psi_{mn}^{\pm}}&=\frac1{2\sin\varphi_{mn}}
+\Big[(e^{\pm i\varphi_{mn}}+c_y)\ket{a_{mn}}
+-(e^{\pm i\varphi_{mn}}+c_x)\ket{b_{mn}}
+-s_x\ket{c_{mn}}+s_y\ket{d_{mn}}\Big],\label{eq:psidisp}\\
+\ket{\psi_{mn}^{(+1)}}&=\frac{\cos\frac{k_m}{2}\cos\frac{q_n}{2}\big(\ket{a_{mn}}+\ket{b_{mn}}\big)
++\sin\frac{k_m}{2}\cos\frac{q_n}{2}\ket{c_{mn}}
++\cos\frac{k_m}{2}\sin\frac{q_n}{2}\ket{d_{mn}}}{\sqrt2\,\sin(\varphi_{mn}/2)},\label{eq:psiflatp}\\
+\ket{\psi_{mn}^{(-1)}}&=\frac{\sin\frac{k_m}{2}\sin\frac{q_n}{2}\big(\ket{a_{mn}}+\ket{b_{mn}}\big)
+-\cos\frac{k_m}{2}\sin\frac{q_n}{2}\ket{c_{mn}}
+-\sin\frac{k_m}{2}\cos\frac{q_n}{2}\ket{d_{mn}}}{\sqrt2\,\cos(\varphi_{mn}/2)}.\label{eq:psiflatm}
+\end{align}
+Setting \(c_x=1,s_x=0\) (or \(c_y=1,s_y=0\)) in
+Eqs.~\eqref{eq:psidisp}--\eqref{eq:psiflatp} gives the \(3\times3\) edge blocks
+(\(m=0,n>0\) or \(m>0,n=0\)); \(\mathcal K_{00}\) has eigenvalues \(\pm1\); and
+all \(N_x+N_y\) terminal singletons have eigenvalue \(+1\). Across \(\HH\),
+there are \(2N-2\) dispersive states and \(2N+2\) flat-band states:
+\begin{equation}
+\boxed{
+n(+1)=N+N_x+N_y,\qquad n(-1)=N-N_x-N_y+2.
+}
+\label{eq:flatcounts}
+\end{equation}
+
+Simultaneous diagonalizability of \(\mathcal I_x,\mathcal I_y,U_G\) lifts
+Eq.~\eqref{eq:Umnblock} to an exact global fourth-order polynomial identity on
+\(\HH\), and on \(\HH_{\mathrm{disp}}\) to the separable second-order lattice
+acoustic wave equation \cite{spectralmapping,konno}:
+\begin{align}
+(U_G^2-\Id)\Big[U_G^2+(\mathcal I_x+\mathcal I_y)\,U_G+\Id\Big]&=0,
+\label{eq:globalcayley}\\
+\frac{\ket{\psi_{n+1}}+\ket{\psi_{n-1}}}{2}
+&=-\frac12\big(\mathcal I_x+\mathcal I_y\big)\ket{\psi_n}
+\qquad(\ket{\psi_n}\in\HH_{\mathrm{disp}}).
+\label{eq:acousticwave}
+\end{align}
+
+
+\section{Real-space plaquette caging of the flat bands}
+\label{sec:caging}
+
+The \(2N+2\) frozen states at \(\lambda=\pm1\) arise in real space from
+Grover's exact two-ray cancellation identity: for any distinct pair
+\(\{d_1,d_2\}\) and its complement \(\{d_3,d_4\}\),
+\begin{equation}
+\boxed{G\big(\ket{d_1}+\ket{d_2}\big)=\ket{d_3}+\ket{d_4}.}
+\label{eq:tworay}
+\end{equation}
+Placing outward pairs on the four vertices of any \(2\times2\) plaquette
+\(\square_{x,y}=\{x,x+1\}\times\{y,y+1\}\) (Fig.~\ref{fig:groverunfolding}(b))
+defines compact eigenstates \(\ket{\Phi^\pm_{x,y}}\) obeying
+\(U_G\ket{\Phi^\pm_{x,y}}=\pm\ket{\Phi^\pm_{x,y}}\): \(G\) cancels all outward
+escape rays and turns them inward along \(\square_{x,y}\), after which \(S\)
+restores the vertex pairs around the perimeter. Together with the uniform
+quadrupole \(\ket u\otimes\ket d\) (\(\lambda=-1\)), the \(2N_x+2N_y-4\)
+mirror-folded wall half-plaquettes (\(\lambda=+1\)), and the \(4\) single-site
+corner traps \(\ket{\Phi^{\mathrm{corner}}_{1,1}}=(\ket{1,1,R}+\ket{1,1,U})/\sqrt2\)
+(\(\lambda=+1\), \(\mathrm{IPR}=1\)), these compact cages account geometrically
+for both exact multiplicities in Eq.~\eqref{eq:flatcounts}.
+
+
+\section{Exact analytical anatomy of the eigenstate IPR and the role of the side ratio}
+\label{sec:ipranatomy}
+
+Numerical plots of the integrable Grover walk's spatial IPR versus eigenphase
+\(\varphi\) exhibit a striking, non-trivial geometry (Figs.~\ref{fig:ipr_anatomy}
+and \ref{fig:groversectors}(a)): a sharp tent-like arch peaking at
+\(\varphi=\pm\pi/2\), a flat horizontal floor across the entire Brillouin zone,
+thin sub-bulk curves underneath that floor, and vertical spikes at
+\(\varphi=0,\pm\pi\). Using the closed-form eigenstates \eqref{eq:psidisp}, we
+can derive \emph{every single curve analytically} and see precisely what
+changing the rectangle sides \((N_x,N_y)\) does and does not alter.
+
+\subsection{Node filling between pressure cosines and dipole-current sines}
+
+A single scalar 2D standing wave \(\cos(k_m x)\cos(q_n y)\) would have a
+constant participation ratio \(N\,\mathrm{IPR}=(\tfrac32)^2=2.25\) at every
+energy. By contrast, in the Grover dispersive eigenstate \(\ket{\psi_{mn}^\pm}\)
+of Eq.~\eqref{eq:psidisp}, the four coherent channels
+\(\{\ket{h_+},\ket{v_+},\ket{h_-},\ket{v_-}\}\) are orthonormal at every site
+\((x,y)\), so by Parseval's identity the total site probability
+\(P_{mn}(x,y)=\sum_d|\langle x,y,d|\psi_{mn}^\pm\rangle|^2\) is an incoherent
+sum of \emph{three shifted spatial intensity patterns}:
+\begin{equation}
+P_{mn}(x,y)=w_{ab}\,[f_m^x(x)]^2[f_n^y(y)]^2
++w_c\,[g_m^x(x)]^2[f_n^y(y)]^2
++w_d\,[f_m^x(x)]^2[g_n^y(y)]^2.
+\label{eq:Pmnexact}
+\end{equation}
+Using \(|e^{\pm i\varphi_{mn}}+c_y|^2=1+2c_y\cos\varphi_{mn}+c_y^2=1-c_xc_y\)
+and symmetrically \(|e^{\pm i\varphi_{mn}}+c_x|^2=1-c_xc_y\), the three channel
+weights are identical for \(+\varphi_{mn}\) and \(-\varphi_{mn}\):
+\begin{equation}
+\boxed{
+w_{ab}=\frac{1-c_xc_y}{2\sin^2\varphi_{mn}},\qquad
+w_c=\frac{1-c_x^2}{4\sin^2\varphi_{mn}},\qquad
+w_d=\frac{1-c_y^2}{4\sin^2\varphi_{mn}},\qquad
+w_{ab}+w_c+w_d=1.
+}
+\label{eq:channelweights}
+\end{equation}
+Physically, wherever a scalar-pressure cosine \([f_m^x(x)]^2\) has a
+\textbf{node}, the dipole-current sine \([g_m^x(x)]^2\) has an
+\textbf{antinode}, because \([f_m^x(x)]^2+[g_m^x(x)]^2=2/N_x\) is spatially
+constant! Whenever the dipole currents carry nonzero weight (\(w_c,w_d>0\)),
+they \textbf{fill in the spatial nodes} of the cosine wave
+(Fig.~\ref{fig:ipr_anatomy}, top right) and pull \(N\,\mathrm{IPR}\) strictly
+below \(2.25\).
+
+\subsection{Closed-form dispersive IPR: the \texorpdfstring{\(5/4\)}{5/4} floor and the \texorpdfstring{\(\varphi=\pm\pi/2\)}{phi = +-pi/2} saddle-point cusp}
+
+For any generic interior mode (\(m\notin\{0,N_x/2\}\) and
+\(n\notin\{0,N_y/2\}\)), exact finite-chain summation of Eqs.~\eqref{eq:fgdef}--\eqref{eq:gdef}
+gives
+\begin{equation}
+\sum_{j=1}^L\big[f_m^{(L)}(j)\big]^4
+=\sum_{j=1}^L\big[g_m^{(L)}(j)\big]^4=\frac3{2L},\qquad
+\sum_{j=1}^L\big[f_m^{(L)}(j)\big]^2\big[g_m^{(L)}(j)\big]^2=\frac1{2L}.
+\end{equation}
+Squaring Eq.~\eqref{eq:Pmnexact}, summing over \((x,y)\in\Omega\), and
+eliminating \(w_{ab}^2+w_c^2+w_d^2\) via \(w_{ab}+w_c+w_d=1\) yields
+\begin{equation}
+N\,\mathrm{IPR}\big(\ket{\psi_{mn}^\pm}\big)
+=\frac94-3w_{ab}(1-w_{ab})-4w_cw_d.
+\end{equation}
+Introducing the \textbf{axis-anisotropy parameter}
+\(\delta=\tfrac12(c_x-c_y)\) alongside \(-\cos\varphi_{mn}=\tfrac12(c_x+c_y)\)
+(so \(c_x=-\cos\varphi_{mn}+\delta\) and \(c_y=-\cos\varphi_{mn}-\delta\))
+reduces this expression to a single exact formula across the Brillouin zone:
+\begin{equation}
+\boxed{
+N\,\mathrm{IPR}\big(\ket{\psi_{mn}^\pm}\big)
+=\frac54+\frac{\delta^2(1+\cos^2\varphi_{mn})+\delta^4}{2\sin^4\varphi_{mn}},
+\qquad
+\delta=\frac12\left(\cos\frac{\pi m}{N_x}-\cos\frac{\pi n}{N_y}\right).
+}
+\label{eq:iprclosedform}
+\end{equation}
+
+Every geometric feature of the main dispersive cloud in
+Fig.~\ref{fig:ipr_anatomy}(a) follows directly from Eq.~\eqref{eq:iprclosedform}:
+\begin{enumerate}
+\item \textbf{Flat horizontal floor at \(N\,\mathrm{IPR}_{\min}^{\mathrm{bulk}}=5/4=1.25\):}
+Because \(\delta^2\ge0\), the minimum at \emph{every} quasi-energy \(\varphi\)
+occurs along the isotropic diagonal \(c_x\approx c_y\) (\(\delta=0\), i.e.\
+\(m/N_x\approx n/N_y\)), where \(w_{ab}=\tfrac12\) and \(w_c=w_d=\tfrac14\)
+produce maximal two-axis node filling and pin the floor flat at \(1.25/N\).
+\item \textbf{Sharp cusp / tent upper envelope peaking at \(\varphi=\pm\pi/2\):}
+Since \(c_x,c_y\in[-1,1]\) with \(\tfrac12(c_x+c_y)=-\cos\varphi\), the maximum
+possible anisotropy at fixed \(\varphi\) is
+\(|\delta|_{\max}(\varphi)=1-|\cos\varphi|\). Substituting this into
+Eq.~\eqref{eq:iprclosedform} cancels \((1-|\cos\varphi|)^2\) from
+\(\sin^4\varphi=(1-|\cos\varphi|)^2(1+|\cos\varphi|)^2\), giving the exact
+upper boundary curve:
+\begin{equation}
+\boxed{
+N\,\mathrm{IPR}_{\max}(\varphi)
+=\frac54+\frac{1-|\cos\varphi|+\cos^2\varphi}{\big(1+|\cos\varphi|\big)^2}.
+}
+\label{eq:iprmaxcurve}
+\end{equation}
+\begin{itemize}
+\item \emph{At the band edges \(\varphi\to0,\pm\pi\) (\(|\cos\varphi|\to1\)):}
+\(N\,\mathrm{IPR}_{\max}\to\tfrac54+\tfrac14=1.50\), pinching the entire cloud
+into the narrow strip \([1.25,\,1.50]\).
+\item \emph{At the van Hove band center \(\varphi=\pm\pi/2\) (\(|\cos\varphi|=0\)):}
+\(N\,\mathrm{IPR}_{\max}=\tfrac54+1=2.25\), forming a \textbf{sharp cusp} with
+slope discontinuity \(\pm3\) in \(N\,\mathrm{IPR}\). Physically, \(\varphi=\pm\pi/2\)
+is approached by the Brillouin-zone saddle points \((k_m,q_n)\to(\pi,0)\) and
+\((0,\pi)\) (\(c_x\to\mp1,c_y\to\pm1\)), where \emph{both} sine currents vanish
+(\(s_x,s_y\to0\implies w_c,w_d\to0\), \(w_{ab}\to1\)), leaving a pure
+cosine--cosine standing wave with zero node filling. The kink at
+\(\varphi=\pm\pi/2\) marks the switch between pinning \(c=-1\) for
+\(|\varphi|<\pi/2\) and pinning \(c=+1\) for \(|\varphi|>\pi/2\).
+\end{itemize}
+\end{enumerate}
+
+\subsection{Sub-bulk curves: 1D axial tails and even-side Nyquist dips}
+
+Why do thin curves of dots also appear \emph{below} the \(1.25\) bulk floor?
+Because two special boundary/zone-center mode families have a spatially flat
+profile along one axis (\(\sum f^4=1/L\) instead of \(\tfrac3{2L}\)):
+\begin{enumerate}
+\item \textbf{Outer axial tails on \(|\varphi|\in(\pi/2,\pi)\) (present on every rectangle):}
+When \(m=0,n>0\) (or \(m>0,n=0\)), \(f_0(j)=1/\sqrt L\) is completely flat
+along one axis and \(c_x=+1\) forces \(\cos\varphi=-\tfrac12(1+c_y)<0\),
+restricting these modes strictly to \(|\varphi|\in(\pi/2,\pi)\) along the exact
+curve
+\begin{equation}
+N\,\mathrm{IPR}_{\mathrm{axial}}(\varphi)
+=\frac32-\frac{2|\cos\varphi|}{\big(1+|\cos\varphi|\big)^2}\in[1.00,\,1.50],
+\label{eq:ipraxial}
+\end{equation}
+which slides smoothly down onto the uniform baseline \(N\,\mathrm{IPR}=1\) as
+\(|\varphi|\to\pi\) (dash-dotted curve in Fig.~\ref{fig:ipr_anatomy}(a,b)).
+\item \textbf{Central Nyquist U-dip on \(|\varphi|\in(\pi/3,2\pi/3)\) (present only when \(N_x\) or \(N_y\) is even):}
+Whenever \(N_x\) is even (e.g.\ \(20\times15\) in Fig.~\ref{fig:ipr_anatomy}(b),
+but \emph{absent} on \(19\times13\) in Fig.~\ref{fig:ipr_anatomy}(a)), the
+half-wavelength mode \(m=N_x/2\) has \(k_m=\pi/2\), where
+\(\cos^2[\tfrac\pi2(x-\tfrac12)]=\tfrac12\) makes
+\([f_{N_x/2}^x(x)]^2=[g_{N_x/2}^x(x)]^2=1/N_x\) completely uniform along \(x\)!
+Because \(c_x=0\), these states span \(\cos\varphi=-\tfrac12 c_y\in(-\tfrac12,\tfrac12)\),
+i.e.\ \(|\varphi|\in(\pi/3,2\pi/3)\), following
+\begin{equation}
+N\,\mathrm{IPR}_{\mathrm{Nyquist}}(\varphi)
+=\frac32-2w_d(1-w_d),\qquad
+w_d=\frac{1-4\cos^2\varphi}{4\sin^2\varphi},
+\label{eq:iprnyquist}
+\end{equation}
+which dips below \(1.25\) to a minimum of \(9/8=1.125\) at \(\varphi=\pm\pi/2\).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ================= TOP LEFT: COPRIME 19x13 =================
+\begin{scope}[shift={(0,4.55)}]
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  width=7.35cm, height=3.55cm,
+  xmin=-1.02, xmax=1.02, ymin=0.88, ymax=2.48,
+  xticklabels=\empty,
+  xtick={-1,-0.5,0,0.5,1},
+  ylabel={\(N\cdot\mathrm{IPR}\)},
+  ytick={1.0,1.25,1.5,2.25},
+  yticklabels={\(1.00\),\(1.25\),\(1.50\),\(2.25\)},
+  title style={font=\bfseries\scriptsize,ink},
+  title={(a) Coprime \(19\times13\) (\(\gcd=1\)): zero degenerate scatter},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize}
+]
+% Uniform 1.00 and bulk floor 1.25
+\addplot[gray!75!black, densely dotted, thick, domain=-1:1] {1.0};
+\addplot[accent, very thick, domain=-1:1] {1.25};
+% Exact upper cusp envelope
+\addplot[red!70!black, dashed, very thick, domain=-0.999:0.999, samples=161]
+  {1.25 + (1 - abs(cos(deg(pi*x))) + cos(deg(pi*x))^2)/(1 + abs(cos(deg(pi*x))))^2};
+% Exact axial m=0 / n=0 outer tails
+\addplot[ink!85, dashdotted, thick, domain=-0.999:-0.501, samples=50]
+  {1.5 - 2*abs(cos(deg(pi*x)))/(1 + abs(cos(deg(pi*x))))^2};
+\addplot[ink!85, dashdotted, thick, domain=0.501:0.999, samples=50]
+  {1.5 - 2*abs(cos(deg(pi*x)))/(1 + abs(cos(deg(pi*x))))^2};
+% Numerical eigenstates
+\addplot[ink, only marks, mark=*, mark size=1.05pt]
+  table[x=phi, y=nipr] {Figures/m2_ipr_19x13_disp.dat};
+
+\node[red!70!black,font=\tiny,anchor=north] at (axis cs:0.0,2.45)
+  {upper cusp \(N\,\mathrm{IPR}_{\max}(\varphi)\)};
+\node[accent!90!black,font=\tiny] at (axis cs:0.0,1.08)
+  {isotropic floor \(5/4=1.25\) (\(\delta=0\))};
+\draw[->,accent!90!black,thin] (axis cs:0.0,1.15) -- (axis cs:0.0,1.24);
+\node[ink,font=\tiny,align=left,anchor=west] at (axis cs:-0.99,2.04)
+  {1D axial\\(\(m{=}0,n{=}0\))};
+\draw[->,ink,thin] (axis cs:-0.78,1.86) -- (axis cs:-0.76,1.19);
+\end{axis}
+\end{scope}
+
+% ================= BOTTOM LEFT: COMMENSURATE 20x15 =================
+\begin{scope}[shift={(0,0)}]
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  width=7.35cm, height=3.60cm,
+  xmin=-1.02, xmax=1.02, ymin=0.88, ymax=2.48,
+  xlabel={Eigenphase \(\varphi/\pi\) (dispersive states)},
+  xtick={-1,-0.67,-0.5,-0.33,0,0.33,0.5,0.67,1},
+  xticklabels={\(-1\),\(-\tfrac23\),\(-\tfrac12\),\(-\tfrac13\),\(0\),\(\tfrac13\),\(\tfrac12\),\(\tfrac23\),\(1\)},
+  ylabel={\(N\cdot\mathrm{IPR}\)},
+  ytick={1.0,1.125,1.25,1.5,2.25},
+  yticklabels={\(1.00\),\(1.125\),\(1.25\),\(1.50\),\(2.25\)},
+  title style={font=\bfseries\scriptsize,ink},
+  title={(b) Commensurate \(20\times15\) (\(\gcd=5,\ N_x\text{ even}\)): Nyquist dip \& swaps},
+  tick label style={font=\tiny},
+  label style={font=\footnotesize}
+]
+\addplot[gray!75!black, densely dotted, thick, domain=-1:1] {1.0};
+\addplot[accent, thick, domain=-1:1] {1.25};
+\addplot[red!70!black, dashed, thick, domain=-0.999:0.999, samples=161]
+  {1.25 + (1 - abs(cos(deg(pi*x))) + cos(deg(pi*x))^2)/(1 + abs(cos(deg(pi*x))))^2};
+\addplot[ink!85, dashdotted, thick, domain=-0.999:-0.501, samples=50]
+  {1.5 - 2*abs(cos(deg(pi*x)))/(1 + abs(cos(deg(pi*x))))^2};
+\addplot[ink!85, dashdotted, thick, domain=0.501:0.999, samples=50]
+  {1.5 - 2*abs(cos(deg(pi*x)))/(1 + abs(cos(deg(pi*x))))^2};
+% Analytical Nyquist U-curves on (-2/3,-1/3) and (1/3,2/3)
+\addplot[violet!85!black, densely dotted, very thick, domain=-0.666:-0.334, samples=50]
+  {1.5 - 2*((1-4*cos(deg(pi*x))^2)/(4*sin(deg(pi*x))^2))*(1-(1-4*cos(deg(pi*x))^2)/(4*sin(deg(pi*x))^2))};
+\addplot[violet!85!black, densely dotted, very thick, domain=0.334:0.666, samples=50]
+  {1.5 - 2*((1-4*cos(deg(pi*x))^2)/(4*sin(deg(pi*x))^2))*(1-(1-4*cos(deg(pi*x))^2)/(4*sin(deg(pi*x))^2))};
+
+% Category 0: generic nondegenerate
+\addplot[ink, only marks, mark=*, mark size=0.95pt,
+  restrict expr to domain={\thisrow{cat}}{-0.1:0.1}]
+  table[x=phi, y=nipr] {Figures/m2_ipr_20x15_disp.dat};
+% Category 1: Nyquist m=10
+\addplot[violet!85!black, only marks, mark=square*, mark size=1.3pt,
+  restrict expr to domain={\thisrow{cat}}{0.9:1.1}]
+  table[x=phi, y=nipr] {Figures/m2_ipr_20x15_disp.dat};
+% Category 2: commensurate degenerate mixtures
+\addplot[red!75!black, only marks, mark=o, mark size=1.6pt, thick,
+  restrict expr to domain={\thisrow{cat}}{1.9:2.1}]
+  table[x=phi, y=nipr] {Figures/m2_ipr_20x15_disp.dat};
+
+\node[violet!85!black,font=\tiny] at (axis cs:0.0,1.10)
+  {Nyquist dip (\(9/8\))};
+\draw[->,violet!85!black,thin] (axis cs:-0.31,1.10) -- (axis cs:-0.45,1.125);
+\draw[->,violet!85!black,thin] (axis cs:0.31,1.10) -- (axis cs:0.45,1.125);
+\node[red!75!black,font=\tiny,align=left,anchor=west] at (axis cs:-0.99,2.14)
+  {\(\circ\) \(\gcd{=}5\)\\swap mix};
+\end{axis}
+\end{scope}
+
+% ================= RIGHT TOP: NODE-FILLING MECHANISM =================
+\begin{scope}[shift={(8.00,4.55)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!45] (0,0) rectangle (6.05,3.55);
+\node[font=\bfseries\scriptsize,ink,align=center] at (3.025,3.26)
+  {Why \(\mathrm{IPR}\) varies: node filling};
+% Mini plot of 1D spatial intensity along x
+\draw[gray!60, thin] (0.55,0.98) rectangle (5.50,2.88);
+% Pure cosine^2 (cusp w_ab=1): oscillates 0 to 2
+\draw[red!70!black, thick] plot[smooth,domain=0.55:5.50,samples=60]
+  (\x, {0.98 + 1.70*cos(deg(2.0*(\x-0.55)))^2});
+% Node-filled 0.75*cos^2 + 0.25*sin^2 (floor delta=0)
+\draw[accent, very thick] plot[smooth,domain=0.55:5.50,samples=60]
+  (\x, {0.98 + 1.70*(0.75*cos(deg(2.0*(\x-0.55)))^2 + 0.25*sin(deg(2.0*(\x-0.55)))^2)});
+\draw[gray!75!black, dotted, thick] (0.55,1.83) -- (5.50,1.83);
+
+\node[red!70!black,font=\tiny,anchor=west] at (0.24,0.64)
+  {Saddle (\(\varphi{=}\pi/2\)): pure \(\cos^2\), deep nodes (\(2.25\))};
+\node[accent!90!black,font=\tiny,anchor=west] at (0.24,0.28)
+  {Diagonal (\(\delta{=}0\)): \(\sin^2\) fills \(\cos^2\) nodes (\(1.25\))};
+\end{scope}
+
+% ================= RIGHT BOTTOM: SIDE-RATIO SUMMARY CARD =================
+\begin{scope}[shift={(8.00,0.0)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!45] (0,0) rectangle (6.05,3.90);
+\node[font=\bfseries\scriptsize,ink,align=center] at (3.025,3.58)
+  {Effect of side ratio \(N_x : N_y\)};
+\node[ink,align=left] at (3.025,1.76) {\parbox{5.50cm}{\tiny
+  \(\bullet\) \textbf{Integrability:} Exact for \emph{all} \((N_x,N_y)\).\\[3pt]
+  \(\bullet\) \textbf{Coprime (\(\gcd(N_x,N_y)=1\)):} Zero states at \(\varphi=\pm\pi/2\); zero swap degeneracies; every dot hits Eq.~\eqref{eq:iprclosedform}.\\[3pt]
+  \(\bullet\) \textbf{Commensurate (\(\gcd=g>1\)):} \(g{-}1\) exact van Hove pairs at \(\pm\pi/2\), \((kp_x,lp_y)\leftrightarrow(lp_x,kp_y)\) swap mixes (\(\circ\)), and shorter shift period \(2N/g\).\\[3pt]
+  \(\bullet\) \textbf{Even \(N_x\) or \(N_y\):} Adds \(k=\pi/2\) Nyquist branch (\({\color{violet!85!black}\blacksquare}\), min \(9/8=1.125\)).}};
+\end{scope}
+\end{tikzpicture}
+\caption{Exact analytical anatomy of the dispersive Grover IPR and the physical
+role of the rectangle dimensions.
+(a) On a coprime odd\(\times\)odd rectangle (\(19\times13\), \(\gcd=1\)), every
+numerical eigenstate (\(\bullet\)) lies inside the closed-form tent bounded by
+\(N\,\mathrm{IPR}_{\max}(\varphi)\) (Eq.~\eqref{eq:iprmaxcurve}, red dashed),
+the isotropic floor \(5/4\) (teal), and the \(m=0,n=0\) axial tails
+(Eq.~\eqref{eq:ipraxial}, dash-dotted).
+(b) On a commensurate rectangle with an even side (\(20\times15\), \(\gcd=5\),
+ratio \(4:3\)), \(m=N_x/2\) adds the Nyquist U-dip \eqref{eq:iprnyquist}
+(purple squares, minimum \(1.125\)), while exact commensurate degeneracies allow
+numerical eigensolvers to form off-curve mixtures (red open circles).}
+\label{fig:ipr_anatomy}
+\end{figure}
+
+\subsection{Does the side ratio \texorpdfstring{\(N_x/N_y\)}{Nx/Ny} have physical consequences?}
+\label{sec:sideratio}
+
+In a continuum rectangular billiard of side lengths \(L_x,L_y\), the classical
+and number-theoretic behavior depends on whether \(L_x/L_y\) is rational
+(periodic orbits close into families; level spacings can display arithmetic
+clustering) or irrational (generic ergodic torus winding and clean Berry--Tabor
+Poisson statistics). On a discrete lattice \(\Omega=\{1,\ldots,N_x\}\times\{1,\ldots,N_y\}\),
+\(N_x/N_y\) is necessarily a rational number, and its exact discrete counterpart
+is \textbf{commensurability}, measured by
+\begin{equation}
+g=\gcd(N_x,N_y),\qquad
+\frac{N_x}{N_y}=\frac{p_x}{p_y}\quad\text{with }\gcd(p_x,p_y)=1,
+\end{equation}
+together with the even/odd parities of \(N_x\) and \(N_y\):
+\begin{enumerate}
+\item \textbf{Exact integrability is independent of \(N_x/N_y\):} Unfolding
+\(\mathcal V\), the commuting charges \((\mathcal I_x,\mathcal I_y)\), the wave
+equation \eqref{eq:acousticwave}, and the flat-band counts \eqref{eq:flatcounts}
+hold identically for \emph{every} pair \((N_x,N_y)\).
+\item \textbf{Exact van Hove eigenstates at \(\varphi=\pm\pi/2\) exist iff \(\gcd(N_x,N_y)>1\):}
+By Eq.~\eqref{eq:groverspectrum}, \(\cos\varphi_{mn}=0\) requires
+\(\cos(\pi m/N_x)+\cos(\pi n/N_y)=0\), i.e.\
+\begin{equation}
+\frac{m}{N_x}+\frac{n}{N_y}=1\quad\Longleftrightarrow\quad
+m\,p_y+n\,p_x=g\,p_x p_y.
+\end{equation}
+When \(\gcd(N_x,N_y)=1\) (\(g=1\), coprime sides---the discrete analogue of an
+incommensurate aspect ratio, such as \(19\times13\) or \(31\times23\)),
+\(p_x\mid m\) has no solution in \(0<m<p_x\): \emph{zero eigenstates ever land
+at \(\varphi=\pm\pi/2\)}. When \(g>1\) (a low-order commensurate ratio such as
+\(20\times15\) with \(N_x/N_y=4/3,\ g=5\)), there are exactly \(g-1\) interior
+modes \((m,n)=\big(kp_x,(g-k)p_y\big)\) (\(k=1,\ldots,g-1\)) degenerate at
+\(\varphi=\pm\pi/2\).
+\item \textbf{Commensurate swap degeneracies, zero gaps, and IPR scatter:}
+Whenever \(g>1\), reduced-fraction swap pairs
+\((m,n)=(kp_x,lp_y)\) and \((m',n')=(lp_x,kp_y)\) (\(1\le k<l<g\)) have
+identical quasi-energies \(\varphi_{mn}=\varphi_{m'n'}\). Pairs sharing the same
+\(D_2\) parity \(((-1)^m,(-1)^n)\) create \textbf{exact zero gaps (\(s_j=0\))}
+inside resolved parity sectors (e.g.\ \(12\) zero gaps on \(20\times15\) and
+\(6\) on \(40\times35\), versus \(0\) on \(17\times13\), \(19\times13\),
+\(23\times17\), and \(31\times23\)) and allow numerical diagonalization to mix
+\(\ket{\psi_{mn}^+}\) with \(\ket{\psi_{m'n'}^+}\), producing the isolated red
+open circles in Fig.~\ref{fig:ipr_anatomy}(b). Resolving \((\mathcal I_x,\mathcal I_y)\)
+restores every state onto Eq.~\eqref{eq:iprclosedform}.
+\item \textbf{Under integrability breaking (\(\theta>0\) in Chapter~\ref{ch:breaking}):}
+Aside from the exact square \(N_x=N_y\) (aspect ratio \(1\), where extra
+diagonal reflection enlarges the symmetry group from \(2\) to \(4\) sectors) or
+extreme quasi-1D strips \(N_x\gg N_y\), commensurate (\(20\times15\)) and
+coprime (\(19\times13,\,23\times17,\,31\times23\)) rectangles flow to the exact
+same universal COE plateau \(\langle r\rangle\simeq0.531\).
+\end{enumerate}
+
+\subsection{Notable real-space eigenstate morphologies: flat-band cages and dispersive extremes}
+\label{sec:morphology}
+
+Because Eqs.~\eqref{eq:psidisp}--\eqref{eq:psiflatm}, \eqref{eq:tworay}, and
+\eqref{eq:iprclosedform} give complete analytical control over the entire
+spectrum, we can select six landmark eigenstates of \(U_G\) on the coprime
+\(19\times13\) rectangle (\(N=247\)) and inspect their exact spatial probability
+distributions \(P(x,y)=\sum_d|\langle x,y,d|\psi\rangle|^2\) across both the
+flat and dispersive bands (Fig.~\ref{fig:eigenstate_morphology}):
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}clccccr@{}}\toprule
+Panel & Eigenstate on \(19\times13\) (\(N=247\)) & \(\varphi/\pi\) & Support & \(N\cdot\mathrm{IPR}\) & \(N\cdot P_{\max}\) & \(S_{\mathrm{cp}}\) (bits)\\\midrule
+(a) & Corner flat-band trap \(\ket{\Phi^{\mathrm{corner}}_{1,1}}\) (\(\lambda=+1\)) & \(0\) & \(1\) site & \(247.00\) & \(247.00\) & \(0.000\)\\
+(b) & Bulk \(2\times2\) plaquette cage \(\ket{\Phi^+_{9,6}}\) (\(\lambda=+1\)) & \(0\) & \(4\) sites & \(61.75\) & \(61.75\) & \(1.500\)\\
+(c) & \(\mathcal I_{x,y}\)-resolved flat state \(\ket{\psi_{2,2}^{(+1)}}\) (\(\lambda=+1\)) & \(0\) & \(247\) sites & \(2.13\) & \(3.83\) & \(0.291\)\\\midrule
+(d) & Sub-bulk 1D axial mode \(\ket{\psi_{13,0}^+}\) (\(n=0\)) & \(0.573\) & \(247\) sites & \(1.20\) & \(1.62\) & \(0.690\)\\
+(e) & Isotropic diagonal mode \(\ket{\psi_{6,4}^+}\) (\(\delta\approx0\)) & \(0.688\) & \(247\) sites & \(1.25\) & \(2.00\) & \(1.500\)\\
+(f) & Saddle-point cusp mode \(\ket{\psi_{18,1}^+}\) (\(\varphi\approx\pi/2\)) & \(0.498\) & \(247\) sites & \(2.19\) & \(3.86\) & \(0.167\)\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+\item \textbf{Flat-band morphology dichotomy (Fig.~\ref{fig:eigenstate_morphology}(a--c)):}
+Panels~(a), (b), and (c) are three mutually orthogonal eigenstates sharing the
+\emph{exact same Floquet eigenvalue} \(\lambda=+1\) (\(\varphi=0\)). In the
+local cage basis, destructive interference confines \(\ket{\Phi^{\mathrm{corner}}_{1,1}}\)
+to a single corner site (\(\mathrm{IPR}=1\), \(N\,\mathrm{IPR}=N\)) and
+\(\ket{\Phi^+_{9,6}}\) to the four vertices of \(\square_{9,6}=\{9,10\}\times\{6,7\}\)
+(\(\mathrm{IPR}=1/4\), \(N\,\mathrm{IPR}=N/4\)), with strictly zero amplitude on
+all remaining lattice sites. Conversely, diagonalizing \(U_G\) jointly with
+\((\mathcal I_x,\mathcal I_y)\) superposes local cages into the lattice-wide
+standing wave \(\ket{\psi_{2,2}^{(+1)}}\) with \(N\,\mathrm{IPR}=2.13\). This
+basis freedom inside the \(n(\pm1)\sim N\) degenerate flat subspaces is why the
+flat bands appear as tall vertical spikes spanning \(N\,\mathrm{IPR}\in[O(1),N]\)
+in Figs.~\ref{fig:groversectors}(a) and \ref{fig:collagegrover}.
+\item \textbf{Dispersive morphology across the IPR tent (Fig.~\ref{fig:eigenstate_morphology}(d--f)):}
+In the axial tail state \(\ket{\psi_{13,0}^+}\) (panel~(d)), \(f_0^y(y)=1/\sqrt{N_y}\)
+is completely uniform along \(y\) while \(w_c\,[g_{13}^x]^2\) partially fills
+the cosine minima along \(x\) (\(P_{\min}/P_{\max}=0.23\)), pulling
+\(N\,\mathrm{IPR}=1.20\) below the bulk floor. On the isotropic diagonal
+\(\ket{\psi_{6,4}^+}\) (panel~(e), \(6/19\approx4/13\implies\delta=-0.011\)),
+both dipole currents carry quarter weight (\(w_c\approx w_d\approx1/4\)),
+weaving a smooth two-dimensional carpet whose local peaks never exceed
+\(2/N\) and pinning \(N\,\mathrm{IPR}=1.250\) to the exact floor. Finally, near
+the van Hove saddle point \(\ket{\psi_{18,1}^+}\) (panel~(f),
+\(k_{18}\to\pi,q_1\to0\)), noting the identity
+\([f_{N_x-1}^x(x)]^2=\tfrac2{N_x}\sin^2[\tfrac\pi{N_x}(x-\tfrac12)]\), the state
+starves its dipole currents (\(w_c+w_d=0.02\)) and concentrates into \textbf{two
+intense wall-hugging domes} at \(x\approx N_x/2,\ y\in\{1,N_y\}\) separated by a
+deep zero canyon along the horizontal midline \(y=(N_y+1)/2\) and dark vertical
+edges, driving \(N\,\mathrm{IPR}=2.19\to9/4\).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\pgfplotsset{
+  morphShowX/.style={xticklabels={\(1\),\(5\),\(10\),\(15\),\(19\)}, xlabel={\(x\)}},
+  morphHideX/.style={xticklabels=\empty},
+  morphShowY/.style={yticklabels={\(1\),\(5\),\(9\),\(13\)}, ylabel={\(y\)}},
+  morphHideY/.style={yticklabels=\empty},
+  morphBarOn/.style={
+    colorbar=true,
+    colorbar style={
+      width=0.18cm,
+      ytick={0,0.5,1.0},
+      yticklabels={\(0\),\(0.5\),\(1\)},
+      title={\(P/P_{\max}\)},
+      title style={font=\tiny,ink},
+      tick label style={font=\tiny}
+    }
+  },
+  morphBarOff/.style={colorbar=false}
+}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\foreach \idx/\col/\row/\xsty/\ysty/\bsty/\fname/\ttop/\tbot in {
+  0/0/1/morphHideX/morphShowY/morphBarOff/m2_morph_a.dat/{(a) Corner \(\ket{\Phi^{\mathrm{corner}}_{1,1}}\)}/{\(\lambda{=}{+}1\): \(1\) site, \(N{\cdot}\mathrm{IPR}{=}247\)},
+  1/1/1/morphHideX/morphHideY/morphBarOff/m2_morph_b.dat/{(b) Plaquette \(\ket{\Phi^+_{9,6}}\)}/{\(\lambda{=}{+}1\): \(4\) sites, \(N{\cdot}\mathrm{IPR}{=}61.8\)},
+  2/2/1/morphHideX/morphHideY/morphBarOn/m2_morph_c.dat/{(c) Resolved flat \(\ket{\psi_{2,2}^{(+1)}}\)}/{\(\lambda{=}{+}1\): \(247\) sites, \(N{\cdot}\mathrm{IPR}{=}2.13\)},
+  3/0/0/morphShowX/morphShowY/morphBarOff/m2_morph_d.dat/{(d) 1D axial \(\ket{\psi_{13,0}^+}\)}/{\(\varphi{=}0.57\pi\): tail, \(N{\cdot}\mathrm{IPR}{=}1.20\)},
+  4/1/0/morphShowX/morphHideY/morphBarOff/m2_morph_e.dat/{(e) Isotropic \(\ket{\psi_{6,4}^+}\)}/{\(\delta{\approx}0\): floor, \(N{\cdot}\mathrm{IPR}{=}1.25\)},
+  5/2/0/morphShowX/morphHideY/morphBarOn/m2_morph_f.dat/{(f) Saddle cusp \(\ket{\psi_{18,1}^+}\)}/{\(\varphi{\approx}\tfrac\pi2\): cusp, \(N{\cdot}\mathrm{IPR}{=}2.19\)}
+}{
+  \begin{scope}[shift={(\col*4.15,\row*4.10)}]
+  \begin{axis}[
+    scale only axis,
+    axis on top,
+    width=3.50cm, height=2.40cm,
+    xmin=0.5, xmax=19.5, ymin=0.5, ymax=13.5,
+    xtick={1,5,10,15,19},
+    ytick={1,5,9,13},
+    \xsty, \ysty, \bsty,
+    colormap name=probden,
+    point meta min=0.0, point meta max=1.0,
+    title style={font=\bfseries\scriptsize,ink,align=center},
+    title={\ttop\\[-1pt]{\normalfont\tiny\tbot}},
+    tick label style={font=\tiny},
+    label style={font=\scriptsize}
+  ]
+  \addplot[matrix plot*, point meta=explicit, mesh/cols=19]
+    table[x=x, y=y, meta=pnorm] {Figures/\fname};
+  \ifnum\idx=0
+    \draw[red!75!black, thick] (axis cs:1,1) circle (3.8pt);
+    \node[red!75!black,font=\tiny,anchor=west] at (axis cs:2.4,2.1)
+      {\(100\%\) at \((1,1)\)};
+  \fi
+  \ifnum\idx=1
+    \draw[red!75!black, thick, densely dashed] (axis cs:8.35,5.35) rectangle (axis cs:10.65,7.65);
+    \node[red!75!black,font=\tiny] at (axis cs:10.0,10.6)
+      {\(4\) sites (\(\tfrac14\) each)};
+  \fi
+  \end{axis}
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{Real-space probability morphologies \(P(x,y)/P_{\max}\) of six exact
+eigenstates of \(U_G\) on the \(19\times13\) rectangle (\(N=247\)).
+\emph{Top row (flat band \(\lambda=+1\)):} (a) Single-site corner trap
+\(\ket{\Phi^{\mathrm{corner}}_{1,1}}\); (b) compact four-site bulk plaquette
+cage \(\ket{\Phi^+_{9,6}}\); (c) extended standing-wave flat state
+\(\ket{\psi_{2,2}^{(+1)}}\) resolved by \((\mathcal I_x,\mathcal I_y)\).
+\emph{Bottom row (dispersive acoustic band):} (d) \(y\)-uniform 1D axial mode
+\(\ket{\psi_{13,0}^+}\) on the sub-bulk tail; (e) node-filled isotropic mode
+\(\ket{\psi_{6,4}^+}\) on the \(5/4\) bulk floor; (f) van Hove saddle-point mode
+\(\ket{\psi_{18,1}^+}\) forming two wall-hugging domes separated by a nodal
+canyon near the \(9/4\) cusp.}
+\label{fig:eigenstate_morphology}
+\end{figure}
+
+To provide a broader panoramic view across the spectrum without dissecting each
+mode individually, Fig.~\ref{fig:morphology_atlas} assembles sixteen
+representative eigenstates on \(19\times13\) into four physical families:
+(I)~the flat-band caging hierarchy from \(1\) corner site and \(2\) wall sites
+to \(4\) plaquette sites and an extended \((4,3)\) flat wave;
+(II)~quasi-one-dimensional horizontal, vertical, and waveguide stripe modes;
+(III)~isotropic node-filled carpets (\(\delta\approx0\), \(N\,\mathrm{IPR}\simeq1.25\))
+from long to short wavelength; and (IV)~strongly anisotropic saddle and
+nodal-canyon modes (\(|\delta|\gg0\) near \(\varphi\approx\pi/2\)).
+
+\begin{figure}[p]
+\centering
+\pgfplotsset{
+  atlShowX/.style={xticklabels={\(1\),\(10\),\(19\)}, xlabel={\(x\)}},
+  atlHideX/.style={xticklabels=\empty},
+  atlShowY/.style={yticklabels={\(1\),\(7\),\(13\)}, ylabel={\(y\)}},
+  atlHideY/.style={yticklabels=\empty},
+  atlBarOn/.style={
+    colorbar=true,
+    colorbar style={
+      width=0.15cm,
+      ytick={0,0.5,1.0},
+      yticklabels={\(0\),\(0.5\),\(1\)},
+      title={\(P/P_{\max}\)},
+      title style={font=\tiny,ink},
+      tick label style={font=\tiny}
+    }
+  },
+  atlBarOff/.style={colorbar=false}
+}
+\begin{tikzpicture}[>=Stealth, font=\small]
+% Group background cards and headers
+\foreach \grow/\gybot/\ghdr in {
+  3/-0.18/{Group I --- Flat-band hierarchy (\(\lambda=\pm1\)): corner, wall, plaquette, and extended wave},
+  2/-0.18/{Group II --- Quasi-1D axial \& waveguide modes: unidirectional stripes},
+  1/-0.18/{Group III --- Isotropic diagonal (\(\delta\approx0,\ N{\cdot}\mathrm{IPR}\simeq1.25\)): node-filled 2D carpets},
+  0/-0.66/{Group IV --- Anisotropic saddle modes (\(\varphi\approx\pi/2,\ |\delta|\gg0\)): wall domes \& canyons}
+}{
+  \begin{scope}[shift={(0,\grow*3.92)}]
+    \draw[ink!45, rounded corners=3pt, fill=soft!28] (-0.72,\gybot) rectangle (12.72,3.18);
+    \node[font=\bfseries\scriptsize,ink] at (6.00,2.88) {\ghdr};
+  \end{scope}
+}
+
+% 16 eigenstates in 4x4 grid (bracketed number = N*IPR)
+\foreach \idx/\col/\row/\xsty/\ysty/\bsty/\fname/\tlbl in {
+  0/0/3/atlHideX/atlShowY/atlBarOff/m2_atlas_01.dat/{Corner \((19,13)^+\) [\(247\)]},
+  1/1/3/atlHideX/atlHideY/atlBarOff/m2_atlas_02.dat/{Wall \(\{9,10\}{\times}\{1\}^+\) [\(124\)]},
+  2/2/3/atlHideX/atlHideY/atlBarOff/m2_atlas_03.dat/{Plaquette \(\square_{5,8}^-\) [\(61.8\)]},
+  3/3/3/atlHideX/atlHideY/atlBarOn/m2_atlas_04.dat/{Flat \(\ket{\psi_{4,3}^{(-1)}}\) [\(1.17\)]},
+  4/0/2/atlHideX/atlShowY/atlBarOff/m2_atlas_05.dat/{\(x\)-axial \((6,0)\) [\(1.01\)]},
+  5/1/2/atlHideX/atlHideY/atlBarOff/m2_atlas_06.dat/{\(x\)-axial \((16,0)\) [\(1.39\)]},
+  6/2/2/atlHideX/atlHideY/atlBarOff/m2_atlas_07.dat/{\(y\)-axial \((0,9)\) [\(1.21\)]},
+  7/3/2/atlHideX/atlHideY/atlBarOff/m2_atlas_08.dat/{Waveguide \((9,1)\) [\(1.53\)]},
+  8/0/1/atlHideX/atlShowY/atlBarOff/m2_atlas_09.dat/{Mode \((1,1)\) [\(1.28\)]},
+  9/1/1/atlHideX/atlHideY/atlBarOff/m2_atlas_10.dat/{Mode \((3,2)\) [\(1.25\)]},
+  10/2/1/atlHideX/atlHideY/atlBarOff/m2_atlas_11.dat/{Mode \((9,6)\) [\(1.25\)]},
+  11/3/1/atlHideX/atlHideY/atlBarOff/m2_atlas_12.dat/{Mode \((15,10)\) [\(1.25\)]},
+  12/0/0/atlShowX/atlShowY/atlBarOff/m2_atlas_13.dat/{Saddle \((1,12)\) [\(2.19\)]},
+  13/1/0/atlShowX/atlHideY/atlBarOff/m2_atlas_14.dat/{Saddle \((18,2)\) [\(2.08\)]},
+  14/2/0/atlShowX/atlHideY/atlBarOff/m2_atlas_15.dat/{Saddle \((2,12)\) [\(2.13\)]},
+  15/3/0/atlShowX/atlHideY/atlBarOn/m2_atlas_16.dat/{Canyon \((17,3)\) [\(1.88\)]}
+}{
+  \begin{scope}[shift={(\col*3.02,\row*3.92+0.22)}]
+  \begin{axis}[
+    scale only axis,
+    axis on top,
+    width=2.60cm, height=1.78cm,
+    xmin=0.5, xmax=19.5, ymin=0.5, ymax=13.5,
+    xtick={1,10,19},
+    ytick={1,7,13},
+    \xsty, \ysty, \bsty,
+    colormap name=probden,
+    point meta min=0.0, point meta max=1.0,
+    title style={font=\bfseries\tiny,ink,yshift=-2pt},
+    title={\tlbl},
+    tick label style={font=\tiny},
+    label style={font=\tiny}
+  ]
+  \addplot[matrix plot*, point meta=explicit, mesh/cols=19]
+    table[x=x, y=y, meta=pnorm] {Figures/\fname};
+  \ifnum\idx=0
+    \draw[red!75!black, thick] (axis cs:19,13) circle (3.2pt);
+  \fi
+  \ifnum\idx=1
+    \draw[red!75!black, thick, densely dashed] (axis cs:8.25,0.55) rectangle (axis cs:10.75,1.85);
+  \fi
+  \ifnum\idx=2
+    \draw[red!75!black, thick, densely dashed] (axis cs:4.25,7.25) rectangle (axis cs:6.75,9.75);
+  \fi
+  \end{axis}
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{Grouped morphology collage of sixteen exact Floquet eigenstates of
+\(U_G\) on the \(19\times13\) rectangle (\(P(x,y)/P_{\max}\in[0,1]\); bracketed
+values give \(N\cdot\mathrm{IPR}\)). Rows organize eigenstates by shared
+physical mechanism: (I)~compact vs.\ extended flat-band states at
+\(\lambda=\pm1\), (II)~unidirectional axial and waveguide modes,
+(III)~node-filled isotropic carpets along \(\delta\approx0\) from fundamental to
+short wavelength, and (IV)~anisotropic saddle-point domes and nodal canyons near
+\(\varphi\approx\pi/2\).}
+\label{fig:morphology_atlas}
+\end{figure}
+
+
+\section{Entanglement entropy of the Floquet eigenstates}
+\label{sec:entanglement}
+
+On the composite Hilbert space
+\(\HH=\HH_{\mathrm{pos}}\otimes\HH_{\mathrm{coin}}=(\HH_x\otimes\HH_y)\otimes\mathbb C^4\),
+integrability shapes not only real-space localization (IPR) but also the
+internal quantum entanglement of every Floquet eigenstate as a function of its
+eigenphase \(\varphi\). Two natural tensor-product bipartitions arise directly
+from the structure of \(\HH\):
+\begin{enumerate}
+\item \textbf{Coin--position entanglement entropy} across
+\(\HH_{\mathrm{pos}}\otimes\mathbb C^4\) (measured in bits, so the maximal
+four-state coin entanglement is \(\log_24=2\) bits):
+\begin{equation}
+S_{\mathrm{cp}}(\ket\psi)=-\Tr\!\big(\rho_{\mathrm{coin}}\log_2\rho_{\mathrm{coin}}\big)
+\in[0,\,2]\text{ bits},\qquad
+\rho_{\mathrm{coin}}=\Tr_{x,y}\big(\ket\psi\bra\psi\big).
+\label{eq:scpdef}
+\end{equation}
+\item \textbf{Inter-axis spatial entanglement entropies} across
+\(\HH_x\otimes(\HH_y\otimes\mathbb C^4)\) and
+\(\HH_y\otimes(\HH_x\otimes\mathbb C^4)\) (whose kinematic capacities grow with
+the side lengths as \(\log_2N_x\) and \(\log_2N_y\) bits):
+\begin{equation}
+S_x(\ket\psi)=-\Tr\!\big(\rho_x\log_2\rho_x\big)\in[0,\,\log_2N_x],\qquad
+S_y(\ket\psi)=-\Tr\!\big(\rho_y\log_2\rho_y\big)\in[0,\,\log_2N_y],
+\label{eq:sxdef}
+\end{equation}
+where \(\rho_x=\Tr_{y,\mathrm{coin}}(\ket\psi\bra\psi)\) and
+\(\rho_y=\Tr_{x,\mathrm{coin}}(\ket\psi\bra\psi)\). Because
+\(\HH=\HH_x\otimes\HH_y\otimes\mathbb C^4\) is a \emph{tripartite} tensor
+product, \(S_x\) and \(S_y\) correspond to two distinct bipartite cuts (\(x\)
+versus \((y,\mathrm{coin})\) and \(y\) versus \((x,\mathrm{coin})\)) and need
+not be equal!
+\end{enumerate}
+
+\subsection{Exact Schmidt decomposition and inverse duality with the spatial IPR}
+
+Remarkably, the standing-wave eigenstate formula \eqref{eq:psidisp} is
+\emph{already} in exact Schmidt form across \(\HH_{\mathrm{pos}}\otimes\mathbb C^4\).
+Because \(\sum_{x=1}^{N_x}f_m^x(x)g_m^x(x)=\tfrac1{N_x}\sum_{x=1}^{N_x}\sin\!\big[\tfrac{2\pi m(x-1/2)}{N_x}\big]=0\)
+identically by reflection \(x\mapsto N_x+1-x\), the three spatial envelopes
+\(\ket{f_m^xf_n^y}\), \(\ket{g_m^xf_n^y}\), and \(\ket{f_m^xg_n^y}\) are
+mutually orthonormal on \(\Omega\) for every \((m,n)\neq(0,0)\). Rewriting
+Eq.~\eqref{eq:psidisp} as
+\begin{equation}
+\ket{\psi_{mn}^\pm}
+=\sqrt{w_{ab}}\,\ket{f_m^xf_n^y}\otimes\ket{\chi_{ab}^\pm}
++\sqrt{w_c}\,\ket{g_m^xf_n^y}\otimes(-\ket{h_-})
++\sqrt{w_d}\,\ket{f_m^xg_n^y}\otimes\ket{v_-},
+\label{eq:schmidt}
+\end{equation}
+where \(\ket{\chi_{ab}^\pm}=\big[(e^{\pm i\varphi_{mn}}+c_y)\ket{h_+}-(e^{\pm i\varphi_{mn}}+c_x)\ket{v_+}\big]/\sqrt{2(1-c_xc_y)}\in\spanof\{\ket{h_+},\ket{v_+}\}\)
+is normalized and orthogonal to \(\ket{h_-},\ket{v_-}\), proves that
+\(\rho_{\mathrm{coin}}\) has \textbf{exact eigenvalues \((w_{ab},w_c,w_d,0)\)},
+where \(w_{ab},w_c,w_d\) are the \emph{exact same three channel weights}
+\eqref{eq:channelweights} that governed the spatial IPR! Expressing them via
+\(-\cos\varphi_{mn}=\tfrac12(c_x+c_y)\) and the anisotropy
+\(\delta=\tfrac12(c_x-c_y)\) gives
+\begin{equation}
+w_{ab}=\frac12+\frac{\delta^2}{2\sin^2\varphi_{mn}},\qquad
+w_c=\frac14+\frac{2\delta\cos\varphi_{mn}-\delta^2}{4\sin^2\varphi_{mn}},\qquad
+w_d=\frac14-\frac{2\delta\cos\varphi_{mn}+\delta^2}{4\sin^2\varphi_{mn}},
+\label{eq:w_in_delta}
+\end{equation}
+and hence the exact closed-form dispersive coin--position entanglement entropy
+across the entire Brillouin zone (verified numerically to \(4.4\times10^{-15}\)
+across all dispersive states):
+\begin{equation}
+\boxed{
+S_{\mathrm{cp}}\big(\ket{\psi_{mn}^\pm}\big)
+=-w_{ab}\log_2w_{ab}-w_c\log_2w_c-w_d\log_2w_d.
+}
+\label{eq:scpclosedform}
+\end{equation}
+Notice that unlike the fourth-moment sum \(\sum f^4\) in the IPR, the \(L^2\)
+norm \(\langle f_m^x|f_m^x\rangle=1\) has no jump at \(m=0\) or \(m=N_x/2\), so
+Eq.~\eqref{eq:scpclosedform} holds \emph{without exception} for every dispersive
+mode---interior, axial, and Nyquist alike.
+
+From Eqs.~\eqref{eq:w_in_delta}--\eqref{eq:scpclosedform}, increasing \(|\delta|\)
+at fixed \(\varphi\) simultaneously raises the largest Schmidt weight
+\(w_{ab}\ge\tfrac12\) and lowers \(\min(w_c,w_d)\), strictly majorizing
+\((w_{ab},w_c,w_d)\). Schur-concavity of Shannon entropy then yields the
+complete analytical geometry of \(S_{\mathrm{cp}}(\varphi)\)
+(Fig.~\ref{fig:entanglement_anatomy}(a)):
+\begin{enumerate}
+\item \textbf{Dark fourth coin channel and flat horizontal ceiling at \(S_{\mathrm{cp}}^{\max}=3/2=1.50\) bits:}
+In every dispersive mode \(\ket{\psi_{mn}^\pm}\), the orthogonal partner of
+\(\ket{\chi_{ab}^\pm}\) inside \(\spanof\{\ket{h_+},\ket{v_+}\}\) has
+\textbf{zero Schmidt weight} (\(\lambda_4=0\), Schmidt rank \(\le3\)). Moreover,
+because \(w_{ab}\ge\tfrac12\), even the rank-3 equipartition \(\log_23\simeq1.585\)
+bits is unreachable. Instead, \(S_{\mathrm{cp}}\) attains its exact global
+dispersive maximum along the isotropic diagonal \(\delta=0\)
+(\(w_{ab}=\tfrac12,w_c=w_d=\tfrac14\)), forming a \textbf{flat horizontal
+ceiling} across all \(\varphi\):
+\begin{equation}
+\boxed{
+S_{\mathrm{cp}}^{\max}(\varphi)
+=-\frac12\log_2\frac12-2\cdot\frac14\log_2\frac14
+=\frac32\text{ bits}=1.500\text{ bits},
+}
+\label{eq:scpmax}
+\end{equation}
+strictly gapped by \(0.50\) bits below the \(2.00\)-bit Hilbert-space ceiling.
+\item \textbf{Sharp lower V-cusp plunging to \(S_{\mathrm{cp}}=0\) at \(\varphi=\pm\pi/2\):}
+Evaluating Eq.~\eqref{eq:scpclosedform} at maximal anisotropy
+\(|\delta|_{\max}(\varphi)=1-|\cos\varphi|\) sets one dipole weight to zero and
+leaves the remaining two weights as \(\frac1{1+|\cos\varphi|}\) and
+\(\frac{|\cos\varphi|}{1+|\cos\varphi|}\) (attained directly by the \(m=0\) and
+\(n=0\) axial modes on \(|\varphi|>\pi/2\)), yielding a single closed-form lower
+envelope in terms of the binary entropy
+\(h_2(p)=-p\log_2p-(1-p)\log_2(1-p)\):
+\begin{equation}
+\boxed{
+S_{\mathrm{cp}}^{\min}(\varphi)
+=h_2\!\left(\frac{1}{1+|\cos\varphi|}\right)
+=\log_2\big(1+|\cos\varphi|\big)
+-\frac{|\cos\varphi|}{1+|\cos\varphi|}\log_2|\cos\varphi|.
+}
+\label{eq:scpmin}
+\end{equation}
+At the acoustic band edges \(\varphi\to0,\pm\pi\) (\(|\cos\varphi|\to1\)),
+\(S_{\mathrm{cp}}^{\min}\to h_2(\tfrac12)=1.000\) bit, pinching the dispersive
+spectrum into \([1.00,\,1.50]\) bits. At the van Hove saddle point
+\(\varphi=\pm\pi/2\) (\(|\cos\varphi|=0\)), \(S_{\mathrm{cp}}^{\min}(\pm\pi/2)=h_2(1)=0\):
+as \((k_m,q_n)\to(\pi,0)\), both dipole currents vanish (\(w_c,w_d\to0\),
+\(w_{ab}\to1\)) and \(\ket{\psi_{mn}^\pm}\to\ket{f_m^xf_n^y}\otimes\ket{\chi_{ab}^\pm}\)
+factorizes into an \textbf{unentangled coin--position product state}! Thus,
+\(\delta=0\) simultaneously minimizes spatial localization
+(\(N\,\mathrm{IPR}=5/4\)) and maximizes coin--position entanglement
+(\(3/2\) bits), whereas the \(\varphi=\pm\pi/2\) saddle point simultaneously
+maximizes standing-wave localization (\(N\,\mathrm{IPR}\to9/4\)) and
+extinguishes entanglement (\(S_{\mathrm{cp}}\to0\)).
+\end{enumerate}
+
+\subsection{Flat-band cages and commensurate rank-4 mixing}
+
+Two notable mechanisms govern degenerate subspaces in
+Fig.~\ref{fig:entanglement_anatomy}(b):
+\begin{enumerate}
+\item \textbf{Exact entanglement quantization of compact flat-band cages (\(\lambda=\pm1\)):}
+Tracing position over the compact cages of Section~\ref{sec:caging} gives
+discrete coin--position entanglement benchmarks: single-site corner traps
+\(\ket{\Phi^{\mathrm{corner}}}\) (and uniform modes \(\ket u\otimes\ket{s,d}\))
+are pure product states with \(S_{\mathrm{cp}}=0\) bits; two-site wall
+half-plaquettes carry coin states \((\ket L+\ket U)/\sqrt2\) and
+\((\ket R+\ket U)/\sqrt2\) with overlap \(\tfrac12\), giving eigenvalues
+\((\tfrac34,\tfrac14,0,0)\) and \(S_{\mathrm{cp}}=h_2(\tfrac14)\simeq0.811\)
+bits; and every bulk \(2\times2\) plaquette cage \(\ket{\Phi^\pm_{x,y}}\) has
+\(\rho_{\mathrm{coin}}=\tfrac12\ket s\bra s+\tfrac14\ket{h_-}\bra{h_-}+\tfrac14\ket{v_-}\bra{v_-}\)
+(\(\ket{\Phi^+}\)) or \(\tfrac12\ket d\bra d+\tfrac14\ket{h_-}\bra{h_-}+\tfrac14\ket{v_-}\bra{v_-}\)
+(\(\ket{\Phi^-}\)), giving \(S_{\mathrm{cp}}=1.500\) bits---matching the
+isotropic dispersive ceiling! Meanwhile, resolved standing-wave flat states
+\(\ket{\psi_{mn}^{(\pm1)}}\) satisfy \(S_{\mathrm{cp}}\in(0,1.50]\) bits
+(with \(\ket d\) dark in \(\lambda=+1\) and \(\ket s\) dark in \(\lambda=-1\)).
+\item \textbf{Commensurate degeneracies break the \(1.50\)-bit ceiling:}
+On a commensurate rectangle with \(\gcd(N_x,N_y)=g>1\) (such as \(20\times15\) in
+Fig.~\ref{fig:entanglement_anatomy}(b)), superposing swap-degenerate partners
+\((kp_x,lp_y)\) and \((lp_x,kp_y)\) combines two distinct vectors
+\(\ket{\chi_{ab}^\pm(m,n)}\neq\ket{\chi_{ab}^\pm(m',n')}\) in
+\(\spanof\{\ket{h_+},\ket{v_+}\}\), unlocking Schmidt rank \(4\) and lifting
+numerical mixtures (red open circles) \emph{above} \(1.50\) bits toward \(1.79\)
+bits (just as chaotic scrambling in Chapter~\ref{ch:breaking} drives generic
+bulk states toward the rank-4 random-wave value near \(2\) bits).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ================= TOP LEFT: S_cp ON COPRIME 19x13 =================
+\begin{scope}[shift={(0,5.00)}]
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  width=7.25cm, height=3.55cm,
+  xmin=-1.02, xmax=1.02, ymin=-0.08, ymax=2.36,
+  xticklabels=\empty,
+  xtick={-1,-0.5,0,0.5,1},
+  ylabel={\(S_{\mathrm{cp}}\) (bits)},
+  ytick={0,0.5,1.0,1.5,2.0},
+  yticklabels={\(0\),\(0.50\),\(1.00\),\(1.50\),\(2.00\)},
+  title style={font=\bfseries\scriptsize,ink},
+  title={(a) Coprime \(19\times13\) (\(\gcd=1\)): exact rank-3 ceiling \& V-cusp},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize}
+]
+% Hilbert-space 2-bit ceiling and isotropic 1.50-bit ceiling
+\addplot[gray!75!black, densely dotted, thick, domain=-1:1] {2.0};
+\addplot[accent, very thick, domain=-1:1] {1.50};
+% Exact lower V-cusp envelope h_2(1/(1+|cos(pi*x)|))
+\addplot[red!70!black, dashed, very thick, domain=-0.999:0.999, samples=201]
+  {ln(1 + abs(cos(deg(pi*x))))/ln(2) - (abs(cos(deg(pi*x)))/(1 + abs(cos(deg(pi*x))))) * ln(max(abs(cos(deg(pi*x))), 1e-6))/ln(2)};
+% Numerical dispersive eigenstates
+\addplot[ink, only marks, mark=*, mark size=1.05pt]
+  table[x=phi, y=scp] {Figures/m2_ent_19x13_disp.dat};
+
+\node[gray!80!black,font=\tiny,anchor=south] at (axis cs:0.0,2.02)
+  {4-state coin max \(\log_2 4=2.00\) (rank 4)};
+\node[accent!90!black,font=\tiny] at (axis cs:0.0,1.74)
+  {isotropic ceiling \(3/2=1.50\) (\(\delta=0\))};
+\draw[->,accent!90!black,thin] (axis cs:0.0,1.65) -- (axis cs:0.0,1.52);
+\node[red!70!black,font=\tiny,align=center] at (axis cs:0.0,0.36)
+  {lower V-cusp \(S_{\mathrm{cp}}^{\min}(\varphi)\)\\(\(0\) at \(\varphi=\pm\pi/2\))};
+\draw[->,red!70!black,thin] (axis cs:-0.28,0.26) -- (axis cs:-0.47,0.06);
+\draw[->,red!70!black,thin] (axis cs:0.28,0.26) -- (axis cs:0.47,0.06);
+\end{axis}
+\end{scope}
+
+% ================= BOTTOM LEFT: S_cp ON COMMENSURATE 20x15 =================
+\begin{scope}[shift={(0,0)}]
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  width=7.25cm, height=3.60cm,
+  xmin=-1.02, xmax=1.02, ymin=-0.08, ymax=2.26,
+  xlabel={Eigenphase \(\varphi/\pi\) (dispersive states)},
+  xtick={-1,-0.67,-0.5,-0.33,0,0.33,0.5,0.67,1},
+  xticklabels={\(-1\),\(-\tfrac23\),\(-\tfrac12\),\(-\tfrac13\),\(0\),\(\tfrac13\),\(\tfrac12\),\(\tfrac23\),\(1\)},
+  ylabel={\(S_{\mathrm{cp}}\) (bits)},
+  ytick={0,0.5,1.0,1.5,2.0},
+  yticklabels={\(0\),\(0.50\),\(1.00\),\(1.50\),\(2.00\)},
+  title style={font=\bfseries\scriptsize,ink},
+  title={(b) Commensurate \(20\times15\) (\(\gcd=5,\ N_x\text{ even}\)): rank-4 swap jumps},
+  tick label style={font=\tiny},
+  label style={font=\footnotesize}
+]
+\addplot[gray!75!black, densely dotted, thick, domain=-1:1] {2.0};
+\addplot[accent, thick, domain=-1:1] {1.50};
+\addplot[red!70!black, dashed, thick, domain=-0.999:0.999, samples=201]
+  {ln(1 + abs(cos(deg(pi*x))))/ln(2) - (abs(cos(deg(pi*x)))/(1 + abs(cos(deg(pi*x))))) * ln(max(abs(cos(deg(pi*x))), 1e-6))/ln(2)};
+% Analytical Nyquist curve on (-2/3,-1/3) and (1/3,2/3)
+\addplot[violet!85!black, densely dotted, very thick, domain=-0.665:-0.335, samples=60]
+  {-(1/(2*sin(deg(pi*x))^2))*ln(1/(2*sin(deg(pi*x))^2))/ln(2) - (1/(4*sin(deg(pi*x))^2))*ln(1/(4*sin(deg(pi*x))^2))/ln(2) - max((1-4*cos(deg(pi*x))^2)/(4*sin(deg(pi*x))^2),1e-6)*ln(max((1-4*cos(deg(pi*x))^2)/(4*sin(deg(pi*x))^2),1e-6))/ln(2)};
+\addplot[violet!85!black, densely dotted, very thick, domain=0.335:0.665, samples=60]
+  {-(1/(2*sin(deg(pi*x))^2))*ln(1/(2*sin(deg(pi*x))^2))/ln(2) - (1/(4*sin(deg(pi*x))^2))*ln(1/(4*sin(deg(pi*x))^2))/ln(2) - max((1-4*cos(deg(pi*x))^2)/(4*sin(deg(pi*x))^2),1e-6)*ln(max((1-4*cos(deg(pi*x))^2)/(4*sin(deg(pi*x))^2),1e-6))/ln(2)};
+
+% Category 0: generic nondegenerate
+\addplot[ink, only marks, mark=*, mark size=0.95pt,
+  restrict expr to domain={\thisrow{cat}}{-0.1:0.1}]
+  table[x=phi, y=scp] {Figures/m2_ent_20x15_disp.dat};
+% Category 1: Nyquist m=10
+\addplot[violet!85!black, only marks, mark=square*, mark size=1.3pt,
+  restrict expr to domain={\thisrow{cat}}{0.9:1.1}]
+  table[x=phi, y=scp] {Figures/m2_ent_20x15_disp.dat};
+% Category 2: commensurate degenerate mixtures
+\addplot[red!75!black, only marks, mark=o, mark size=1.6pt, thick,
+  restrict expr to domain={\thisrow{cat}}{1.9:2.1}]
+  table[x=phi, y=scp] {Figures/m2_ent_20x15_disp.dat};
+
+\node[red!75!black,font=\tiny] at (axis cs:0.0,1.78)
+  {\(\circ\) \(\gcd{=}5\) swap mix};
+\draw[->,red!75!black,thin] (axis cs:-0.34,1.78) -- (axis cs:-0.45,1.76);
+\draw[->,red!75!black,thin] (axis cs:0.34,1.78) -- (axis cs:0.45,1.76);
+\node[violet!85!black,font=\tiny,align=center] at (axis cs:0.0,0.34)
+  {\(\blacksquare\) \(m{=}N_x/2\) Nyquist\\[-1pt]arc in \((\tfrac13,\tfrac23)\)};
+\end{axis}
+\end{scope}
+
+% ================= TOP RIGHT: INTER-AXIS ENTANGLEMENT S_x =================
+\begin{scope}[shift={(8.65,5.00)}]
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  width=5.35cm, height=3.55cm,
+  xmin=-1.02, xmax=1.02, ymin=-0.06, ymax=1.26,
+  xtick={-1,-0.5,0,0.5,1},
+  xticklabels={\(-1\),\(-\tfrac12\),\(0\),\(\tfrac12\),\(1\)},
+  xlabel={\(\varphi/\pi\)},
+  ylabel={\(S_x\) (bits)},
+  ytick={0,0.5,0.811,1.0},
+  yticklabels={\(0\),\(0.50\),\(0.81\),\(1.00\)},
+  title style={font=\bfseries\scriptsize,ink},
+  title={(c) Inter-axis \(S_x(\varphi)\) (\(19\times13\))},
+  tick label style={font=\tiny},
+  label style={font=\scriptsize}
+]
+\addplot[red!70!black, densely dotted, thick, domain=-1:1] {1.0};
+% Analytical upper envelope of S_x(phi)
+\addplot[accent, dashed, thick, domain=-0.999:-0.667, samples=35]
+  {ln(1 + abs(cos(deg(pi*x))))/ln(2) - (abs(cos(deg(pi*x)))/(1 + abs(cos(deg(pi*x))))) * ln(abs(cos(deg(pi*x))))/ln(2)};
+\addplot[accent, dashed, thick, domain=-0.667:-0.333, samples=45]
+  {-(1/(4*sin(deg(pi*x))^2))*ln(1/(4*sin(deg(pi*x))^2))/ln(2) - (1 - 1/(4*sin(deg(pi*x))^2))*ln(1 - 1/(4*sin(deg(pi*x))^2))/ln(2)};
+\addplot[accent, dashed, thick, domain=-0.333:0.333, samples=65]
+  {ln(1 + abs(cos(deg(pi*x))))/ln(2) - (abs(cos(deg(pi*x)))/(1 + abs(cos(deg(pi*x))))) * ln(abs(cos(deg(pi*x))))/ln(2)};
+\addplot[accent, dashed, thick, domain=0.333:0.667, samples=45]
+  {-(1/(4*sin(deg(pi*x))^2))*ln(1/(4*sin(deg(pi*x))^2))/ln(2) - (1 - 1/(4*sin(deg(pi*x))^2))*ln(1 - 1/(4*sin(deg(pi*x))^2))/ln(2)};
+\addplot[accent, dashed, thick, domain=0.667:0.999, samples=35]
+  {ln(1 + abs(cos(deg(pi*x))))/ln(2) - (abs(cos(deg(pi*x)))/(1 + abs(cos(deg(pi*x))))) * ln(abs(cos(deg(pi*x))))/ln(2)};
+
+\addplot[ink, only marks, mark=*, mark size=0.90pt]
+  table[x=phi, y=sx] {Figures/m2_ent_19x13_disp.dat};
+
+\node[red!70!black,font=\tiny] at (axis cs:0.0,1.14)
+  {rank-2 bound \(1.00\) (\(\ll\log_2 19=4.25\))};
+\end{axis}
+\end{scope}
+
+% ================= BOTTOM RIGHT: DUALITY SUMMARY CARD =================
+\begin{scope}[shift={(8.15,0.0)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!45] (0,0) rectangle (5.85,3.75);
+\node[font=\bfseries\scriptsize,ink,align=center] at (2.925,3.44)
+  {\(\mathrm{IPR}\leftrightarrow S_{\mathrm{cp}}\) duality \& bounds};
+\node[ink,align=left] at (2.925,1.68) {\parbox{5.35cm}{\tiny
+  \(\bullet\) \textbf{Isotropic (\(\delta=0\)):} Min \(N\,\mathrm{IPR}=5/4\) \emph{and} max \(S_{\mathrm{cp}}=3/2\) bits (\(w_{ab}{=}\tfrac12,w_c{=}w_d{=}\tfrac14\)).\\[3pt]
+  \(\bullet\) \textbf{Saddle (\(\varphi=\pm\pi/2\)):} Max \(N\,\mathrm{IPR}=9/4\) \emph{and} min \(S_{\mathrm{cp}}=0\) bits (product state, \(w_{ab}\to1\)).\\[3pt]
+  \(\bullet\) \textbf{Flat-band cages:} Corner \(=0\) bits, wall \(=h_2(\tfrac14)\simeq0.81\) bits, \(2\times2\) plaquette \(=1.50\) bits.\\[3pt]
+  \(\bullet\) \textbf{Axis area law:} \(\mathcal I_x\) locks \(\rho_x\) to \(\{\ket{f_m^x},\ket{g_m^x}\}\), so \(S_x=h_2(w_c)<1\) bit for \emph{all} \(N_x\).}};
+\end{scope}
+\end{tikzpicture}
+\caption{Exact analytical anatomy of Floquet eigenstate entanglement entropy in
+\(U_G\).
+(a) On coprime \(19\times13\), every dispersive state (\(\bullet\)) lies inside
+the analytical region bounded above by the rank-3 ceiling \(S_{\mathrm{cp}}^{\max}=1.50\)
+bits (Eq.~\eqref{eq:scpmax}, teal; gapped below \(\log_2 4=2.00\)) and below by
+the binary-entropy V-cusp \(S_{\mathrm{cp}}^{\min}(\varphi)\)
+(Eq.~\eqref{eq:scpmin}, red dashed), which hits \(0\) at \(\varphi=\pm\pi/2\).
+(b) On commensurate \(20\times15\) (\(\gcd=5\)), degenerate swap mixtures
+(\(\circ\)) unlock rank \(4\) and jump above \(1.50\) bits.
+(c) Inter-axis entanglement \(S_x(\varphi)\) on \(19\times13\), strictly bounded
+below \(1\) bit and organized into discrete U-shaped garlands explained in
+Section~\ref{sec:interaxis}.}
+\label{fig:entanglement_anatomy}
+\end{figure}
+
+\subsection{Physical meaning of inter-axis entanglement, the garland pattern, and \texorpdfstring{\(x\)--\(y\)}{x-y} directional asymmetry}
+\label{sec:interaxis}
+
+What does inter-axis entanglement physically measure, why do the points in
+Fig.~\ref{fig:entanglement_anatomy}(c) arrange into striking U-shaped
+``garlands,'' and are \(S_x\) and \(S_y\) identical?
+
+\paragraph{1. Physical meaning of \(S_x\) and \(S_y\).}
+For an ordinary separable scalar particle in a rectangular box, every
+eigenfunction factorizes as \(\Psi_{mn}(x,y)=f_m^x(x)f_n^y(y)\), so the reduced
+state of \(x\) is pure (\(\rho_x=\ket{f_m^x}\bra{f_m^x}\), \(S_x=S_y=0\)). In
+the Grover walk \(U_G\), however, the walker's \(x\)-wavefunction depends on
+its internal current channel. Regrouping Eq.~\eqref{eq:schmidt} across
+\(\HH_x\otimes(\HH_y\otimes\mathbb C^4)\) as
+\begin{equation}
+\ket{\psi_{mn}^\pm}
+=\ket{f_m^x}\otimes\Big(\sqrt{w_{ab}}\,\ket{f_n^y}\ket{\chi_{ab}^\pm}+\sqrt{w_d}\,\ket{g_n^y}\ket{v_-}\Big)
++\ket{g_m^x}\otimes\big(-\sqrt{w_c}\,\ket{f_n^y}\ket{h_-}\big)
+\end{equation}
+displays two mutually orthogonal terms on \emph{both} factors, because
+\(\ket{h_-}\perp\{\ket{\chi_{ab}^\pm},\ket{v_-}\}\) and
+\(\langle f_m^x|g_m^x\rangle=0\). Tracing out \((y,\mathrm{coin})\) therefore
+decoheres the cosine pressure profile \(\ket{f_m^x}\) (weight \(1-w_c\)) and the
+quarter-wave-shifted sine current profile \(\ket{g_m^x}\) (weight \(w_c\)) into
+a rank-2 mixture \(\rho_x=(1-w_c)\ket{f_m^x}\bra{f_m^x}+w_c\ket{g_m^x}\bra{g_m^x}\),
+and symmetrically for \(\rho_y\):
+\begin{equation}
+\boxed{
+S_x\big(\ket{\psi_{mn}^\pm}\big)=h_2(w_c)<1\text{ bit},\qquad
+S_y\big(\ket{\psi_{mn}^\pm}\big)=h_2(w_d)<1\text{ bit}.
+}
+\label{eq:sxclosedform}
+\end{equation}
+Physically, \(S_x\) measures \textbf{how strongly the horizontal coordinate is
+entangled with \((y,\mathrm{coin})\) via the horizontal dipole-current fraction
+\(w_c\)}, while \(S_y\) measures the analogous vertical entanglement via \(w_d\).
+Conservation of \(\mathcal I_x\) and \(\mathcal I_y\) confines each coordinate
+to a two-dimensional \(\{\text{cosine},\text{sine}\}\) subspace, enforcing a
+strict system-size-independent bound \(S_x,S_y<1\) bit for arbitrarily large
+\(N_x,N_y\) (whereas chaotic states scale up to \(\log_2N_{x,y}\)).
+
+\paragraph{2. Origin of the discrete U-shaped garlands in Fig.~\ref{fig:entanglement_anatomy}(c).}
+Why do the dots in \(S_x(\varphi)\) form discrete U-shaped necklaces rather than
+a uniform cloud? Fix a horizontal mode index \(m\in\{1,\ldots,\lfloor N_x/2\rfloor\}\)
+(together with its reflection partner \(N_x-m\), which shares the exact same
+\(\sin^2(\pi m/N_x)\)). As the vertical index \(n=0,1,\ldots,N_y-1\) varies,
+\(\varphi_{mn}\) sweeps across the interval
+\(|\cos\varphi|\le\tfrac12\big(1+|\cos(\pi m/N_x)|\big)\) while the numerator of
+\(w_c=\sin^2(\pi m/N_x)/(4\sin^2\varphi)\) remains \emph{locked}! Every state in
+that family therefore lies on the single smooth analytical curve
+\begin{equation}
+\boxed{
+S_x^{(m)}(\varphi)=h_2\!\left(\frac{\sin^2(\pi m/N_x)}{4\sin^2\varphi}\right),
+\qquad m=1,2,\ldots,\lfloor N_x/2\rfloor,
+}
+\label{eq:garlandlaw}
+\end{equation}
+supplemented by the flat \(m=0\) baseline \(S_x^{(0)}(\varphi)=0\) along
+\(|\varphi|\in(\pi/2,\pi)\). Each branch \(S_x^{(m)}(\varphi)\) is U-shaped
+around \(\varphi=\pm\pi/2\) because \(\sin^2\varphi\) is maximized at
+\(\pm\pi/2\), minimizing \(w_c^{(m)}\) to \(\tfrac14\sin^2(\pi m/N_x)\le\tfrac14\)
+at the band center and bending upward until it terminates directly on the outer
+envelope \(S_{\mathrm{cp}}^{\min}(\varphi)\) as \(n\to0\) or \(N_y\). The
+overall ceiling of \(S_x(\varphi)\) equals \(S_{\mathrm{cp}}^{\min}(\varphi)\)
+for \(|\varphi|\notin(\pi/3,2\pi/3)\) and \(h_2\!\big(\tfrac1{4\sin^2\varphi}\big)\)
+for \(|\varphi|\in[\pi/3,2\pi/3]\) (dipping to \(h_2(\tfrac14)\simeq0.811\) bits
+at \(\varphi=\pm\pi/2\)).
+
+\paragraph{3. Is inter-axis entanglement the same along \(x\) and \(y\)? No---neither state-by-state nor globally when \(N_x\neq N_y\).}
+Figure~\ref{fig:interaxis_comparison} compares \(S_x\) and \(S_y\) directly on
+the \(19\times13\) rectangle:
+\begin{itemize}
+\item \textbf{Global spectral difference (\(N_x\neq N_y\), Fig.~\ref{fig:interaxis_comparison}(a,b)):}
+By Eq.~\eqref{eq:garlandlaw}, the number of nonzero U-garlands in direction
+\(\alpha\in\{x,y\}\) is \(\lfloor N_\alpha/2\rfloor\). On \(19\times13\),
+\(S_x(\varphi)\) splits into \(\lfloor 19/2\rfloor=\mathbf{9}\) garlands (each
+carrying \(N_y=13\) modes), whereas \(S_y(\varphi)\) splits into only
+\(\lfloor 13/2\rfloor=\mathbf{6}\) sparser garlands (each carrying \(N_x=19\)
+modes). Furthermore, the top garland touches \(h_2(\tfrac14)\simeq0.811\) at
+\(\varphi=\pm\pi/2\) iff that side length is \emph{even} (\(m=N_x/2\) or
+\(n=N_y/2\)). Globally, the two plots coincide only on a square (\(N_x=N_y\)).
+\item \textbf{State-by-state directional asymmetry (\(S_x\neq S_y\), Fig.~\ref{fig:interaxis_comparison}(c)):}
+Because \(\HH=\HH_x\otimes\HH_y\otimes\mathbb C^4\) is tripartite, an individual
+eigenstate satisfies \(S_x(\ket{\psi_{mn}^\pm})=S_y(\ket{\psi_{mn}^\pm})\) iff
+\(w_c=w_d\), i.e.\ \(\sin(\pi m/N_x)=\sin(\pi n/N_y)\) (the isotropic diagonal
+\(\delta=0\) or saddle \(\varphi=\pm\pi/2\)). Away from those lines, one axis is
+more entangled than the other---most starkly on axial modes, where \(n=0\) gives
+\(S_x=S_{\mathrm{cp}}^{\min}(\varphi)>0\) but \(S_y=0\), while \(m=0\) gives
+\(S_x=0\) but \(S_y=S_{\mathrm{cp}}^{\min}(\varphi)>0\). Across all dispersive
+states, \(w_c+w_d=1-w_{ab}\le\tfrac12\) confines \((S_x,S_y)\) inside the exact
+long-wavelength acoustic-angle boundary
+\(\big(h_2(\tfrac12\cos^2\theta_k),\,h_2(\tfrac12\sin^2\theta_k)\big)\)
+(\(\theta_k\in[0,\pi/2]\)).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ================= (a) S_x WITH 9 GARLANDS =================
+\begin{scope}[shift={(0,5.35)}]
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  width=5.45cm, height=3.45cm,
+  xmin=-1.02, xmax=1.02, ymin=-0.07, ymax=1.28,
+  xtick={-1,-0.5,0,0.5,1},
+  xticklabels={\(-1\),\(-\tfrac12\),\(0\),\(\tfrac12\),\(1\)},
+  xlabel={\(\varphi/\pi\)},
+  ylabel={\(S_x\) (bits)},
+  ytick={0,0.5,0.811,1.0},
+  yticklabels={\(0\),\(0.50\),\(0.81\),\(1.00\)},
+  title style={font=\bfseries\scriptsize,ink},
+  title={(a) Horizontal \(S_x(\varphi)\): \(\lfloor N_x/2\rfloor=9\) garlands},
+  tick label style={font=\tiny},
+  label style={font=\scriptsize}
+]
+\addplot[gray!75!black, densely dotted, thick, domain=-1:1] {1.0};
+% 9 analytical fixed-m garland curves
+\addplot[accent!75, thin, empty line=jump]
+  table[x=phi, y=ent] {Figures/m2_garlands_sx_19x13.dat};
+% Outer ceiling
+\addplot[red!70!black, dashed, thick, domain=-0.999:-0.667, samples=30]
+  {ln(1 + abs(cos(deg(pi*x))))/ln(2) - (abs(cos(deg(pi*x)))/(1 + abs(cos(deg(pi*x))))) * ln(abs(cos(deg(pi*x))))/ln(2)};
+\addplot[red!70!black, dashed, thick, domain=-0.667:-0.333, samples=40]
+  {-(1/(4*sin(deg(pi*x))^2))*ln(1/(4*sin(deg(pi*x))^2))/ln(2) - (1 - 1/(4*sin(deg(pi*x))^2))*ln(1 - 1/(4*sin(deg(pi*x))^2))/ln(2)};
+\addplot[red!70!black, dashed, thick, domain=-0.333:0.333, samples=55]
+  {ln(1 + abs(cos(deg(pi*x))))/ln(2) - (abs(cos(deg(pi*x)))/(1 + abs(cos(deg(pi*x))))) * ln(abs(cos(deg(pi*x))))/ln(2)};
+\addplot[red!70!black, dashed, thick, domain=0.333:0.667, samples=40]
+  {-(1/(4*sin(deg(pi*x))^2))*ln(1/(4*sin(deg(pi*x))^2))/ln(2) - (1 - 1/(4*sin(deg(pi*x))^2))*ln(1 - 1/(4*sin(deg(pi*x))^2))/ln(2)};
+\addplot[red!70!black, dashed, thick, domain=0.667:0.999, samples=30]
+  {ln(1 + abs(cos(deg(pi*x))))/ln(2) - (abs(cos(deg(pi*x)))/(1 + abs(cos(deg(pi*x))))) * ln(abs(cos(deg(pi*x))))/ln(2)};
+% Numerical points
+\addplot[ink, only marks, mark=*, mark size=0.85pt]
+  table[x=phi, y=sx] {Figures/m2_ent_19x13_disp.dat};
+
+\node[accent!85!black,font=\tiny] at (axis cs:0.0,1.14)
+  {solid curves: \(S_x^{(m)}(\varphi)\), \(m{=}1,\ldots,9\)};
+\node[ink,font=\tiny,fill=white,inner sep=0.7pt] at (axis cs:0.0,0.05) {\(m{=}0\)};
+\end{axis}
+\end{scope}
+
+% ================= (b) S_y WITH 6 GARLANDS =================
+\begin{scope}[shift={(6.85,5.35)}]
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  width=5.45cm, height=3.45cm,
+  xmin=-1.02, xmax=1.02, ymin=-0.07, ymax=1.28,
+  xtick={-1,-0.5,0,0.5,1},
+  xticklabels={\(-1\),\(-\tfrac12\),\(0\),\(\tfrac12\),\(1\)},
+  xlabel={\(\varphi/\pi\)},
+  ylabel={\(S_y\) (bits)},
+  ytick={0,0.5,0.811,1.0},
+  yticklabels={\(0\),\(0.50\),\(0.81\),\(1.00\)},
+  title style={font=\bfseries\scriptsize,ink},
+  title={(b) Vertical \(S_y(\varphi)\): \(\lfloor N_y/2\rfloor=6\) garlands},
+  tick label style={font=\tiny},
+  label style={font=\scriptsize}
+]
+\addplot[gray!75!black, densely dotted, thick, domain=-1:1] {1.0};
+% 6 analytical fixed-n garland curves
+\addplot[red!65!black, thin, empty line=jump]
+  table[x=phi, y=ent] {Figures/m2_garlands_sy_19x13.dat};
+% Outer ceiling
+\addplot[accent, dashed, thick, domain=-0.999:-0.667, samples=30]
+  {ln(1 + abs(cos(deg(pi*x))))/ln(2) - (abs(cos(deg(pi*x)))/(1 + abs(cos(deg(pi*x))))) * ln(abs(cos(deg(pi*x))))/ln(2)};
+\addplot[accent, dashed, thick, domain=-0.667:-0.333, samples=40]
+  {-(1/(4*sin(deg(pi*x))^2))*ln(1/(4*sin(deg(pi*x))^2))/ln(2) - (1 - 1/(4*sin(deg(pi*x))^2))*ln(1 - 1/(4*sin(deg(pi*x))^2))/ln(2)};
+\addplot[accent, dashed, thick, domain=-0.333:0.333, samples=55]
+  {ln(1 + abs(cos(deg(pi*x))))/ln(2) - (abs(cos(deg(pi*x)))/(1 + abs(cos(deg(pi*x)))) ) * ln(abs(cos(deg(pi*x))))/ln(2)};
+\addplot[accent, dashed, thick, domain=0.333:0.667, samples=40]
+  {-(1/(4*sin(deg(pi*x))^2))*ln(1/(4*sin(deg(pi*x))^2))/ln(2) - (1 - 1/(4*sin(deg(pi*x))^2))*ln(1 - 1/(4*sin(deg(pi*x))^2))/ln(2)};
+\addplot[accent, dashed, thick, domain=0.667:0.999, samples=30]
+  {ln(1 + abs(cos(deg(pi*x))))/ln(2) - (abs(cos(deg(pi*x)))/(1 + abs(cos(deg(pi*x))))) * ln(abs(cos(deg(pi*x))))/ln(2)};
+% Numerical points
+\addplot[ink, only marks, mark=*, mark size=0.85pt]
+  table[x=phi, y=sy] {Figures/m2_ent_19x13_disp.dat};
+
+\node[red!70!black,font=\tiny] at (axis cs:0.0,1.14)
+  {solid curves: \(S_y^{(n)}(\varphi)\), \(n{=}1,\ldots,6\)};
+\node[ink,font=\tiny,fill=white,inner sep=0.7pt] at (axis cs:0.0,0.05) {\(n{=}0\)};
+\end{axis}
+\end{scope}
+
+% ================= (c) STATE-BY-STATE S_y VS S_x =================
+\begin{scope}[shift={(0,0)}]
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  width=5.45cm, height=3.45cm,
+  xmin=-0.05, xmax=1.16, ymin=-0.05, ymax=1.16,
+  xtick={0,0.5,0.811,1.0},
+  xticklabels={\(0\),\(0.50\),\(0.81\),\(1.00\)},
+  ytick={0,0.5,0.811,1.0},
+  yticklabels={\(0\),\(0.50\),\(0.81\),\(1.00\)},
+  xlabel={Horizontal \(S_x(\ket{\psi_{mn}^\pm})\) (bits)},
+  ylabel={Vertical \(S_y(\ket{\psi_{mn}^\pm})\) (bits)},
+  title style={font=\bfseries\scriptsize,ink},
+  title={(c) State-by-state \(S_y\) vs.\ \(S_x\) (\(19\times13\))},
+  tick label style={font=\tiny},
+  label style={font=\scriptsize}
+]
+% Equal-entanglement diagonal S_x = S_y
+\addplot[accent, thick, domain=0:0.8113] {x};
+% Exact acoustic outer boundary w_c + w_d = 1/2
+\addplot[red!70!black, dashed, very thick, domain=0.002:1.569, samples=80]
+  ({-(0.5*cos(deg(x))^2)*ln(0.5*cos(deg(x))^2)/ln(2) - (1-0.5*cos(deg(x))^2)*ln(1-0.5*cos(deg(x))^2)/ln(2)},
+   {-(0.5*sin(deg(x))^2)*ln(0.5*sin(deg(x))^2)/ln(2) - (1-0.5*sin(deg(x))^2)*ln(1-0.5*sin(deg(x))^2)/ln(2)});
+% Numerical dispersive points
+\addplot[ink, only marks, mark=*, mark size=1.05pt,
+  restrict expr to domain={\thisrow{phi}}{0.0:1.01}]
+  table[x=sx, y=sy] {Figures/m2_ent_19x13_disp.dat};
+
+\node[red!70!black,font=\tiny,anchor=west] at (axis cs:0.60,1.04)
+  {\(w_c{+}w_d=\tfrac12\)};
+\draw[->,red!70!black,thin] (axis cs:0.78,0.97) -- (axis cs:0.73,0.86);
+\node[accent!90!black,font=\tiny,rotate=32] at (axis cs:0.39,0.46)
+  {\(S_x{=}S_y\) (\(\delta{=}0\))};
+\end{axis}
+\end{scope}
+
+% ================= (d) DIRECTIONAL SUMMARY CARD =================
+\begin{scope}[shift={(6.25,0.0)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!45] (0,0) rectangle (6.15,4.15);
+\node[font=\bfseries\scriptsize,ink,align=center] at (3.075,3.84)
+  {Why \(S_x\) and \(S_y\) differ \& form garlands};
+\node[ink,align=left] at (3.075,1.86) {\parbox{5.65cm}{\tiny\raggedright
+  \(\bullet\) \textbf{Physical meaning:} \(S_x=h_2(w_c)\) measures cosine \(\ket{f_m^x}\) vs.\ sine \(\ket{g_m^x}\) mixing driven by horizontal dipole current \(w_c\); \(S_y=h_2(w_d)\) tracks vertical current \(w_d\).\\[2pt]
+  \(\bullet\) \textbf{Garland rule:} Fixing \(m\) locks \(\sin^2(\pi m/N_x)\), sweeping out \(\lfloor N_x/2\rfloor=9\) U-curves in \(S_x\) vs.\ \(\lfloor N_y/2\rfloor=6\) in \(S_y\).\\[2pt]
+  \(\bullet\) \textbf{State asymmetry:} \(S_x\neq S_y\) whenever \(\sin k_m\neq\sin q_n\); axial modes sit on \((S_x{>}0,S_y{=}0)\) and \((S_x{=}0,S_y{>}0)\).\\[2pt]
+  \(\bullet\) \textbf{Sum bound:} \(w_c+w_d=1-w_{ab}\le\tfrac12\) confines \((S_x,S_y)\) inside the red dashed curve.}};
+\end{scope}
+\end{tikzpicture}
+\caption{Comparison of horizontal (\(S_x\)) and vertical (\(S_y\)) inter-axis
+entanglement entropies on the \(19\times13\) rectangle.
+(a)~Horizontal \(S_x(\varphi)\) splits into \(\lfloor N_x/2\rfloor=9\) exact
+analytical U-garlands \(S_x^{(m)}(\varphi)\) (Eq.~\eqref{eq:garlandlaw}, teal
+solid), each carrying \(N_y=13\) modes, plus \(m=0\) on \(S_x=0\).
+(b)~Vertical \(S_y(\varphi)\) splits into only \(\lfloor N_y/2\rfloor=6\)
+garlands \(S_y^{(n)}(\varphi)\) (red solid), each carrying \(N_x=19\) modes.
+(c)~State-by-state scatter of \(S_y\) versus \(S_x\): modes generically break
+\(x\leftrightarrow y\) symmetry (\(S_x\neq S_y\)) and fill the region bounded by
+the axes and the exact \(w_c+w_d=\tfrac12\) envelope (red dashed), meeting the
+diagonal \(S_x=S_y\) only when \(\delta=0\) or \(\varphi=\pm\pi/2\).}
+\label{fig:interaxis_comparison}
+\end{figure}
+
+
+\section{Sector-resolved spectrum and density of states on \texorpdfstring{\(31\times23\)}{31x23}}
+\label{sec:sectors31x23}
+
+\session Direct diagonalization on our primary coprime benchmark rectangle
+\(31\times23\) (\(N=713\), \(D=2852\), \(\gcd(31,23)=1\)) confirms every
+analytical formula to machine precision: \(n(+1)=767=N+N_x+N_y\),
+\(n(-1)=661=N-N_x-N_y+2\), zero accidental dispersive degeneracies occur in any
+of the four \((p_x,p_y)\) sectors, and Fig.~\ref{fig:groversectors} displays the
+full logarithmic IPR (including the \(\pm1\) cage spikes), the four sector
+staircases, and the dispersive density of states peaking at the square-lattice
+van Hove singularity \(\varphi=\pi/2\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ================= PANEL (a): FULL LOG IPR =================
+\begin{scope}[shift={(0,0)}]
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  width=3.60cm, height=3.55cm,
+  ymode=log,
+  xmin=-1.04, xmax=1.04, ymin=1.1e-3, ymax=0.22,
+  xlabel={Eigenphase \(\varphi/\pi\)},
+  ylabel={Spatial \(\mathrm{IPR}\)},
+  xtick={-1,-0.5,0,0.5,1},
+  xticklabels={\(-1\),\(-\tfrac12\),\(0\),\(\tfrac12\),\(1\)},
+  title style={font=\bfseries\scriptsize,ink},
+  title={(a) Full \(\mathrm{IPR}\) (\(31\times23\))},
+  tick label style={font=\tiny},
+  label style={font=\scriptsize}
+]
+\addplot[gray!75!black, dotted, thick, domain=-1.04:1.04] {1.0/713.0};
+\addplot[ink, only marks, mark=*, mark size=0.65pt,
+  restrict expr to domain={\thisrow{is_flat}}{-0.1:0.1}]
+  table[x=phi, y=ipr] {Figures/m2_31x23_logipr.dat};
+\addplot[red!75!black, only marks, mark=*, mark size=0.85pt,
+  restrict expr to domain={\thisrow{is_flat}}{0.9:1.1}]
+  table[x=phi, y=ipr] {Figures/m2_31x23_logipr.dat};
+
+\node[red!75!black,font=\tiny,align=center] at (axis cs:0.46,0.068)
+  {\(\lambda=\pm1\)\\cage spikes};
+\node[ink,font=\tiny,anchor=south] at (axis cs:-0.48,6.2e-3) {acoustic tent};
+\draw[->,ink,thin] (axis cs:-0.48,6.2e-3) -- (axis cs:-0.50,3.5e-3);
+\end{axis}
+\end{scope}
+
+% ================= PANEL (b): SECTOR STAIRCASES =================
+\begin{scope}[shift={(5.15,0)}]
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  width=3.60cm, height=3.55cm,
+  xmin=0, xmax=1.0, ymin=0, ymax=205,
+  xlabel={\(\varphi/\pi\) in \((0,1)\)},
+  ylabel={Cumulative \(N(\varphi)\)},
+  xtick={0,0.25,0.5,0.75,1.0},
+  xticklabels={\(0\),\(0.25\),\(0.5\),\(0.75\),\(1\)},
+  ytick={0,50,100,150,200},
+  title style={font=\bfseries\scriptsize,ink},
+  title={(b) Staircase by \(D_2\) sector},
+  tick label style={font=\tiny},
+  label style={font=\scriptsize}
+]
+\addplot[ink, thick] table[x=phi, y=pp] {Figures/m2_31x23_stair.dat};
+\addplot[accent, thick, dashed] table[x=phi, y=pm] {Figures/m2_31x23_stair.dat};
+\addplot[red!70!black, thick, dashdotted] table[x=phi, y=mp] {Figures/m2_31x23_stair.dat};
+\addplot[violet!80!black, thick, densely dotted] table[x=phi, y=mm] {Figures/m2_31x23_stair.dat};
+
+\node[ink,font=\tiny,anchor=north west] at (axis cs:0.04,196) {\((+,+)\): \(191\)};
+\node[accent!90!black,font=\tiny,anchor=north west] at (axis cs:0.04,174) {\((+,-)\): \(176\)};
+\node[red!70!black,font=\tiny,anchor=north west] at (axis cs:0.04,152) {\((-,+)\): \(180\)};
+\node[violet!80!black,font=\tiny,anchor=north west] at (axis cs:0.04,130) {\((-,-)\): \(165\)};
+\end{axis}
+\end{scope}
+
+% ================= PANEL (c): DISPERSIVE DOS =================
+\begin{scope}[shift={(10.30,0)}]
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  width=3.60cm, height=3.55cm,
+  xmin=0, xmax=1.0, ymin=0, ymax=3.65,
+  xlabel={\(\varphi/\pi\) in \((0,1)\)},
+  ylabel={Normalized DOS \(\rho(\varphi/\pi)\)},
+  xtick={0,0.25,0.5,0.75,1.0},
+  xticklabels={\(0\),\(0.25\),\(0.5\),\(0.75\),\(1\)},
+  ytick={0,1,2,3},
+  title style={font=\bfseries\scriptsize,ink},
+  title={(c) Van Hove peak at \(\varphi=\pi/2\)},
+  tick label style={font=\tiny},
+  label style={font=\scriptsize}
+]
+\fill[soft] (axis cs:0.47,0) rectangle (axis cs:0.53,3.65);
+\draw[accent, dashed, thin] (axis cs:0.50,0) -- (axis cs:0.50,3.65);
+\addplot[ink, thick, fill=accent!18] table[x=phi, y=rho] {Figures/m2_31x23_dos.dat} \closedcycle;
+\node[red!70!black,font=\tiny,align=left,anchor=north west] at (axis cs:0.54,3.48)
+  {2D van Hove\\log peak\\(\(\cos\varphi=0\))};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{Exact Grover walk \(U_G\) on the coprime \(31\times23\) rectangle.
+(a) Full-spectrum logarithmic \(\mathrm{IPR}\), linking the basis-dependent
+\(\lambda=\pm1\) flat-band spikes at \(0,\pm1\) to the dispersive acoustic tent
+zoomed linearly in Fig.~\ref{fig:ipr_anatomy}.
+(b) Dispersive spectral staircase \(N(\varphi)\) across the four \(D_2\) parity
+sectors (\(712\) levels in \((0,\pi)\)).
+(c) Normalized dispersive density of states, peaking at the square-lattice
+logarithmic van Hove singularity \(\varphi=\pi/2\).}
+\label{fig:groversectors}
+\end{figure}
+
+\clearpage
+
+\begin{lesson}{Summary: why the rectangular Grover billiard is integrable}
+Maximal ray splitting in the Grover coin is coherent Huygens scattering
+through the isotropic monopole \(\ket s\), with zero transverse coupling
+between the dipole currents \(\ket{h_-}\) and \(\ket{v_-}\). Because this
+preserves both orthogonal mirror reflections (\([G,\sigma_x]=[G,\sigma_y]=0\)),
+Kelvin's method of images unfolds the finite rectangle onto a translationally
+invariant \(2N_x\times2N_y\) torus. The folded torus momenta become two
+explicit nearest-neighbor commuting integrals of motion \(\mathcal I_x\) and
+\(\mathcal I_y\) that resolve the full dynamics into a separable lattice
+acoustic wave equation on \(\HH_{\mathrm{disp}}\) (with exact node-filled IPR
+tent bounded between \(5/(4N)\) and \(9/(4N)\)) and compactly localized
+destructive-interference plaquette cages on \(\HH_{\mathrm{flat}}\).
+\end{lesson}
+
+\begin{lesson}{Complete set of commuting integrals of motion}
+On \(\HH=\HH_x\otimes\HH_y\otimes\mathbb C^4\):
+\begin{align*}
+\mathcal I_x&=\frac12(\tau_x+\tau_x^\dagger)\otimes\Id_y\otimes\Id_4
++\frac12\big(\ket1\bra1+\ket{N_x}\bra{N_x}\big)\otimes\Id_y\otimes\sigma_x,\\
+\mathcal I_y&=\frac12\Id_x\otimes(\tau_y+\tau_y^\dagger)\otimes\Id_4
++\frac12\Id_x\otimes\big(\ket1\bra1+\ket{N_y}\bra{N_y}\big)\otimes\sigma_y,
+\end{align*}
+with \([\mathcal I_x,\mathcal I_y]=[\mathcal I_x,U_G]=[\mathcal I_y,U_G]=0\).
+The complete commuting set generating a \(4N_xN_y\)-dimensional maximal
+abelian subalgebra is
+\[
+\Big\{\mathcal I_x,\;\mathcal I_y,\;\frac{U_G+U_G^\dagger}{2},\;
+\frac{U_G-U_G^\dagger}{2i}\Big\}.
+\]
+\end{lesson}
+
+\begin{lesson}{Wave equation, analytical eigenvalues, IPR, and entanglement}
+On the entire Hilbert space \(\HH\), \(U_G\) and \((\mathcal I_x,\mathcal I_y)\)
+obey the exact polynomial and dispersive wave equations
+(Eqs.~\eqref{eq:globalcayley}--\eqref{eq:acousticwave}):
+\begin{align*}
+(U_G^2-\Id)\Big[U_G^2+(\mathcal I_x+\mathcal I_y)\,U_G+\Id\Big]&=0,\\
+\frac{\ket{\psi_{n+1}}+\ket{\psi_{n-1}}}{2}
+&=-\frac12(\mathcal I_x+\mathcal I_y)\ket{\psi_n}
+\qquad(\ket{\psi_n}\in\HH_{\mathrm{disp}}).
+\end{align*}
+\textbf{Dispersive bands} (\((m,n)\neq(0,0),\ 0\le m<N_x,\ 0\le n<N_y\)):
+\begin{align*}
+\lambda_{mn}^\pm&=e^{\pm i\varphi_{mn}},\qquad
+\cos\varphi_{mn}=-\frac12\left(\cos\frac{\pi m}{N_x}+\cos\frac{\pi n}{N_y}\right),\\
+N\,\mathrm{IPR}(\ket{\psi_{mn}^\pm})
+&=\frac54+\frac{\delta^2(1+\cos^2\varphi_{mn})+\delta^4}{2\sin^4\varphi_{mn}},
+\qquad \delta=\frac12\left(\cos\frac{\pi m}{N_x}-\cos\frac{\pi n}{N_y}\right),\\
+S_{\mathrm{cp}}(\ket{\psi_{mn}^\pm})
+&=-w_{ab}\log_2w_{ab}-w_c\log_2w_c-w_d\log_2w_d
+\in\left[h_2\!\left(\frac{1}{1+|\cos\varphi_{mn}|}\right),\,\frac32\right]\text{ bits},\\
+S_x(\ket{\psi_{mn}^\pm})&=h_2(w_c)<1\text{ bit},\qquad
+S_y(\ket{\psi_{mn}^\pm})=h_2(w_d)<1\text{ bit}.
+\end{align*}
+\textbf{Flat bands:}
+\[
+\lambda=+1\ \ \big(n(+1)=N+N_x+N_y\big),\qquad
+\lambda=-1\ \ \big(n(-1)=N-N_x-N_y+2\big).
+\]
+\end{lesson}
+
+
+% =============================================================================
+% CHAPTER 3
+% =============================================================================
+\chapter{Integrability Breaking and the Onset of Quantum Chaos}
+\label{ch:breaking}
+
+Chapter~\ref{ch:integrability} established why the unperturbed Grover walk in a
+rectangle is completely integrable: local scattering communicates solely through
+the isotropic pressure \(\ket s\) without rotating the dipole currents
+\((\ket{h_-},\ket{v_-})\), both pairs of walls act as transparent mirrors, two
+local charges \(\mathcal I_x\) and \(\mathcal I_y\) are conserved alongside
+quasi-energy, and the eigenstates separate into node-filled standing waves and
+compact plaquette cages. We now turn on a single continuous perturbation to
+explore how integrability breaks and why Wigner--Dyson level repulsion emerges.
+
+\section{The dipole-rotation coin \texorpdfstring{\(C_G(\theta)\)}{C\_G(theta)}: surgical integrability breaking}
+\label{sec:modcoin}
+
+\subsection{Physical motivation and explicit definition}
+
+Leaving the scalar monopole \(\ket s\) and quadrupole \(\ket d\) untouched in
+Eq.~\eqref{eq:Gmultipole}, introduce a single-parameter unitary rotation in the
+odd dipole subspace \(\spanof\{\ket{h_-},\ket{v_-}\}\):
+\begin{equation}
+\boxed{
+C_G(\theta)=G\,e^{-i\theta V},\qquad
+V=\ket{h_-}\bra{v_-}+\ket{v_-}\bra{h_-},\qquad
+U_G(\theta)=S\big(\Id_{\mathrm{pos}}\otimes C_G(\theta)\big).
+}
+\label{eq:CGdef}
+\end{equation}
+With \(c=\cos\theta\) and \(s=\sin\theta\), its coherent and physical matrices
+are
+\begin{equation}
+\widetilde C_G(\theta)=
+\begin{pmatrix}
+0&1&0&0\\
+1&0&0&0\\
+0&0&-c&is\\
+0&0&is&-c
+\end{pmatrix},\qquad
+C_G(\theta)=\frac12
+\begin{pmatrix}
+-c&c&1+is&1-is\\
+c&-c&1-is&1+is\\
+1+is&1-is&-c&c\\
+1-is&1+is&c&-c
+\end{pmatrix}.
+\label{eq:CGmatrices}
+\end{equation}
+Physically, \(\theta\) acts as a gyrotropic deflection diverting a fraction
+\(\sin^2\theta\) of horizontal current \(\ket{h_-}\) directly into vertical
+current \(\ket{v_-}\) at every site while keeping \(C_G(\theta)=C_G(\theta)^{\mathsf T}\)
+symmetric (Fig.~\ref{fig:deformed_grover_squares}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\scriptsize]
+\draw[ink!70, rounded corners=3pt, fill=soft!35] (-0.65,-0.58) rectangle (15.35,4.28);
+\foreach \panel/\thlabel/\leaklabel/\cval/\sval/\diagop/\offop in {
+  0/{\theta=0}/{\mathcal L_{\sw}=0}/{-1}/{0}/75/0.0,
+  1/{\theta=\pi/8}/{\mathcal L_{\sw}=0.073}/{-0.92}/{0.38i}/65/0.22,
+  2/{\theta=\pi/4}/{\mathcal L_{\sw}=0.250}/{-0.71}/{0.71i}/52/0.55,
+  3/{\theta=\pi/2}/{\mathcal L_{\sw}=0.500}/{0}/{i}/0/0.78
+}{
+  \begin{scope}[shift={(\panel*3.90,0)}]
+    \node[font=\bfseries\scriptsize,ink,align=center] at (1.60,3.72)
+      {\(\thlabel\)\\\(\leaklabel\)};
+    \fill[white] (0,0) rectangle (3.20,3.20);
+    \fill[soft!60] (0,0) rectangle (3.20,3.20);
+    \draw[pattern=north east lines, pattern color=red!22, draw=none]
+      (0,0) rectangle (3.20,3.20);
+    \fill[white] (0,1.60) rectangle (1.60,3.20);
+    \fill[white] (1.60,0.80) rectangle (2.40,1.60);
+    \fill[white] (2.40,0.0) rectangle (3.20,0.80);
+    \fill[ink!75] (0.80,2.40) rectangle (1.60,3.20);
+    \fill[ink!75] (0.0,1.60) rectangle (0.80,2.40);
+    \fill[ink!\diagop] (1.60,0.80) rectangle (2.40,1.60);
+    \fill[ink!\diagop] (2.40,0.0) rectangle (3.20,0.80);
+    \fill[red!75!black, fill opacity=\offop] (2.40,0.80) rectangle (3.20,1.60);
+    \fill[red!75!black, fill opacity=\offop] (1.60,0.0) rectangle (2.40,0.80);
+    \draw[gray!55, thin] (0,0) grid[step=0.80] (3.20,3.20);
+    \draw[accent!85!black, thick, densely dashed] (0,1.60) rectangle (1.60,3.20);
+    \draw[accent!85!black, thick, densely dashed] (1.60,0.80) rectangle (2.40,1.60);
+    \draw[accent!85!black, thick, densely dashed] (2.40,0.0) rectangle (3.20,0.80);
+    \draw[ink, thick] (0,0) rectangle (3.20,3.20);
+    \node[ink,font=\tiny] at (0.40,2.80) {\(0\)};
+    \node[white,font=\bfseries\tiny] at (1.20,2.80) {\(1\)};
+    \node[white,font=\bfseries\tiny] at (0.40,2.00) {\(1\)};
+    \node[ink,font=\tiny] at (1.20,2.00) {\(0\)};
+    \foreach \zx/\zy in {2.00/2.80, 2.80/2.80, 2.00/2.00, 2.80/2.00,
+                         0.40/1.20, 1.20/1.20, 0.40/0.40, 1.20/0.40}{
+      \node[gray!75!black,font=\tiny] at (\zx,\zy) {\(0\)};
+    }
+    \ifnum\panel=3
+      \node[ink,font=\tiny] at (2.00,1.20) {\(0\)};
+      \node[ink,font=\tiny] at (2.80,0.40) {\(0\)};
+      \node[white,font=\bfseries\tiny] at (2.80,1.20) {\(i\)};
+      \node[white,font=\bfseries\tiny] at (2.00,0.40) {\(i\)};
+    \else
+      \node[white,font=\bfseries\tiny] at (2.00,1.20) {\(\cval\)};
+      \node[white,font=\bfseries\tiny] at (2.80,0.40) {\(\cval\)};
+      \ifnum\panel=0
+        \node[gray!75!black,font=\tiny] at (2.80,1.20) {\(0\)};
+        \node[gray!75!black,font=\tiny] at (2.00,0.40) {\(0\)};
+      \else
+        \ifnum\panel=1
+          \node[red!50!black,font=\bfseries\tiny] at (2.80,1.20) {\(\sval\)};
+          \node[red!50!black,font=\bfseries\tiny] at (2.00,0.40) {\(\sval\)};
+        \else
+          \node[white,font=\bfseries\tiny] at (2.80,1.20) {\(\sval\)};
+          \node[white,font=\bfseries\tiny] at (2.00,0.40) {\(\sval\)};
+        \fi
+      \fi
+    \fi
+    \node[ink,font=\tiny] at (0.40,-0.25) {\(h_+\)};
+    \node[ink,font=\tiny] at (1.20,-0.25) {\(v_+\)};
+    \node[ink,font=\tiny] at (2.00,-0.25) {\(h_-\)};
+    \node[ink,font=\tiny] at (2.80,-0.25) {\(v_-\)};
+    \ifnum\panel=0
+      \node[ink,font=\tiny,left] at (-0.06,2.80) {\(h_+\)};
+      \node[ink,font=\tiny,left] at (-0.06,2.00) {\(v_+\)};
+      \node[ink,font=\tiny,left] at (-0.06,1.20) {\(h_-\)};
+      \node[ink,font=\tiny,left] at (-0.06,0.40) {\(v_-\)};
+    \fi
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{Evolution of the 16-cell coherent matrix \(\widetilde C_G(\theta)\) at
+\(\theta=0,\pi/8,\pi/4,\pi/2\). Increasing \(\theta\) leaves the upper-left
+\((h_+,v_+)\) swap untouched while rotating weight smoothly out of the allowed
+diagonal cells \((h_-,h_-),(v_-,v_-)\) into the forbidden cross-dipole cells
+\((h_-,v_-),(v_-,h_-)\) (red).}
+\label{fig:deformed_grover_squares}
+\end{figure}
+
+\subsection{Exact gauge-invariant mode leakage and surviving symmetries}
+
+For any two-phase gauge \(D=\diag(e^{ia},e^{-ia},e^{ib},e^{-ib})\), setting
+\(u=\sin^2a\), \(v=\sin^2b\), and \(t=\cos^2\theta\) gives
+\(4[1-\mathcal L_{\sw}(DC_G(\theta)D)]=2+2t-2(1+t)(u+v)+2t(u^2+v^2)+(4-2t)uv\),
+whose separate convexity on \([0,1]^2\) places its maximum \(2+2t\) at
+\((u,v)=(0,0)\), proving that the mode leakage is completely gauge-irremovable:
+\begin{equation}
+\boxed{
+\mathcal L^*_{\sw}\big(C_G(\theta)\big)
+=\mathcal L_{\sw}\big(C_G(\theta)\big)=\frac12\sin^2\theta,\qquad
+\mathcal M_{\mathrm{dir}}\big(C_G(\theta)\big)=\cos^2\theta.
+}
+\label{eq:exactgaugemin}
+\end{equation}
+(By contrast, a pure phase-twisted Grover coin \(C'=D_\phi G D_\phi\), where
+\(D_\phi=\diag(e^{i\pi/4},e^{-i\pi/4},1,1)\), has raw leakage
+\(\mathcal L_{\sw}(C')=3/8\)---the same as \(C_G(\pi/3)\)---yet
+\(\mathcal L^*_{\sw}(C')=0\), remaining unitarily equivalent to \(U_G\).)
+
+For all \(0<\theta<\pi\): \(\mathcal P_x,\mathcal P_y\) and
+\(\mathcal I_x,\mathcal I_y\) are broken, while \(180^\circ\) rotation
+\(\mathcal R\), orthogonal-class Floquet time reversal
+\(A=\CC_G(\theta)^\dagger\mathcal J K\) (\(A^2=+\Id\)), conjugate pairing
+\(\mathcal P_x K\), and the four uniform/checkerboard eigenstates
+\(\{+1,-1,e^{\pm i\theta}\}\) survive. Because
+\(U_G(\pi-\theta)=-\widehat\Gamma U_G(\theta)\widehat\Gamma\) (with
+\(\widehat\Gamma=\Id_{\mathrm{pos}}\otimes\diag(1,1,-1,-1)\)) and
+\(\theta=\pi/2\) acquires an extra quarter-circle spectral rotation
+\(V_0 U_G(\pi/2)V_0^\dagger=i\,U_G(\pi/2)\), the generic integrability-breaking
+transition lives cleanly on \(0\le\theta\lesssim0.4\pi\).
+
+
+\section{Breaking one conserved charge versus breaking both}
+\label{sec:onevsboth}
+
+By Eqs.~\eqref{eq:IxCcomm}--\eqref{eq:IyCcomm}, \(\mathcal I_x\) is controlled
+solely by \([\sigma_x,C]=0\) (\(\ket{h_-}\)) and \(\mathcal I_y\) solely by
+\([\sigma_y,C]=0\) (\(\ket{v_-}\)):
+\begin{itemize}
+\item \textbf{Breaking one charge leaves the other exact and never produces chaos:}
+A coin mixing \(\ket{h_-}\leftrightarrow\ket{h_+}\) while leaving \(\ket{v_-}\)
+untouched breaks \(\mathcal I_x\) while conserving \(\mathcal I_y\) exactly.
+With two commuting invariants (\(\varphi\) and \(\mathcal I_y\)) for two
+spatial degrees of freedom, the billiard slices into \(N_y\) decoupled
+\textbf{one-dimensional waveguides} (Fig.~\ref{fig:mirror_mode_network}(b)),
+whose independent 1D resonance ladders superpose with Poisson statistics
+(\(\langle r\rangle\simeq0.39\)).
+\item \textbf{\(C_G(\theta)\) shatters both mirrors at once:}
+Rotating \(\ket{h_-}\leftrightarrow\ket{v_-}\) breaks both \(\sigma_x\) and
+\(\sigma_y\) simultaneously with one knob \(\theta\), linking modes diagonally
+across the entire two-dimensional \((m,n)\) checkerboard
+(Fig.~\ref{fig:mirror_mode_network}(c)).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ================= COLUMN (a): INTEGRABLE =================
+\begin{scope}[shift={(0,0)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!35] (-0.42,-0.82) rectangle (4.42,6.95);
+\node[font=\bfseries\scriptsize,ink,align=center] at (2.0,6.42)
+  {(a) Unperturbed (\(\theta=0\))\\Both \(\mathcal I_x,\mathcal I_y\) conserved};
+\fill[white] (0.2,3.4) rectangle (3.8,5.8);
+\fill[soft] (0.2,3.4) rectangle (2.0,4.6);
+\draw[thick,ink] (0.2,3.4) rectangle (3.8,5.8);
+\draw[dashed,thick,accent] (2.0,3.25) -- (2.0,5.95);
+\draw[dashed,thick,accent] (0.05,4.6) -- (3.95,4.6);
+\node[ink,font=\scriptsize] at (1.1,4.0) {\(\Omega\)};
+\node[gray!80!black,font=\scriptsize] at (2.9,4.0) {image};
+\node[gray!80!black,font=\scriptsize] at (1.1,5.2) {image};
+\node[gray!80!black,font=\scriptsize] at (2.9,5.2) {image};
+\node[accent!90!black,font=\scriptsize] at (2.0,2.98) {both mirrors transparent};
+
+\fill[white] (0.2,0.2) rectangle (3.8,2.6);
+\draw[ink!60, rounded corners=2pt] (0.2,0.2) rectangle (3.8,2.6);
+\foreach \mx in {0.72,1.57,2.43,3.28}{
+  \foreach \ny in {0.55,1.12,1.68,2.25}{
+    \fill[ink] (\mx,\ny) circle (2.1pt);
+  }
+}
+\node[font=\scriptsize,ink,align=center] at (2.0,-0.32)
+  {Mode grid \((m,n)\): isolated\\(\(\langle r\rangle\simeq0.39\), Poisson)};
+\end{scope}
+
+% ================= COLUMN (b): ONE CHARGE BROKEN =================
+\begin{scope}[shift={(5.08,0)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!35] (-0.42,-0.82) rectangle (4.42,6.95);
+\node[font=\bfseries\scriptsize,ink,align=center] at (2.0,6.42)
+  {(b) Break \(\mathcal I_x\) (\(\mathcal I_y\) intact)\\One mirror broken, one intact};
+\fill[white] (0.2,3.4) rectangle (3.8,5.8);
+\fill[soft] (0.2,3.4) rectangle (2.0,4.6);
+\draw[thick,ink] (0.2,3.4) rectangle (3.8,5.8);
+\draw[dashed,thick,accent] (0.05,4.6) -- (3.95,4.6);
+\foreach \wy in {3.8,4.2,5.0,5.4}{
+  \draw[accent!55,thin] (0.25,\wy) -- (1.95,\wy);
+}
+\draw[very thick,red!70!black] (2.0,3.4)
+  \foreach \yy in {3.5,3.7,...,5.7} { -- (2.08,\yy) -- (1.92,\yy+0.1) } -- (2.0,5.8);
+\node[red!70!black,font=\scriptsize] at (2.0,2.98) {1D waveguides (fixed \(n\))};
+
+\fill[white] (0.2,0.2) rectangle (3.8,2.6);
+\draw[ink!60, rounded corners=2pt] (0.2,0.2) rectangle (3.8,2.6);
+\foreach \ny in {0.55,1.12,1.68,2.25}{
+  \draw[thick,accent] (0.72,\ny) -- (1.57,\ny) -- (2.43,\ny) -- (3.28,\ny);
+  \draw[accent,bend left=22] (0.72,\ny) to (3.28,\ny);
+  \foreach \mx in {0.72,1.57,2.43,3.28}{
+    \fill[ink] (\mx,\ny) circle (2.1pt);
+  }
+}
+\node[font=\scriptsize,ink,align=center] at (2.0,-0.32)
+  {Decoupled 1D rows: integrable\\(\(\langle r\rangle\simeq0.39\), no chaos)};
+\end{scope}
+
+% ================= COLUMN (c): BOTH CHARGES BROKEN =================
+\begin{scope}[shift={(10.16,0)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!35] (-0.42,-0.82) rectangle (4.42,6.95);
+\node[font=\bfseries\scriptsize,ink,align=center] at (2.0,6.42)
+  {(c) Dipole rotation (\(\theta>0\))\\Both \(\mathcal I_x,\mathcal I_y\) broken at once};
+\fill[white] (0.2,3.4) rectangle (3.8,5.8);
+\fill[soft] (0.2,3.4) rectangle (2.0,4.6);
+\draw[thick,ink] (0.2,3.4) rectangle (3.8,5.8);
+\draw[very thick,red!70!black] (2.0,3.4)
+  \foreach \yy in {3.5,3.7,...,5.7} { -- (2.08,\yy) -- (1.92,\yy+0.1) } -- (2.0,5.8);
+\draw[very thick,red!70!black] (0.2,4.6)
+  \foreach \xx in {0.35,0.65,...,3.65} { -- (\xx,4.68) -- (\xx+0.15,4.52) } -- (3.8,4.6);
+\draw[<->,thick,red!70!black] (0.68,4.35) to[bend left=35] (1.38,3.95);
+\node[red!70!black,font=\scriptsize] at (1.08,3.66) {\(p_x\leftrightarrow p_y\)};
+\node[red!70!black,font=\scriptsize] at (2.0,2.98) {both mirrors diffractive};
+
+\fill[white] (0.2,0.2) rectangle (3.8,2.6);
+\draw[ink!60, rounded corners=2pt] (0.2,0.2) rectangle (3.8,2.6);
+\foreach \xa/\xb in {0.72/1.57, 1.57/2.43, 2.43/3.28}{
+  \foreach \ya/\yb in {0.55/1.12, 1.12/1.68, 1.68/2.25}{
+    \draw[thick,red!65!black] (\xa,\ya) -- (\xb,\yb);
+    \draw[thick,red!65!black] (\xa,\yb) -- (\xb,\ya);
+  }
+}
+\draw[red!45!black,dashed] (0.72,0.55) -- (3.28,2.25);
+\draw[red!45!black,dashed] (0.72,2.25) -- (3.28,0.55);
+\foreach \mx in {0.72,1.57,2.43,3.28}{
+  \foreach \ny in {0.55,1.12,1.68,2.25}{
+    \fill[ink] (\mx,\ny) circle (2.1pt);
+  }
+}
+\node[font=\scriptsize,ink,align=center] at (2.0,-0.32)
+  {Percolating 2D mode web\\(COE chaos, \(\langle r\rangle\to0.531\))};
+\end{scope}
+\end{tikzpicture}
+\caption{Why breaking one conserved charge never produces quantum chaos, and
+how \(C_G(\theta)\) breaks both at once. Top: Kelvin's mirror-unfolding
+picture. Bottom: coupling graph on the two-dimensional mode grid \((m,n)\).}
+\label{fig:mirror_mode_network}
+\end{figure}
+
+
+\section{Single-step scattering: wall-node splashing and cage melting}
+\label{sec:splashingcages}
+
+Inside a single Floquet step, turning on \(\theta>0\) perturbs the acoustic and
+flat-band sectors through two distinct mechanisms
+(Fig.~\ref{fig:sine_cosine_vs_cages}):
+\begin{enumerate}
+\item \textbf{Acoustic wall-node mismatch (Fig.~\ref{fig:sine_cosine_vs_cages}(a)):}
+Converting \(\ket{h_-}\) (envelope \(g_m^x f_n^y\)) onsite into \(\ket{v_-}\)
+places vertical current at an \emph{antinode} along the horizontal walls
+\(y=1,N_y\) where a node is required, splashing \((m,n)\) into parity-flipped
+modes \((p,q)\) (\(p+m\) and \(q+n\) odd) with overlap
+\(i\sin\theta\,\langle f_p^x,g_m^x\rangle\langle g_q^y,f_n^y\rangle\).
+\item \textbf{Plaquette-cage melting (Fig.~\ref{fig:sine_cosine_vs_cages}(b)):}
+Multiplying \(\ket{h_-}+\ket{v_-}\) by \(-e^{-i\theta}\) instead of \(-1\)
+spoils Grover's two-ray cancellation \eqref{eq:tworay} at plaquette corners,
+opening radiative leaks \(\propto(1-e^{-i\theta})\) that dissolve the \(2N+2\)
+frozen cages into mobile bulk states.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ================= PANEL (a): ENVELOPE MISMATCH =================
+\begin{scope}[shift={(0,0)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!35] (-0.45,-0.70) rectangle (6.65,4.78);
+\node[font=\bfseries\scriptsize,ink] at (3.10,4.38)
+  {(a) Acoustic branch: wall-node mismatch};
+\fill[white] (0.0,1.4) rectangle (2.2,3.5);
+\fill[accent!20] (0.25,1.4) rectangle (0.95,3.5);
+\fill[red!18] (1.25,1.4) rectangle (1.95,3.5);
+\draw[thick,ink] (0.0,1.4) rectangle (2.2,3.5);
+\draw[<->,thick,ink] (0.35,2.45) -- (0.85,2.45);
+\draw[<->,thick,ink] (1.35,2.45) -- (1.85,2.45);
+\node[font=\scriptsize,ink,align=center,anchor=north] at (1.1,1.18)
+  {\(\ket{h_-}\) envelope:\\zero at \(x\)-walls,\\antinode at \(y\)-walls};
+
+\draw[->,very thick,red!70!black] (2.32,2.45) -- (3.52,2.45)
+  node[midway,above,font=\scriptsize,align=center] {coin \(\theta>0\)\\\(p_x\to p_y\)};
+
+\fill[white] (3.65,1.4) rectangle (5.85,3.5);
+\fill[accent!20] (3.90,1.4) rectangle (4.60,3.5);
+\fill[red!18] (4.90,1.4) rectangle (5.60,3.5);
+\draw[thick,ink] (3.65,1.4) rectangle (5.85,3.5);
+\draw[<->,thick,red!70!black] (4.25,1.6) -- (4.25,3.3);
+\draw[<->,thick,red!70!black] (5.25,1.6) -- (5.25,3.3);
+\foreach \sx in {4.25,5.25}{
+  \draw[->,thick,red!75!black] (\sx,3.5) -- ++(-0.26,0.34);
+  \draw[->,thick,red!75!black] (\sx,3.5) -- ++(0.26,0.34);
+  \draw[->,thick,red!75!black] (\sx,1.4) -- ++(-0.26,-0.34);
+  \draw[->,thick,red!75!black] (\sx,1.4) -- ++(0.26,-0.34);
+}
+\node[font=\scriptsize,red!70!black,align=center,anchor=north] at (4.75,0.92)
+  {Wrong envelope for \(\ket{v_-}\):\\hits \(y\)-walls at antinodes,\\splashes into \((p,q)\)};
+\end{scope}
+
+% ================= PANEL (b): PLAQUETTE CAGE MELTING =================
+\begin{scope}[shift={(7.50,0)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!35] (-0.45,-0.70) rectangle (6.65,4.78);
+\node[font=\bfseries\scriptsize,ink] at (3.10,4.38)
+  {(b) Flat bands: plaquette cage melts};
+\fill[white] (0.65,1.8) rectangle (2.25,3.4);
+\fill[soft] (0.65,1.8) rectangle (2.25,3.4);
+\draw[very thick,accent] (0.65,1.8) rectangle (2.25,3.4);
+\foreach \px/\py in {0.65/1.8, 0.65/3.4, 2.25/1.8, 2.25/3.4}{
+  \fill[ink] (\px,\py) circle (2.2pt);
+}
+\draw[->,thick,accent] (0.85,3.4) -- (2.05,3.4);
+\draw[->,thick,accent] (2.25,3.2) -- (2.25,2.0);
+\draw[->,thick,accent] (2.05,1.8) -- (0.85,1.8);
+\draw[->,thick,accent] (0.65,2.0) -- (0.65,3.2);
+\node[font=\scriptsize,ink,align=center,anchor=north] at (1.45,1.18)
+  {\(\theta=0\): exact two-ray\\cancellation traps \(\lambda=\pm1\)\\(zero escape)};
+
+\draw[->,very thick,red!70!black] (2.55,2.6) -- (3.65,2.6)
+  node[midway,above,font=\scriptsize] {\(\theta>0\)};
+
+\fill[white] (4.20,1.8) rectangle (5.80,3.4);
+\draw[thick,dashed,accent] (4.20,1.8) rectangle (5.80,3.4);
+\foreach \px/\py/\dx/\dy in {4.20/1.8/-0.45/-0.45, 4.20/3.4/-0.45/0.45, 5.80/1.8/0.45/-0.45, 5.80/3.4/0.45/0.45}{
+  \fill[ink] (\px,\py) circle (2.2pt);
+  \draw[->,thick,red!75!black] (\px,\py) -- ++(\dx,0);
+  \draw[->,thick,red!75!black] (\px,\py) -- ++(0,\dy);
+}
+\node[font=\scriptsize,red!70!black,align=center,anchor=north] at (5.00,1.10)
+  {Phase imbalance spoils\\cancellation: cage leaks\\into bulk continuum};
+\end{scope}
+\end{tikzpicture}
+\caption{Microscopic action of a single perturbed Floquet step \(U_G(\theta)\).
+(a) Wall-node mismatch scatters an acoustic mode \((m,n)\) diagonally across
+\((p,q)\).
+(b) Phase imbalance between \(\ket{h_-}\) and \(\ket{v_-}\) melts the
+\(2N+2\) compact flat-band cages.}
+\label{fig:sine_cosine_vs_cages}
+\end{figure}
+
+
+\section{Numerical crossover: spacing statistics and eigenstate delocalization}
+\label{sec:numcrossover}
+
+\session Sector-resolved sweeps confirm the smooth progression from Poisson to
+Wigner--Dyson COE across both moderate and large rectangles, independent of
+commensurability (provided \(N_x\neq N_y\)):
+
+\begin{center}\small
+\begin{tabular}{@{}lccccccccccc@{}}\toprule
+\(\theta/\pi\) (\(31\times23\)) & \(0\) & \(0.05\) & \(0.10\) & \(0.15\) & \(0.20\) & \(0.25\) & \(0.30\) & \(0.35\) & \(0.40\) & \(0.45\) & \(0.50\)\\\midrule
+\(\langle r\rangle\) & \(0.411\) & \(0.476\) & \(0.488\) & \(0.500\) & \(0.512\) & \(0.521\) & \(0.521\) & \(0.535\) & \(0.537\) & \(0.509\) & \(0.548\)\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\small\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lcrrrrr@{}}\toprule
+Rectangle & \(\gcd(N_x,N_y)\) & \(\theta=\pi/32\) & \(\theta=\pi/16\) & \(\theta=\pi/8\) & \(\theta=\pi/4\) & \(\theta=\pi/3\)\\\midrule
+\(19\times13\) & \(1\) (coprime) & \(0.478\pm0.012\) & \(0.481\pm0.012\) & \(0.490\pm0.011\) & \(0.508\pm0.011\) & \(0.526\pm0.012\)\\
+\(20\times15\) & \(5\) (ratio \(4:3\)) & \(0.496\pm0.011\) & \(0.532\pm0.011\) & \(0.512\pm0.011\) & \(0.501\pm0.011\) & \(0.524\pm0.011\)\\
+\(23\times17\) & \(1\) (coprime) & \(0.449\pm0.010\) & \(0.482\pm0.010\) & \(0.512\pm0.010\) & \(0.496\pm0.009\) & \(0.525\pm0.009\)\\
+\(31\times23\) & \(1\) (coprime) & \(0.486\pm0.007\) & \(0.502\pm0.007\) & \(0.512\pm0.007\) & \(0.521\pm0.007\) & \(0.535\pm0.007\)\\\bottomrule
+\end{tabular}
+\end{center}
+
+Figure~\ref{fig:collagegrover} visualizes the real-space eigenstate transition
+on the moderate coprime rectangle \(19\times13\) (\(N=247\), \(D=988\)) on a
+linear \(N\cdot\mathrm{IPR}\) scale that resolves the entire dispersive tent:
+\begin{itemize}
+\item At \(\theta=0\), the dispersive eigenstates fill the analytical tent
+\([1.25,\,2.25]\) (with axial tails down to \(1.00\)), while \(2N+2=496\)
+caged states spike vertically at \(\varphi=0,\pm\pi\).
+\item At \(\theta=\pi/32\) (\(\mathcal L_{\sw}=0.48\%\)), the flat-band cages
+melt into dispersing fans near \(0\) and \(\pm\pi\), and resonant avoided
+crossings already lift \(\langle r\rangle\) to \(0.478\).
+\item By \(\theta=\pi/4\) and \(\theta=\pi/3\), the standing-wave tent and its
+\(1.25\) node-filled floor have washed out completely; all bulk eigenstates
+cluster around the four-component real Gaussian (COE) random-wave expectation
+\(\mathbb E[N\cdot\mathrm{IPR}]=\tfrac{4+2}{4}=1.50\)! Notice that chaotic
+scrambling actually \emph{raises} the lower edge of the cloud from \(1.25\) up
+toward \(1.50\) by destroying the structured sine--cosine node filling of
+Section~\ref{sec:ipranatomy}.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\pgfplotsset{
+  colShowX/.style={xticklabels={\(-1\),\(-\tfrac12\),\(0\),\(\tfrac12\),\(1\)}, xlabel={\(\varphi/\pi\)}},
+  colHideX/.style={xticklabels=\empty},
+  colShowY/.style={yticklabels={\(1.0\),\(1.5\),\(2.25\),\(3.0\)}, ylabel={\(N\cdot\mathrm{IPR}\)}},
+  colHideY/.style={yticklabels=\empty}
+}
+\begin{tikzpicture}[>=Stealth, font=\small]
+\foreach \idx/\col/\row/\xsty/\ysty/\fname/\tstr in {
+  0/0/1/colHideX/colShowY/m2_col19x13_0.dat/{\(\theta=0\ \ (\langle r\rangle=0.334)\)},
+  1/1/1/colHideX/colHideY/m2_col19x13_pi32.dat/{\(\theta=\pi/32\ \ (\langle r\rangle=0.478)\)},
+  2/2/1/colHideX/colHideY/m2_col19x13_pi16.dat/{\(\theta=\pi/16\ \ (\langle r\rangle=0.481)\)},
+  3/0/0/colShowX/colShowY/m2_col19x13_pi8.dat/{\(\theta=\pi/8\ \ (\langle r\rangle=0.490)\)},
+  4/1/0/colShowX/colHideY/m2_col19x13_pi4.dat/{\(\theta=\pi/4\ \ (\langle r\rangle=0.508)\)},
+  5/2/0/colShowX/colHideY/m2_col19x13_pi3.dat/{\(\theta=\pi/3\ \ (\langle r\rangle=0.526)\)}
+}{
+  \begin{scope}[shift={(\col*4.80,\row*3.95)}]
+  \begin{axis}[
+    scale only axis,
+    axis on top,
+    width=3.90cm, height=2.90cm,
+    xmin=-1.04, xmax=1.04, ymin=0.88, ymax=3.15,
+    xtick={-1,-0.5,0,0.5,1},
+    ytick={1.0,1.5,2.25,3.0},
+    \xsty, \ysty,
+    title style={font=\bfseries\scriptsize,ink},
+    title={\tstr},
+    tick label style={font=\tiny},
+    label style={font=\scriptsize}
+  ]
+  \addplot[gray!70!black, densely dotted, thin, domain=-1.04:1.04] {1.0};
+  \ifnum\idx=0
+    \addplot[accent, dashed, thick, domain=-0.999:0.999, samples=101]
+      {1.25 + (1 - abs(cos(deg(pi*x))) + cos(deg(pi*x))^2)/(1 + abs(cos(deg(pi*x))))^2};
+    \addplot[accent, thin, domain=-1:1] {1.25};
+    \draw[->,red!75!black,thick] (axis cs:0.0,1.10) -- (axis cs:0.0,3.08);
+    \draw[->,red!75!black,thick] (axis cs:-0.99,1.10) -- (axis cs:-0.99,3.08);
+    \draw[->,red!75!black,thick] (axis cs:0.99,1.10) -- (axis cs:0.99,3.08);
+    \node[red!75!black,font=\tiny,fill=white,inner sep=1pt] at (axis cs:0.0,2.78)
+      {\(2N{+}2\) cages (\(\uparrow N\))};
+  \else
+    \addplot[red!70!black, dashed, thick, domain=-1.04:1.04] {1.50};
+    \ifnum\idx=5
+      \node[red!70!black,font=\tiny,anchor=north] at (axis cs:0.0,3.05)
+        {dashed: COE mean \(1.50\)};
+    \fi
+  \fi
+  \addplot[ink, only marks, mark=*, mark size=0.75pt,
+    restrict expr to domain={\thisrow{is_flat}}{-0.1:0.1},
+    restrict y to domain*=0.88:3.12]
+    table[x=phi, y=nipr] {Figures/\fname};
+  \end{axis}
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{Evolution of the rescaled spatial participation \(N\cdot\mathrm{IPR}\)
+for all eigenstates of \(U_G(\theta)\) on the \(19\times13\) rectangle across
+six angles \(\theta\). At \(\theta=0\), dispersive states fill the analytical
+tent \([1.25,2.25]\) (teal) while \(2N+2\) flat-band cages spike at
+\(0,\pm1\). Turning on \(\theta\) melts the cages into dispersing fans, washes
+out the \(\pm\pi/2\) cusp, and collapses the spectrum onto the four-channel COE
+random-wave band around \(N\cdot\mathrm{IPR}=1.50\) (red dashed).}
+\label{fig:collagegrover}
+\end{figure}
+
+
+\section{Detailed anatomy of the spectral crossover: level dynamics and spacing ratios}
+\label{sec:anatomy}
+
+We conclude by examining the microscopic eigenphase collisions
+(Fig.~\ref{fig:level_dynamics}) alongside the macroscopic crossover of
+\(\langle r\rangle(\theta)\) versus single-step leakage
+(Fig.~\ref{fig:r_crossover}).
+
+\subsection{Microscopic view: eigenphase trajectories, avoided crossings, and spacing combs}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ================= LEFT: LARGE LEVEL DYNAMICS PLOT =================
+\begin{scope}[shift={(0,0)}]
+\begin{axis}[
+  scale only axis,
+  width=8.2cm, height=6.4cm,
+  xmin=0, xmax=1.0, ymin=0, ymax=1.18,
+  xlabel={Dipole-rotation angle \(\theta\)},
+  ylabel={Quasi-energy \(\varphi\) (window)},
+  xtick={0.07,0.36,0.78},
+  xticklabels={\(\theta=0\),\(\text{Small }\theta\),\(\text{Chaotic }\theta\)},
+  ytick=\empty,
+  title style={font=\bfseries\footnotesize,ink},
+  title={Eigenphase trajectories \(\varphi_j(\theta)\) in one \(\mathcal R\) sector},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize}
+]
+\draw[gray!35, dashed] (axis cs:0.18,0) -- (axis cs:0.18,1.18);
+\draw[gray!35, dashed] (axis cs:0.56,0) -- (axis cs:0.56,1.18);
+
+\fill[red!75!black] (axis cs:0.0,0.05) circle (2.6pt);
+\addplot[red!70!black,thick,domain=0:0.38,samples=40] {0.05 + 0.44*x};
+\addplot[red!70!black,thick,domain=0:0.42,samples=40] {0.05 + 0.27*x};
+\addplot[red!70!black,thick,domain=0:0.46,samples=40] {0.05 + 0.13*x};
+\addplot[red!70!black,thick,domain=0:0.48,samples=40] {0.05 + 0.03*x};
+\node[red!75!black,font=\scriptsize,anchor=west,align=left] at (axis cs:0.49,0.09)
+  {\(2N{+}2\) cages split\\linearly (\(\Delta\varphi\propto\theta\))};
+
+\addplot[gray!80,dotted,thick,domain=0:0.45] {0.37 + 0.30*x};
+\addplot[gray!80,dotted,thick,domain=0:0.45] {0.57 - 0.30*x};
+\draw[gray!85!black,thick] (axis cs:0.333,0.470) circle (2.5pt);
+\draw[->,gray!75!black,thin] (axis cs:0.555,0.470) -- (axis cs:0.355,0.470);
+\node[gray!80!black,font=\scriptsize,align=left,anchor=west] at (axis cs:0.565,0.470)
+  {exact crossing (\(s{=}0\))\\if \(\mathcal I_y\) stayed intact};
+
+\draw[accent!80!black, rounded corners=2pt, densely dashed]
+  (axis cs:0.24,0.405) rectangle (axis cs:0.42,0.535);
+\addplot[ink,very thick,domain=0:1,samples=90]
+  {0.47 + 0.03*x^2 - 0.5*sqrt((0.60*x - 0.20)^2 + (0.24*x)^2/(1 + 3*x^2))};
+\addplot[accent,very thick,domain=0:1,samples=90]
+  {0.47 - 0.04*x^3 + 0.5*sqrt((0.60*x - 0.20)^2 + (0.24*x)^2/(1 + 3*x^2))};
+
+\node[ink,font=\scriptsize,anchor=north west] at (axis cs:0.015,0.340) {mode \(A\)};
+\node[accent!85!black,font=\scriptsize,anchor=south west] at (axis cs:0.015,0.595) {mode \(B\)};
+\node[ink,font=\scriptsize,anchor=south] at (axis cs:0.45,0.555) {\(A\)-like};
+\node[accent!85!black,font=\scriptsize,anchor=north] at (axis cs:0.45,0.385) {\(B\)-like};
+
+\addplot[ink,thick,domain=0:1,samples=90]
+  {0.84 - 0.02*x - 0.5*sqrt((0.40*x - 0.248)^2 + (0.11*x)^2)};
+\addplot[accent,thick,domain=0:1,samples=90]
+  {0.84 - 0.02*x + 0.5*sqrt((0.40*x - 0.248)^2 + (0.11*x)^2)};
+
+\draw[<->,red!70!black,thick] (axis cs:0.88,0.630) -- (axis cs:0.88,0.738);
+\draw[<->,red!70!black,thick] (axis cs:0.88,0.764) -- (axis cs:0.88,0.880);
+\node[red!70!black,font=\scriptsize,align=left,anchor=north east] at (axis cs:0.985,1.155)
+  {overlapping repulsion:\\uniform ``personal space''};
+\end{axis}
+\end{scope}
+
+% ================= RIGHT TOP: ZOOM OF ONE AVOIDED CROSSING =================
+\begin{scope}[shift={(8.85,3.35)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!45] (0,0) rectangle (5.65,3.05);
+\node[font=\bfseries\scriptsize,ink] at (2.82,2.80)
+  {Zoom: two-mode avoided crossing};
+\draw[gray,dotted,thick] (0.95,0.98) -- (4.70,2.42);
+\draw[gray,dotted,thick] (0.95,2.42) -- (4.70,0.98);
+\draw[very thick,accent] plot[smooth,domain=0.95:4.70,samples=40]
+  (\x, {1.70 + sqrt(0.145*(\x-2.825)^2 + 0.075)});
+\draw[very thick,ink] plot[smooth,domain=0.95:4.70,samples=40]
+  (\x, {1.70 - sqrt(0.145*(\x-2.825)^2 + 0.075)});
+\draw[<->,red!75!black,thick] (2.825,1.44) -- (2.825,1.96);
+\draw[->,red!75!black,thin] (3.56,1.70) -- (2.90,1.70);
+\node[red!75!black,font=\scriptsize,right] at (3.58,1.70) {\(\Delta\varphi_{\min}\)};
+\node[ink,font=\scriptsize,left] at (0.92,1.02) {\(\ket A\)};
+\node[accent!85!black,font=\scriptsize,left] at (0.92,2.38) {\(\ket B\)};
+\node[ink,font=\scriptsize,right] at (4.73,2.38) {\(\ket A\)};
+\node[accent!85!black,font=\scriptsize,right] at (4.73,1.02) {\(\ket B\)};
+\node[font=\scriptsize,ink,align=center] at (2.82,0.40)
+  {Center: \((\ket A\pm\ket B)/\sqrt2\) hybrids;\\branches swap identity};
+\end{scope}
+
+% ================= RIGHT BOTTOM: POISSON VS W-D LEVEL COMBS =================
+\begin{scope}[shift={(8.85,0.0)}]
+\draw[ink!70, rounded corners=3pt, fill=soft!45] (0,0) rectangle (5.65,3.05);
+\node[font=\bfseries\scriptsize,ink] at (2.82,2.80)
+  {Consecutive spacings \(s_1,s_2\)};
+
+\node[font=\scriptsize,gray!85!black,align=center] at (1.38,2.35)
+  {Poisson (\(\theta=0\))\\clusters \& voids};
+\foreach \yy in {0.72, 0.84, 1.52, 1.61, 2.02}{
+  \draw[thick,ink] (0.35,\yy) -- (1.40,\yy);
+}
+\draw[<->,red!75!black] (1.52,0.70) -- (1.52,0.86);
+\node[red!75!black,font=\scriptsize,right] at (1.56,0.78) {\(s_1{\approx}0\)};
+\draw[<->,ink] (1.52,0.86) -- (1.52,1.52);
+\node[ink,font=\scriptsize,right] at (1.56,1.19) {\(s_2\)};
+\node[font=\scriptsize,red!75!black] at (1.38,0.28) {\(r=s_1/s_2\approx0\)};
+
+\draw[gray!55] (2.82,0.18) -- (2.82,2.52);
+
+\node[font=\scriptsize,red!70!black,align=center] at (4.24,2.35)
+  {Wigner--Dyson\\repelled levels};
+\foreach \yy in {0.72, 1.06, 1.38, 1.71, 2.02}{
+  \draw[thick,red!70!black] (3.20,\yy) -- (4.25,\yy);
+}
+\draw[<->,accent!85!black,thick] (4.38,0.72) -- (4.38,1.06);
+\node[accent!85!black,font=\scriptsize,right] at (4.42,0.89) {\(s_1\)};
+\draw[<->,accent!85!black,thick] (4.38,1.06) -- (4.38,1.38);
+\node[accent!85!black,font=\scriptsize,right] at (4.42,1.22) {\(s_2\)};
+\node[font=\scriptsize,accent!85!black] at (4.24,0.28) {\(s_1\sim s_2\ (r\simeq0.53)\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Microscopic mechanism of level repulsion in \(U_G(\theta)\).
+\emph{Left:} Eigenphase trajectories \(\varphi_j(\theta)\) inside one
+\(\mathcal R\) sector, showing linear splitting of the \(2N+2\) flat-band cages
+(red fan), an integrable counterfactual crossing (dotted lines, open circle),
+isolated two-level avoided crossings, and overlapping multi-level repulsion.
+\emph{Top right:} Zoom of a two-mode avoided crossing and identity swap.
+\emph{Bottom right:} Poisson doublet clusters (\(r\approx0\)) versus repelled
+Wigner--Dyson combs (\(r\simeq0.53\)).}
+\label{fig:level_dynamics}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{First-order flat-band fan-out (\(\Delta\varphi\propto\theta\)):}
+Zero quasi-energy denominators inside the degenerate \(\varphi=0,\pi\) flat
+bands allow corner-leaking plaquette cages to hybridize linearly in \(\theta\),
+launching dispersing fans into \((0,\pi)\).
+\item \textbf{Integrable crossings versus avoided crossings:}
+When \(\mathcal I_y\) is conserved, modes \(A\) and \(B\) from different
+channels cross freely (\(s_1\ll s_2\implies r\approx0\), pulling
+\(\langle r\rangle\) to \(0.386\)). Breaking both charges mixes resonant pairs
+into \((\ket A\pm\ket B)/\sqrt2\) hybrids separated by \(\Delta\varphi_{\min}\).
+\item \textbf{Overlapping repulsion:} Once \(\Delta\varphi_{\min}\) reaches the
+mean level spacing, multi-level collisions iron out accidental doublets and
+stabilize \(\langle r\rangle\simeq0.531\).
+\end{enumerate}
+
+\subsection{Macroscopic view: \texorpdfstring{\(\langle r\rangle(\theta)\)}{<r>(theta)}, single-step leakage, and symmetry ceilings}
+
+\begin{figure}[htbp]
+\centering
+\colorlet{gradStart}{soft!70}
+\colorlet{gradBlueA}{accent!12}
+\colorlet{gradBlueB}{accent!15}
+\colorlet{gradBlend}{accent!5!red!6}
+\colorlet{gradRed}{red!12}
+\pgfdeclarehorizontalshading{crossovergrad}{100bp}{
+  color(0bp)=(gradStart);
+  color(25bp)=(gradStart);
+  color(34bp)=(gradBlueA);
+  color(43bp)=(gradBlueB);
+  color(53bp)=(gradBlend);
+  color(64bp)=(gradRed);
+  color(75bp)=(gradRed);
+  color(100bp)=(gradRed)
+}
+\begin{tikzpicture}[>=Stealth, font=\small]
+% ================= TOP PLOT: <r> VS THETA =================
+\begin{scope}[shift={(0,3.45)}]
+\shade[shading=crossovergrad] (0,0) rectangle (12.6,4.8);
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  axis background/.style={fill=none},
+  width=12.6cm, height=4.8cm,
+  xmin=0, xmax=0.44, ymin=0.355, ymax=0.635,
+  xticklabels=\empty,
+  xtick={0,0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40},
+  ylabel={Mean spacing ratio \(\langle r\rangle\)},
+  ytick={0.386,0.45,0.531,0.600},
+  yticklabels={\(0.386\),\(0.450\),\(0.531\),\(0.600\)},
+  title style={font=\bfseries\footnotesize,ink},
+  title={Macroscopic spectral crossover \(\langle r\rangle(\theta)\) on a \(31\times23\) rectangle (resolved \(\mathcal R=\pm1\) sectors)},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize}
+]
+\fill[green!45!black, opacity=0.14] (axis cs:0,0.520) rectangle (axis cs:0.44,0.540);
+\addplot[gray!85!black, densely dotted, very thick, domain=0:0.44] {0.3863};
+\addplot[red!70!black, dashed, very thick, domain=0:0.44] {0.5307};
+\addplot[violet!75!black, dashdotted, thick, domain=0:0.44] {0.5996};
+
+\node[gray!85!black,font=\scriptsize,anchor=south east] at (axis cs:0.435,0.388)
+  {Poisson (\(0.386\)): integrable / 1-charge-broken walks};
+\node[green!35!black,font=\scriptsize,anchor=south west] at (axis cs:0.008,0.541)
+  {Wigner--Dyson COE (\(\beta=1,\ 0.531\); green band = finite-size GOE \(\pm1\sigma\))};
+\node[violet!80!black,font=\scriptsize,anchor=south west] at (axis cs:0.008,0.602)
+  {Unitary CUE ceiling (\(\beta=2,\ 0.600\)): forbidden while time reversal \(A^2=+\Id\) holds};
+
+\addplot[
+  ink, very thick, mark=*, mark size=1.9pt,
+  error bars/.cd, y dir=both, y explicit
+] coordinates {
+  (0.0,0.386)     +- (0,0.010)
+  (0.03125,0.486) +- (0,0.007)
+  (0.05,0.476)    +- (0,0.007)
+  (0.0625,0.502)  +- (0,0.007)
+  (0.10,0.488)    +- (0,0.007)
+  (0.15,0.500)    +- (0,0.007)
+  (0.20,0.512)    +- (0,0.007)
+  (0.25,0.521)    +- (0,0.007)
+  (0.30,0.521)    +- (0,0.007)
+  (0.3333,0.535)  +- (0,0.007)
+  (0.35,0.535)    +- (0,0.007)
+  (0.40,0.537)    +- (0,0.007)
+};
+
+\node[ink,font=\scriptsize,align=center] at (axis cs:0.048,0.418)
+  {\textbf{Zone I}\\cages melt};
+\node[accent!80!black,font=\scriptsize,align=center] at (axis cs:0.16,0.442)
+  {\textbf{Zone II:} multi-hop\\percolation on 2D\\mode checkerboard};
+\node[red!70!black,font=\scriptsize,align=center] at (axis cs:0.34,0.468)
+  {\textbf{Zone III:} full ergodic\\mixing across \(\Omega\)\\(COE plateau)};
+\end{axis}
+\end{scope}
+
+% ================= BOTTOM ALIGNED STRIP: LEAKAGE L_SW(THETA) =================
+\begin{scope}[shift={(0,0)}]
+\shade[shading=crossovergrad] (0,0) rectangle (12.6,2.8);
+\begin{axis}[
+  scale only axis,
+  axis on top,
+  axis background/.style={fill=none},
+  width=12.6cm, height=2.8cm,
+  xmin=0, xmax=0.44, ymin=0, ymax=0.58,
+  xlabel={Dipole-rotation angle \(\theta/\pi\)},
+  ylabel={\(\mathcal L_{\sw}(\theta)\)},
+  xtick={0,0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40},
+  xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+  ytick={0,0.25,0.50},
+  yticklabels={\(0\),\(0.25\),\(0.50\)},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize}
+]
+\addplot[red!70!black, very thick, domain=0:0.44, samples=100]
+  {0.5 * sin(deg(pi*x))^2};
+\fill[red!70!black] (axis cs:0.03125,0.0048) circle (2.1pt);
+
+\node[ink,font=\scriptsize,anchor=north west] at (axis cs:0.008,0.555)
+  {Single-step forbidden weight \(\mathcal L_{\sw}=\mathcal L^*_{\sw}=\tfrac12\sin^2\theta\)};
+\draw[->,red!70!black,thin] (axis cs:0.041,0.29) -- (axis cs:0.032,0.025);
+\node[red!70!black,font=\scriptsize,anchor=west,align=left] at (axis cs:0.043,0.335)
+  {\(\theta=\pi/32\): leakage is only \(0.48\%\),\\yet \(\langle r\rangle\) above already jumps to \(0.486\)!};
+\end{axis}
+\end{scope}
+\end{tikzpicture}
+\caption{Macroscopic spectral transition compared directly with single-step
+mode leakage across the continuous finite-size crossover (smooth background
+gradient; Zones~I--III mark qualitative stages rather than sharp phase
+boundaries).}
+\label{fig:r_crossover}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{Infinite-time coherence versus tiny single-step leakage (Zone~I):}
+At \(\theta=\pi/32\), single-step leakage is only \(0.48\%\), yet infinite-time
+Floquet coherence already splits near-degenerate doublets and jumps
+\(\langle r\rangle\) to \(0.486\).
+\item \textbf{Smooth finite-size Thouless crossover (Zone~II \(\to\) Zone~III):}
+As \(\mathcal L_{\sw}\) grows from \(\sim0.05\) to \(\sim0.25\), multi-hop
+diffusion across the \((m,n)\) web catches up with the finite-box Heisenberg
+time \(t_{\mathrm H}\sim2N\). Beyond \(\theta/\pi\gtrsim0.25\), eigenstates are
+already ergodic across \(\Omega\), so \(\langle r\rangle\) saturates inside the
+COE band (\(0.530\pm0.010\)) even while \(\mathcal L_{\sw}\) keeps doubling.
+\item \textbf{Time-reversal protection of the COE ceiling:} Constructive
+interference between forward and time-reversed multi-bounce loops (\(A^2=+\Id\))
+locks the plateau at \(0.531\) and strictly forbids reaching the unitary CUE
+ceiling (\(0.600\)).
+\end{enumerate}
+
+\begin{lesson}{Summary of Chapter 3: how Grover integrability gives way to quantum chaos}
+Breaking only one spatial charge (\(\mathcal I_x\) or \(\mathcal I_y\)) slices
+the rectangle into decoupled one-dimensional waveguides and \emph{never}
+produces chaos. Rotating \(\ket{h_-}\leftrightarrow\ket{v_-}\) in \(C_G(\theta)\)
+shatters both mirrors simultaneously with gauge-irremovable leakage
+\(\mathcal L^*_{\sw}=\tfrac12\sin^2\theta\), melts the \(2N+2\) plaquette cages,
+destroys the node-filled standing-wave IPR tent in favor of the \(1.50/N\) COE
+random-wave band, and---protected by \(A^2=+\Id\) time reversal---drives
+\(\langle r\rangle\) smoothly onto the Wigner--Dyson orthogonal plateau
+(\(\simeq0.531\)).
+\end{lesson}
+
+
+\clearpage
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{References}
+\raggedright
+
+\bibitem{atas}
+Y. Y. Atas, E. Bogomolny, O. Giraud, and G. Roux,
+\emph{Distribution of the Ratio of Consecutive Level Spacings in Random
+Matrix Ensembles}, Physical Review Letters \textbf{110}, 084101 (2013).
+\url{https://doi.org/10.1103/PhysRevLett.110.084101}.
+
+\bibitem{spectralmapping}
+Y. Higuchi, E. Segawa, and A. Suzuki,
+\emph{Spectral mapping theorem of an abstract quantum walk},
+Linear Algebra and its Applications \textbf{559}, 67--88 (2018);
+\url{https://arxiv.org/abs/1506.06457}.
+
+\bibitem{konno}
+N. Konno, I. Sato, E. Segawa, and Y. Shikano,
+\emph{Quantum walks driven by quantum coins with two multiple eigenvalues},
+Quantum Studies: Mathematics and Foundations \textbf{10}, 41--65 (2023).
+\url{https://doi.org/10.1007/s40509-022-00281-1}.
+
+\bibitem{cgp}
+P. Zanardi, G. Styliaris, and L. Campos Venuti,
+\emph{Coherence generating power of quantum unitary maps and beyond},
+Physical Review A \textbf{95}, 052306 (2017).
+\url{https://doi.org/10.1103/PhysRevA.95.052306}.
+
+\bibitem{alggeom}
+P. Zanardi and L. Campos Venuti,
+\emph{Quantum coherence generating power, maximally abelian subalgebras,
+and Grassmannian geometry}, Journal of Mathematical Physics
+\textbf{59}, 012203 (2018).
+\url{https://doi.org/10.1063/1.4997146}.
+
+\bibitem{gaac}
+P. Zanardi, \emph{Quantum scrambling of observable algebras},
+Quantum \textbf{6}, 666 (2022).
+\url{https://doi.org/10.22331/q-2022-03-11-666}.
+\end{thebibliography}
+\end{document}
