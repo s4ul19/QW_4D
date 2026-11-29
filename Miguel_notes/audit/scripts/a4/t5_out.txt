@@ -1,0 +1,10 @@
+19x13 theta=0, (Px,Py)-resolved, (0,pi): <r>=0.334 n=238
+   analytic phi_mn, R-parity 0: <r>=0.389 n=121
+   analytic phi_mn, R-parity 1: <r>=0.380 n=121
+   analytic pooled over R: 0.385;  all (m,n) unresolved: 0.434
+   R-resolved full circle (pairs +-phi, flat removed): 0.384
+31x23 theta=0, (Px,Py)-resolved, (0,pi): <r>=0.411 n=704
+   analytic phi_mn, R-parity 0: <r>=0.389 n=354
+   analytic phi_mn, R-parity 1: <r>=0.350 n=354
+   analytic pooled over R: 0.370;  all (m,n) unresolved: 0.406
+   R-resolved full circle (pairs +-phi, flat removed): 0.369

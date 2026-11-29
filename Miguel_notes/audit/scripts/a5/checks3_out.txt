@@ -1,0 +1,9 @@
+block coin: [C,sx]=0 True [C,sy]=0 True
+block coin: [C,sx]=0 True [C,sy]=0 True
+block coin: [C,sx]=0 True [C,sy]=0 True
+sx in coherent basis diag: [ 1.  1. -1.  1.]  sy: [ 1.  1.  1. -1.]
+Lsw(C)= 0.5077910358865076  sym-violation 1-1/4 sum_k||Pk C Pk||^2 over joint (sx,sy) eigenspaces:
+0.5077910358865079
+Lsw(ZGZ)= 0.4999999999999998  L*(ZGZ)= 7.999266960075811e-33  DGD(a=b=pi/2) == -ZGZ: True
+5 3 ZGZ sine-sine family max leak 1.3023566884005582e-15
+4 4 ZGZ sine-sine family max leak 1.155141349289192e-15

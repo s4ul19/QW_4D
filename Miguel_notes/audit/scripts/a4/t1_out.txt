@@ -1,0 +1,39 @@
+== coin checks ==
+th=0.0000 |G e^-ithV - script|=3.3e-16 unit=8.9e-16 sym=2.8e-16 |Ct-tex|=4.4e-16 [C,J]=5.0e-16 [C,G]=4.4e-16 [C,sx]=0.00 [C,sy]=0.00
+   eig C: [-1.+0.j -1.+0.j -1.+0.j  1.+0.j]  expect +1,-1,-e^{+-i th}: [-1.+0.j -1.-0.j -1.+0.j  1.+0.j]
+   Lsw=0.000000  0.5 sin^2=0.000000   Mq=[1. 1. 1.]  cos^2=1.000000
+   C(pi-th)+Gam C Gam = 6.5e-16
+th=0.3000 |G e^-ithV - script|=3.3e-16 unit=6.7e-16 sym=3.3e-16 |Ct-tex|=4.4e-16 [C,J]=5.6e-16 [C,G]=3.4e-16 [C,sx]=0.30 [C,sy]=0.30
+   eig C: [-1.    +0.j     -0.9553+0.2955j -0.9553-0.2955j  1.    +0.j    ]  expect +1,-1,-e^{+-i th}: [-1.    +0.j     -0.9553-0.2955j -0.9553+0.2955j  1.    +0.j    ]
+   Lsw=0.043666  0.5 sin^2=0.043666   Mq=[0.9127 1.     1.    ]  cos^2=0.912668
+   C(pi-th)+Gam C Gam = 5.7e-16
+th=0.3927 |G e^-ithV - script|=3.4e-16 unit=6.7e-16 sym=3.4e-16 |Ct-tex|=4.5e-16 [C,J]=5.6e-16 [C,G]=3.5e-16 [C,sx]=0.38 [C,sy]=0.38
+   eig C: [-1.    +0.j     -0.9239+0.3827j -0.9239-0.3827j  1.    +0.j    ]  expect +1,-1,-e^{+-i th}: [-1.    +0.j     -0.9239-0.3827j -0.9239+0.3827j  1.    +0.j    ]
+   Lsw=0.073223  0.5 sin^2=0.073223   Mq=[0.8536 1.     1.    ]  cos^2=0.853553
+   C(pi-th)+Gam C Gam = 5.6e-16
+th=1.0472 |G e^-ithV - script|=2.5e-16 unit=4.4e-16 sym=2.8e-16 |Ct-tex|=3.6e-16 [C,J]=4.5e-16 [C,G]=3.5e-16 [C,sx]=0.87 [C,sy]=0.87
+   eig C: [-1. -0.j    -0.5-0.866j -0.5+0.866j  1. +0.j   ]  expect +1,-1,-e^{+-i th}: [-1. +0.j    -0.5-0.866j -0.5+0.866j  1. +0.j   ]
+   Lsw=0.375000  0.5 sin^2=0.375000   Mq=[0.25 1.   1.  ]  cos^2=0.250000
+   C(pi-th)+Gam C Gam = 5.9e-16
+th=1.5708 |G e^-ithV - script|=4.7e-16 unit=4.4e-16 sym=4.7e-16 |Ct-tex|=4.4e-16 [C,J]=6.1e-16 [C,G]=5.6e-16 [C,sx]=1.00 [C,sy]=1.00
+   eig C: [-1.+0.j -0.+1.j  0.-1.j  1.+0.j]  expect +1,-1,-e^{+-i th}: [-1.+0.j -0.-1.j -0.+1.j  1.+0.j]
+   Lsw=0.500000  0.5 sin^2=0.500000   Mq=[0. 1. 1.]  cos^2=0.000000
+   C(pi-th)+Gam C Gam = 7.9e-16
+th=2.5000 |G e^-ithV - script|=4.2e-16 unit=4.4e-16 sym=6.7e-16 |Ct-tex|=5.2e-16 [C,J]=6.7e-16 [C,G]=7.2e-16 [C,sx]=0.60 [C,sy]=0.60
+   eig C: [-1.    -0.j      0.8011+0.5985j  0.8011-0.5985j  1.    +0.j    ]  expect +1,-1,-e^{+-i th}: [-1.    +0.j      0.8011-0.5985j  0.8011+0.5985j  1.    +0.j    ]
+   Lsw=0.179084  0.5 sin^2=0.179084   Mq=[0.6418 1.     1.    ]  cos^2=0.641831
+   C(pi-th)+Gam C Gam = 6.9e-16
+
+== polynomial identity for 4[1-L(DCD)] ==
+max |lhs-rhs| over 2000 random (theta,a,b): 3.9968028886505635e-15
+
+== numerical gauge minimisation (grid + local refine) ==
+th/pi=0.0312 L=0.004804 L*(D C D grid)=0.004804 at [-3.142 -3.142  0.   ]  L* incl. E-conjugation=0.004804
+th/pi=0.1250 L=0.073223 L*(D C D grid)=0.073223 at [-3.142 -3.142  0.   ]  L* incl. E-conjugation=0.073223
+th/pi=0.2500 L=0.250000 L*(D C D grid)=0.250000 at [-3.142 -3.142  0.   ]  L* incl. E-conjugation=0.250000
+th/pi=0.3333 L=0.375000 L*(D C D grid)=0.375000 at [ 0.    -3.142  0.   ]  L* incl. E-conjugation=0.375000
+th/pi=0.5000 L=0.500000 L*(D C D grid)=0.500000 at [-3.142 -3.142  0.   ]  L* incl. E-conjugation=0.500000
+
+== phase-twisted Grover C' = Dphi G Dphi ==
+L(C') = 0.3750000000000002  L(C_G(pi/3)) = 0.3750000000000002  L*(C') = 0.000304540103987172
+Dphi^-1 C' Dphi^-1 == G ? 0.0

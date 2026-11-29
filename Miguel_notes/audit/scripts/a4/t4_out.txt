@@ -1,0 +1,23 @@
+== surviving exact eigenvalues +-1 at theta>0 (full space) ==
+5x3 gcd=1 N=15 2N+2=32: (n(+1),n(-1)) at th=0,0.3,pi/3,1.2 -> [(23, 9), (1, 1), (1, 1), (1, 1)]
+6x4 gcd=2 N=24 2N+2=50: (n(+1),n(-1)) at th=0,0.3,pi/3,1.2 -> [(34, 16), (8, 8), (8, 8), (8, 8)]
+6x3 gcd=3 N=18 2N+2=38: (n(+1),n(-1)) at th=0,0.3,pi/3,1.2 -> [(27, 11), (3, 3), (3, 3), (3, 3)]
+9x6 gcd=3 N=54 2N+2=110: (n(+1),n(-1)) at th=0,0.3,pi/3,1.2 -> [(69, 41), (9, 9), (9, 9), (9, 9)]
+8x4 gcd=4 N=32 2N+2=66: (n(+1),n(-1)) at th=0,0.3,pi/3,1.2 -> [(44, 22), (10, 10), (10, 10), (10, 10)]
+10x5 gcd=5 N=50 2N+2=102: (n(+1),n(-1)) at th=0,0.3,pi/3,1.2 -> [(65, 37), (5, 5), (5, 5), (5, 5)]
+12x8 gcd=4 N=96 2N+2=194: (n(+1),n(-1)) at th=0,0.3,pi/3,1.2 -> [(116, 78), (18, 18), (18, 18), (18, 18)]
+7x5 gcd=1 N=35 2N+2=72: (n(+1),n(-1)) at th=0,0.3,pi/3,1.2 -> [(47, 25), (1, 1), (1, 1), (1, 1)]
+20x15 gcd=5 N=300 2N+2=602: (n(+1),n(-1)) at th=0,0.3,pi/3,1.2 -> [(335, 267), (15, 15), (15, 15), (15, 15)]
+11x7 gcd=1 N=77 2N+2=156: (n(+1),n(-1)) at th=0,0.3,pi/3,1.2 -> [(95, 61), (1, 1), (1, 1), (1, 1)]
+6x6 gcd=6 N=36 2N+2=74: (n(+1),n(-1)) at th=0,0.3,pi/3,1.2 -> [(48, 26), (10, 10), (10, 10), (10, 10)]
+4x2 gcd=2 N=8 2N+2=18: (n(+1),n(-1)) at th=0,0.3,pi/3,1.2 -> [(14, 4), (4, 4), (4, 4), (4, 4)]
+
+== first-order splitting of the theta=0 flat bands: eigenvalues of P V P ==
+7x5 lam=+1: dim=47 rank(PVP)=46 #zero=1 range=[-1.000,1.000]
+7x5 lam=-1: dim=25 rank(PVP)=24 #zero=1 range=[-0.488,0.488]
+   theta=1e-3 R=+1: states within 0.05 of 0 or pi: 36, of which in (0,pi): 17
+   theta=1e-3 R=-1: states within 0.05 of 0 or pi: 36, of which in (0,pi): 18
+19x13 lam=+1: dim=279 rank(PVP)=278 #zero=1 range=[-1.000,1.000]
+19x13 lam=-1: dim=217 rank(PVP)=216 #zero=1 range=[-0.805,0.805]
+   theta=1e-3 R=+1: states within 0.05 of 0 or pi: 248, of which in (0,pi): 123
+   theta=1e-3 R=-1: states within 0.05 of 0 or pi: 248, of which in (0,pi): 124

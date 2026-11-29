@@ -1,0 +1,31 @@
+=== Grover blocks vs full (robust matching) ===
+7x5: multiset max err 4.28e-15
+8x6: multiset max err 6.12e-15
+4x4: multiset max err 2.84e-15
+5x3: multiset max err 2.11e-15
+6x9: multiset max err 6.47e-15
+
+=== coin J: U^2 = I ? ===
+7 5 U^2=I: True mult(+1),mult(-1): 82 58
+8 6 U^2=I: True mult(+1),mult(-1): 110 82
+
+=== running wave density uniform in x (12x9, m=3,n=2, C=I) ===
+residual |U psi - e^{ik} psi|: 7.37989779162561e-16
+density std along x (per y), max: 6.009258394948637e-18
+
+=== mode rotation for terminal singleton g_{Nx} h-: S -> -1 ===
+5 3 True
+6 4 True
+
+=== L* of P over finer gauge grid & general diag D (not only the a,-a,b,-b form) ===
+min over arbitrary diagonal D of Lsw(D P D): 0.5000000000320904
+P-walk cycle lengths on 5x3: [2, 2, 6, 6, 10, 10, 12, 12]
+
+=== shift-only claims: 'smallest S-invariant space containing a,b' ===
+(2, 1) dim of Krylov span: 4  expected r_mn: 4
+(0, 2) dim of Krylov span: 3  expected r_mn: 3
+(3, 0) dim of Krylov span: 3  expected r_mn: 3
+(1, 3) dim of Krylov span: 4  expected r_mn: 4
+
+=== transverse factor of h+ is not fixed by the shift: f_m(x) G(y) h+ with arbitrary G ===
+span{f_2 G h+, g_2 G h-} S-invariant: True

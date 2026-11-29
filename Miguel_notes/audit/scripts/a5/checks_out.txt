@@ -1,0 +1,104 @@
+=== C1 shift: permutation, cycles, order, reflections, reversers ===
+1x3: cycles {2: 3, 6: 1} (expect {2Nx:3,2Ny:1} merged), order 6 vs 2lcm=6, [S,Px,Py,R]=0:True, reversers ok:True, RJ keeps d:True, TrR=0, TrPx=6
+2x2: cycles {4: 4} (expect {2Nx:2,2Ny:2} merged), order 4 vs 2lcm=4, [S,Px,Py,R]=0:True, reversers ok:True, RJ keeps d:True, TrR=0, TrPx=0
+   square: [S,tau]=0:True, [S,rot90]=0:True
+3x2: cycles {6: 2, 4: 3} (expect {2Nx:2,2Ny:3} merged), order 12 vs 2lcm=12, [S,Px,Py,R]=0:True, reversers ok:True, RJ keeps d:True, TrR=0, TrPx=4
+4x4: cycles {8: 8} (expect {2Nx:4,2Ny:4} merged), order 8 vs 2lcm=8, [S,Px,Py,R]=0:True, reversers ok:True, RJ keeps d:True, TrR=0, TrPx=0
+   square: [S,tau]=0:True, [S,rot90]=0:True
+5x3: cycles {10: 3, 6: 5} (expect {2Nx:3,2Ny:5} merged), order 30 vs 2lcm=30, [S,Px,Py,R]=0:True, reversers ok:True, RJ keeps d:True, TrR=0, TrPx=6
+6x4: cycles {12: 4, 8: 6} (expect {2Nx:4,2Ny:6} merged), order 24 vs 2lcm=24, [S,Px,Py,R]=0:True, reversers ok:True, RJ keeps d:True, TrR=0, TrPx=0
+7x5: cycles {14: 5, 10: 7} (expect {2Nx:5,2Ny:7} merged), order 70 vs 2lcm=70, [S,Px,Py,R]=0:True, reversers ok:True, RJ keeps d:True, TrR=0, TrPx=10
+8x6: cycles {16: 6, 12: 8} (expect {2Nx:6,2Ny:8} merged), order 48 vs 2lcm=48, [S,Px,Py,R]=0:True, reversers ok:True, RJ keeps d:True, TrR=0, TrPx=0
+6x9: cycles {12: 9, 18: 6} (expect {2Nx:9,2Ny:6} merged), order 36 vs 2lcm=36, [S,Px,Py,R]=0:True, reversers ok:True, RJ keeps d:True, TrR=0, TrPx=0
+5x5: cycles {10: 10} (expect {2Nx:5,2Ny:5} merged), order 10 vs 2lcm=10, [S,Px,Py,R]=0:True, reversers ok:True, RJ keeps d:True, TrR=0, TrPx=10
+   square: [S,tau]=0:True, [S,rot90]=0:True
+
+=== C2 bulk plane-wave symbol Lambda(k) (psi ~ e^{+i k.r}) ===
+dir R ratio at interior site matches Lambda: True
+dir L ratio at interior site matches Lambda: True
+dir U ratio at interior site matches Lambda: True
+dir D ratio at interior site matches Lambda: True
+
+=== C3 f,g orthonormality and moderotation endpoints ===
+1 f ON: True  g ON: True  <f_m,g_m>=0 (0<m<L): True
+2 f ON: True  g ON: True  <f_m,g_m>=0 (0<m<L): True
+3 f ON: True  g ON: True  <f_m,g_m>=0 (0<m<L): True
+6 f ON: True  g ON: True  <f_m,g_m>=0 (0<m<L): True
+7 f ON: True  g ON: True  <f_m,g_m>=0 (0<m<L): True
+
+=== C4 sectors: orthogonality, completeness, [S,P]=0 ===
+1x3: sum r = 12 (D=12), orthonormal True, all S-invariant True; sine-sine family complete+invariant True
+2x2: sum r = 16 (D=16), orthonormal True, all S-invariant True; sine-sine family complete+invariant True
+3x2: sum r = 24 (D=24), orthonormal True, all S-invariant True; sine-sine family complete+invariant True
+4x4: sum r = 64 (D=64), orthonormal True, all S-invariant True; sine-sine family complete+invariant True
+5x3: sum r = 60 (D=60), orthonormal True, all S-invariant True; sine-sine family complete+invariant True
+6x4: sum r = 96 (D=96), orthonormal True, all S-invariant True; sine-sine family complete+invariant True
+7x5: sum r = 140 (D=140), orthonormal True, all S-invariant True; sine-sine family complete+invariant True
+8x6: sum r = 192 (D=192), orthonormal True, all S-invariant True; sine-sine family complete+invariant True
+6x9: sum r = 216 (D=216), orthonormal True, all S-invariant True; sine-sine family complete+invariant True
+5x5: sum r = 100 (D=100), orthonormal True, all S-invariant True; sine-sine family complete+invariant True
+
+=== C5 shift mixes h+ with h- in the bulk (contradicts 'such mixing must come from coin') ===
+weight in h- after one shift of a localized h+ state: 0.4999999999999998
+
+=== C6 exactly solvable family: block spectra vs full ===
+7x5 trial0: len 140/140, sorted-angle maxdiff 1.03e+00
+7x5 trial1: len 140/140, sorted-angle maxdiff 2.66e-15
+7x5 trial2: len 140/140, sorted-angle maxdiff 2.66e-15
+8x6 trial0: len 192/192, sorted-angle maxdiff 8.96e-01
+8x6 trial1: len 192/192, sorted-angle maxdiff 4.66e-15
+8x6 trial2: len 192/192, sorted-angle maxdiff 4.00e-15
+4x4 trial0: len 64/64, sorted-angle maxdiff 1.57e+00
+4x4 trial1: len 64/64, sorted-angle maxdiff 1.55e-15
+4x4 trial2: len 64/64, sorted-angle maxdiff 2.00e-15
+5x3 trial0: len 60/60, sorted-angle maxdiff 1.48e+00
+5x3 trial1: len 60/60, sorted-angle maxdiff 1.72e-15
+5x3 trial2: len 60/60, sorted-angle maxdiff 1.33e-15
+1x3 trial0: len 12/12, sorted-angle maxdiff 4.44e-16
+1x3 trial1: len 12/12, sorted-angle maxdiff 1.33e-15
+1x3 trial2: len 12/12, sorted-angle maxdiff 4.44e-16
+
+=== C7 necessity: one forbidden cell nonzero -> some sector not invariant; Lsw = mean leak ===
+5x3 trial0: Lsw=0.682465, (1/D)sum_a||(1-Pa)U Pa||_F^2=0.682465, max_a ||(1-Pa)UPa||=1.652e+00
+5x3 trial1: Lsw=0.740377, (1/D)sum_a||(1-Pa)U Pa||_F^2=0.740377, max_a ||(1-Pa)UPa||=1.721e+00
+5x3 trial2: Lsw=0.001249, (1/D)sum_a||(1-Pa)U Pa||_F^2=0.001249, max_a ||(1-Pa)UPa||=7.068e-02
+5x3 trial3: Lsw=0.000000, (1/D)sum_a||(1-Pa)U Pa||_F^2=0.000000, max_a ||(1-Pa)UPa||=1.472e-15
+4x4 trial0: Lsw=0.811769, (1/D)sum_a||(1-Pa)U Pa||_F^2=0.811769, max_a ||(1-Pa)UPa||=1.802e+00
+4x4 trial1: Lsw=0.749801, (1/D)sum_a||(1-Pa)U Pa||_F^2=0.749801, max_a ||(1-Pa)UPa||=1.732e+00
+4x4 trial2: Lsw=0.001249, (1/D)sum_a||(1-Pa)U Pa||_F^2=0.001249, max_a ||(1-Pa)UPa||=7.068e-02
+4x4 trial3: Lsw=0.000000, (1/D)sum_a||(1-Pa)U Pa||_F^2=0.000000, max_a ||(1-Pa)UPa||=1.135e-15
+
+=== C8 invariance of Lsw ===
+Lsw(C)                0.4788232955236127
+Lsw(W C W^+), W in U(2)xU(1)xU(1): 0.47882329552361225
+Lsw(W1 C W2) block-diag W1,W2: 0.47882329552361225
+Lsw(sx C sx), (sy..), (J..), (tau..), (rot..): [np.float64(0.4788232955), np.float64(0.4788232955), np.float64(0.4788232955), np.float64(0.4788232955), np.float64(0.4788232955)]
+Lsw(C^T), Lsw(C*), Lsw(C^+): 0.4788232955236126 0.4788232955236127 0.4788232955236126
+Lsw(D C D) gauge a=.4,b=1.1: 0.5257385686586941
+basis vector (h+ + v+)/sqrt2 in physical comps: [0.5 0.5 0.5 0.5]
+basis-free 1-1/4 sum ||Pi C Pi||^2: 0.4788232955236127
+block coin: [C,J]=0: True  [C,sigma_x]=0: True
+
+=== C9 Lsw, L* of P (permutation), F_c, sine-sine coin; solvability of sine-sine coin ===
+P: unitary True, Lsw=0.5000, L*=0.5000
+F_c: unitary True, Lsw=0.5000, L*=0.0000
+Grover: unitary True, Lsw=0.0000, L*=0.0000
+C_ss=1+1+sx: unitary True, Lsw=0.5000, L*=0.0000
+J: unitary True, Lsw=0.0000, L*=0.0000
+D F_c D coherent:
+ [[ 0.+0.j  0.+1.j  0.+0.j  0.-0.j]
+ [ 0.+1.j  0.+0.j  0.-0.j  0.+0.j]
+ [ 0.+0.j  0.+0.j -1.+0.j  0.+0.j]
+ [ 0.+0.j  0.-0.j  0.+0.j  0.+1.j]]
+Lsw(Dst C_ss Dst) with a=b=pi/2: 8.556585688018207e-33
+C_ss on 5x3: cos-cos family max leak: 1.4142135623730947  sine-sine family max leak: 1.2832301467078463e-15
+C_ss on 4x4: cos-cos family max leak: 1.4142135623730951  sine-sine family max leak: 1.1776794987627235e-15
+
+=== C10 identity coin spectrum, periods; degeneracy comparison ===
+7x5: max|ev-pred| 2.2e-15, maxdeg(I) 12, maxdeg(J coin) 82, maxdeg(P coin) 12
+8x6: max|ev-pred| 1.3e-15, maxdeg(I) 14, maxdeg(J coin) 110, maxdeg(P coin) 14
+8x5: max|ev-pred| 1.3e-15, maxdeg(I) 13, maxdeg(J coin) 93, maxdeg(P coin) 13
+
+=== C11 fig13 numbers: identity and Grover phases in K_32 on 12x9 ===
+identity phases: [-0.7854 -0.6981  0.6981  0.7854]
+Grover phases: [-2.3988  0.      2.3988  3.1416]

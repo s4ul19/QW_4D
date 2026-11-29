@@ -1,0 +1,18 @@
+th=0.4: unitary 1.3e-17, [C,sx]=0.39, [C,sy]=0.0e+00, [C,J]=0.39, sym=0.39
+  19x13: [U,Iy]=0.0e+00 [U,Ix]=0.19 [U,Py]=0.0e+00 [U,Px]=0.39 [U,R]=0.39
+     spectrum symmetric under phi->-phi: max dist 6.6e-15
+     Py-resolved (Iy unresolved) <r> = 0.392 +- 0.018 (n=255)
+     #Iy sectors=14 dims=[19, 57, 76]; within-sector <r> = 0.817 (regular ladder => large); min level spacing ratio frac(r<0.1) = 0.043
+  23x17: [U,Iy]=0.0e+00 [U,Ix]=0.19 [U,Py]=0.0e+00 [U,Px]=0.39 [U,R]=0.39
+     spectrum symmetric under phi->-phi: max dist 8.1e-15
+     Py-resolved (Iy unresolved) <r> = 0.416 +- 0.013 (n=403)
+     #Iy sectors=18 dims=[23, 69, 92]; within-sector <r> = 0.834 (regular ladder => large); min level spacing ratio frac(r<0.1) = 0.038
+th=1.0: unitary 1.7e-17, [C,sx]=0.84, [C,sy]=0.0e+00, [C,J]=0.84, sym=0.84
+  19x13: [U,Iy]=0.0e+00 [U,Ix]=0.42 [U,Py]=0.0e+00 [U,Px]=0.84 [U,R]=0.84
+     spectrum symmetric under phi->-phi: max dist 8.2e-15
+     Py-resolved (Iy unresolved) <r> = 0.402 +- 0.017 (n=255)
+     #Iy sectors=14 dims=[19, 57, 76]; within-sector <r> = 0.805 (regular ladder => large); min level spacing ratio frac(r<0.1) = 0.047
+  23x17: [U,Iy]=0.0e+00 [U,Ix]=0.42 [U,Py]=0.0e+00 [U,Px]=0.84 [U,R]=0.84
+     spectrum symmetric under phi->-phi: max dist 6.7e-15
+     Py-resolved (Iy unresolved) <r> = 0.414 +- 0.013 (n=403)
+     #Iy sectors=18 dims=[23, 69, 92]; within-sector <r> = 0.824 (regular ladder => large); min level spacing ratio frac(r<0.1) = 0.051

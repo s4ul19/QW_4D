@@ -1,0 +1,33 @@
+G multipole: 3.1401849173675503e-16
+sigma_x proj form: 4.440892098500626e-16  sigma_y: 4.440892098500626e-16
+Q^T G Q =
+ [[ 0.  1.  0. -0.]
+ [ 1.  0. -0.  0.]
+ [ 0.  0. -1.  0.]
+ [ 0.  0.  0. -1.]]
+G commutes with all 24 perms: True
+#forbidden cells 10
+ random C: Lsw=0.580 |[C,sx]|=2.348;  commutant C: Lsw=1.2e-33 |[C,sx]|+|[C,sy]|=0.0e+00
+ random C: Lsw=0.580 |[C,sx]|=2.739;  commutant C: Lsw=4.4e-34 |[C,sx]|+|[C,sy]|=0.0e+00
+ random C: Lsw=0.442 |[C,sx]|=2.312;  commutant C: Lsw=1.1e-33 |[C,sx]|+|[C,sy]|=0.0e+00
+1x1: V'V-1=0e+00 VV'-Peven=0e+00 trPeven=4/D=4 M^2-1=0e+00 [Mx,My]=0e+00 [St,M]=0e+00 StV-VS=0e+00 UtV-VU=0e+00 MxTxMx-Tx'=0e+00 | Ix-expl=0e+00 Iy-expl=0e+00 Ix-chan=4e-16 [Ix,Iy]=0e+00 [Ix,S]=0e+00 [Iy,S]=0e+00 [Ix,U]=0e+00 [Iy,U]=0e+00 [Ix,C]-formula=0e+00 [Ix,U_C(randomC)]=2.79
+1x4: V'V-1=0e+00 VV'-Peven=0e+00 trPeven=16/D=16 M^2-1=0e+00 [Mx,My]=0e+00 [St,M]=0e+00 StV-VS=0e+00 UtV-VU=0e+00 MxTxMx-Tx'=0e+00 | Ix-expl=0e+00 Iy-expl=0e+00 Ix-chan=9e-16 [Ix,Iy]=0e+00 [Ix,S]=0e+00 [Iy,S]=0e+00 [Ix,U]=0e+00 [Iy,U]=0e+00 [Ix,C]-formula=0e+00 [Ix,U_C(randomC)]=5.53
+2x2: V'V-1=0e+00 VV'-Peven=0e+00 trPeven=16/D=16 M^2-1=0e+00 [Mx,My]=0e+00 [St,M]=0e+00 StV-VS=0e+00 UtV-VU=0e+00 MxTxMx-Tx'=0e+00 | Ix-expl=0e+00 Iy-expl=0e+00 Ix-chan=4e-16 [Ix,Iy]=0e+00 [Ix,S]=0e+00 [Iy,S]=0e+00 [Ix,U]=0e+00 [Iy,U]=0e+00 [Ix,C]-formula=0e+00 [Ix,U_C(randomC)]=1.73
+2x3: V'V-1=0e+00 VV'-Peven=0e+00 trPeven=24/D=24 M^2-1=0e+00 [Mx,My]=0e+00 [St,M]=0e+00 StV-VS=0e+00 UtV-VU=0e+00 MxTxMx-Tx'=0e+00 | Ix-expl=0e+00 Iy-expl=0e+00 Ix-chan=5e-16 [Ix,Iy]=0e+00 [Ix,S]=0e+00 [Iy,S]=0e+00 [Ix,U]=0e+00 [Iy,U]=0e+00 [Ix,C]-formula=0e+00 [Ix,U_C(randomC)]=2.90
+3x3: V'V-1=0e+00 VV'-Peven=0e+00 trPeven=36/D=36 M^2-1=0e+00 [Mx,My]=0e+00 [St,M]=0e+00 StV-VS=0e+00 UtV-VU=0e+00 MxTxMx-Tx'=0e+00 | Ix-expl=0e+00 Iy-expl=0e+00 Ix-chan=5e-16 [Ix,Iy]=0e+00 [Ix,S]=0e+00 [Iy,S]=0e+00 [Ix,U]=0e+00 [Iy,U]=0e+00 [Ix,C]-formula=0e+00 [Ix,U_C(randomC)]=2.81
+3x5: V'V-1=0e+00 VV'-Peven=0e+00 trPeven=60/D=60 M^2-1=0e+00 [Mx,My]=0e+00 [St,M]=0e+00 StV-VS=0e+00 UtV-VU=0e+00 MxTxMx-Tx'=0e+00 | Ix-expl=0e+00 Iy-expl=0e+00 Ix-chan=7e-16 [Ix,Iy]=0e+00 [Ix,S]=0e+00 [Iy,S]=0e+00 [Ix,U]=0e+00 [Iy,U]=0e+00 [Ix,C]-formula=0e+00 [Ix,U_C(randomC)]=3.96
+4x4: V'V-1=0e+00 VV'-Peven=0e+00 trPeven=64/D=64 M^2-1=0e+00 [Mx,My]=0e+00 [St,M]=0e+00 StV-VS=0e+00 UtV-VU=0e+00 MxTxMx-Tx'=0e+00 | Ix-expl=0e+00 Iy-expl=0e+00 Ix-chan=6e-16 [Ix,Iy]=0e+00 [Ix,S]=0e+00 [Iy,S]=0e+00 [Ix,U]=0e+00 [Iy,U]=0e+00 [Ix,C]-formula=0e+00 [Ix,U_C(randomC)]=3.13
+4x6: V'V-1=0e+00 VV'-Peven=0e+00 trPeven=96/D=96 M^2-1=0e+00 [Mx,My]=0e+00 [St,M]=0e+00 StV-VS=0e+00 UtV-VU=0e+00 MxTxMx-Tx'=0e+00 | Ix-expl=0e+00 Iy-expl=0e+00 Ix-chan=8e-16 [Ix,Iy]=0e+00 [Ix,S]=0e+00 [Iy,S]=0e+00 [Ix,U]=0e+00 [Iy,U]=0e+00 [Ix,C]-formula=0e+00 [Ix,U_C(randomC)]=4.77
+5x7: V'V-1=0e+00 VV'-Peven=0e+00 trPeven=140/D=140 M^2-1=0e+00 [Mx,My]=0e+00 [St,M]=0e+00 StV-VS=0e+00 UtV-VU=0e+00 MxTxMx-Tx'=0e+00 | Ix-expl=0e+00 Iy-expl=0e+00 Ix-chan=8e-16 [Ix,Iy]=0e+00 [Ix,S]=0e+00 [Iy,S]=0e+00 [Ix,U]=0e+00 [Iy,U]=0e+00 [Ix,C]-formula=0e+00 [Ix,U_C(randomC)]=5.23
+6x6: V'V-1=0e+00 VV'-Peven=0e+00 trPeven=144/D=144 M^2-1=0e+00 [Mx,My]=0e+00 [St,M]=0e+00 StV-VS=0e+00 UtV-VU=0e+00 MxTxMx-Tx'=0e+00 | Ix-expl=0e+00 Iy-expl=0e+00 Ix-chan=8e-16 [Ix,Iy]=0e+00 [Ix,S]=0e+00 [Iy,S]=0e+00 [Ix,U]=0e+00 [Iy,U]=0e+00 [Ix,C]-formula=0e+00 [Ix,U_C(randomC)]=3.61
+6x9: V'V-1=0e+00 VV'-Peven=0e+00 trPeven=216/D=216 M^2-1=0e+00 [Mx,My]=0e+00 [St,M]=0e+00 StV-VS=0e+00 UtV-VU=0e+00 MxTxMx-Tx'=0e+00 | Ix-expl=0e+00 Iy-expl=0e+00 Ix-chan=9e-16 [Ix,Iy]=0e+00 [Ix,S]=0e+00 [Iy,S]=0e+00 [Ix,U]=0e+00 [Iy,U]=0e+00 [Ix,C]-formula=0e+00 [Ix,U_C(randomC)]=5.17
+2x2: #distinct (Ix,Iy) = 8 (NxNy+Nx+Ny=8); #distinct (Ix,Iy,U) tuples = 16 (D=16); #distinct eig(U)=6; global identity |.|=0.0e+00; dim disp=6 (2N-2=6); |(U+U^dag+Ix+Iy)P_disp|=2.5e-15; on flat=7.21
+3x3: #distinct (Ix,Iy) = 15 (NxNy+Nx+Ny=15); #distinct (Ix,Iy,U) tuples = 36 (D=36); #distinct eig(U)=12; global identity |.|=0.0e+00; dim disp=16 (2N-2=16); |(U+U^dag+Ix+Iy)P_disp|=6.1e-15; on flat=10.10
+3x5: #distinct (Ix,Iy) = 23 (NxNy+Nx+Ny=23); #distinct (Ix,Iy,U) tuples = 60 (D=60); #distinct eig(U)=26; global identity |.|=0.0e+00; dim disp=28 (2N-2=28); |(U+U^dag+Ix+Iy)P_disp|=8.8e-15; on flat=12.73
+4x6: #distinct (Ix,Iy) = 34 (NxNy+Nx+Ny=34); #distinct (Ix,Iy,U) tuples = 96 (D=96); #distinct eig(U)=44; global identity |.|=0.0e+00; dim disp=46 (2N-2=46); |(U+U^dag+Ix+Iy)P_disp|=1.5e-14; on flat=15.87
+5x7: #distinct (Ix,Iy) = 47 (NxNy+Nx+Ny=47); #distinct (Ix,Iy,U) tuples = 140 (D=140); #distinct eig(U)=70; global identity |.|=0.0e+00; dim disp=68 (2N-2=68); |(U+U^dag+Ix+Iy)P_disp|=2.0e-14; on flat=19.03
+6x6: #distinct (Ix,Iy) = 48 (NxNy+Nx+Ny=48); #distinct (Ix,Iy,U) tuples = 144 (D=144); #distinct eig(U)=34; global identity |.|=0.0e+00; dim disp=70 (2N-2=70); |(U+U^dag+Ix+Iy)P_disp|=1.8e-14; on flat=19.29
+6x9: #distinct (Ix,Iy) = 69 (NxNy+Nx+Ny=69); #distinct (Ix,Iy,U) tuples = 216 (D=216); #distinct eig(U)=98; global identity |.|=0.0e+00; dim disp=106 (2N-2=106); |(U+U^dag+Ix+Iy)P_disp|=2.3e-14; on flat=23.49
+4x4: #distinct (Ix,Iy) = 24 (NxNy+Nx+Ny=24); #distinct (Ix,Iy,U) tuples = 64 (D=64); #distinct eig(U)=18; global identity |.|=0.0e+00; dim disp=30 (2N-2=30); |(U+U^dag+Ix+Iy)P_disp|=9.1e-15; on flat=13.11
+cx=0.3,cy=-0.5: <s-part> a+b coeff ~ -0.800+0.000j ; <d-part> a-b coeff ~ 0.000+1.990j (2i sin phi=0.000+1.990j)
+cx=0.4,cy=0.4: <s-part> a+b coeff ~ 0.000+0.000j ; <d-part> a-b coeff ~ 0.000+1.833j (2i sin phi=0.000+1.833j)

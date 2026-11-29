@@ -1,0 +1,12 @@
+== splash overlap  <f_p g_q ; v-| C |g_m f_n ; h-> vs i s <f_p,g_m><g_q,f_n> ==
+max error: 2.221412874608344e-16  nonzero overlaps violating (p+m odd, q+n odd): 0
+range of mode coupling |<f_p,g_m>| for L=31,m=10, p=0..30: [0.    0.134 0.    0.146 0.    0.176 0.    0.256 0.    0.676 0.    0.6
+ 0.    0.178 0.    0.095 0.    0.06  0.    0.041 0.    0.029 0.    0.02
+ 0.    0.014 0.    0.009 0.    0.004 0.   ]
+
+== N*IPR statistics (all eigenstates) 19x13 ==
+th/pi=0.0000: n=492 mean=1.437 median=1.391 min=1.000 5%=1.027 95%=1.943 max=2.188
+th/pi=0.0312: n=986 mean=1.603 median=1.535 min=1.000 5%=1.195 95%=2.230 max=2.759
+th/pi=0.1250: n=986 mean=1.581 median=1.518 min=1.000 5%=1.320 95%=2.112 max=2.753
+th/pi=0.2500: n=986 mean=1.528 median=1.447 min=1.000 5%=1.267 95%=2.067 max=2.818
+th/pi=0.3333: n=986 mean=1.465 median=1.411 min=1.000 5%=1.244 95%=1.914 max=2.427

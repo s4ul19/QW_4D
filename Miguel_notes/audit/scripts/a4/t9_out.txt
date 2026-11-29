@@ -1,0 +1,6 @@
+[S,Ix]= 0.0  [S,Iy]= 0.0
+|[Ix,Cf] - 1/2 ends x [sx,C]| = 0.0   |[Iy,Cf] - ...| = 0.0
+theta=0: ||U Phi - Phi|| = 0.0000;  |1-e^(i th)|/sqrt2 = 0.0000
+theta=0.1: ||U Phi - Phi|| = 0.0707;  |1-e^(i th)|/sqrt2 = 0.0707
+theta=0.3: ||U Phi - Phi|| = 0.2113;  |1-e^(i th)|/sqrt2 = 0.2113
+theta=1.0: ||U Phi - Phi|| = 0.6780;  |1-e^(i th)|/sqrt2 = 0.6780

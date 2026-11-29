@@ -38,6 +38,7 @@ pdfauthor={DQW project}}
 \newcommand{\recorded}{\textbf{Recorded numerical result.}\ }
 \newcommand{\open}{\textbf{Unresolved.}\ }
 \newcommand{\session}{\textbf{Computed for this revision.}\ }
+\newcommand{\clnote}[1]{{\color{red!70!black}\footnotesize[\textbf{CL:} #1]}}
 \newtcolorbox{lesson}[1]{breakable,colback=soft,colframe=accent,
 boxrule=.5pt,arc=1mm,left=3mm,right=3mm,top=2mm,bottom=2mm,
 title={#1},fonttitle=\bfseries,coltitle=white}
@@ -105,9 +106,9 @@ Stage & Question & Ingredients fixed so far\\\midrule
 7. Mechanisms & By which route does each coin leave exact solvability?
 & The demonstrated reduction families and the coins placed among them\\
 8. Grover integrability & Why is the rectangular Grover walk integrable, and what are its physical integrals and modes?
-& Method of images, local commuting observables, acoustic wave equation, and plaquette caging\\
+& Method of images, local commuting observables, dispersive wave recurrence, and plaquette caging\\
 9. Breaking Grover & How does a single continuous perturbation destroy Grover integrability and produce Wigner--Dyson statistics?
-& Dipole-current deflection, breaking one versus both charges, mode-network percolation, cage melting, and level repulsion\\\bottomrule
+& Symmetric dipole rotation, breaking one versus both charges, mode-network percolation, cage melting, and level repulsion\\\bottomrule
 \end{tabularx}
 \end{center}
 
@@ -679,9 +680,11 @@ by the two vertical walls \(x=1\) and \(x=N_x\). Its wall parity
 therefore constrains its spatial profile along \(x\), not along \(y\).
 Likewise \(v_\pm\) feel only the horizontal walls and are constrained
 only along \(y\).
-\item The shift never mixes the horizontal pair with the vertical pair,
-and the walls never mix a \(+\) channel with a \(-\) channel. Any such
-mixing in the full walk must come from the coin.
+\item The shift never mixes the horizontal pair with the vertical pair.
+The walls are diagonal in \(h_\pm\), but bulk transport is not: the shift
+converts \(f_m^x h_+\) into \(g_m^x h_-\) together with the change of
+envelope (Eq.~\eqref{eq:moderotation}). At fixed envelope, any change of
+channel must come from the coin.
 \end{itemize}
 
 \section{The envelope of a state}
@@ -737,9 +740,13 @@ Fig.~\ref{fig:wallmask}(b). The same holds for a vertical channel along
 \(y\).
 
 Each channel's parity fixes the envelope factor along its own axis. The
-factor along the other axis is fixed by the requirement, explained in
-Section~\ref{sec:projectors}, that the four channels form one invariant
-subspace of the shift. The result, used throughout the notes, is:
+factor along the other axis is fixed not by shift invariance alone, but by
+choosing \(h_+\) and \(v_+\) to share an envelope so that the four channels
+form the sector \(\mathcal K_{mn}\) of Section~\ref{sec:projectors} (a
+second complete ``sine--sine'' standing-wave family places its shared
+envelope on \(\{h_-,v_-\}\) instead, and equals the gauge image of
+\(\mathscr P_{\sw}\) at \(a=b=\pi/2\), which \(\mathcal L^*_{\sw}\)
+detects). Within \(\mathscr P_{\sw}\), the assignments are:
 \begin{center}
 \begin{tabular}{@{}llll@{}}\toprule
 Coherent channel & Moves along & Wall parity & Envelope in the mode \((m,n)\)\\\midrule
@@ -749,9 +756,9 @@ Coherent channel & Moves along & Wall parity & Envelope in the mode \((m,n)\)\\\
 \(v_-\) & \(y\) & \(-1\) & \(f_m(x)\,g_n(y)\)\\\bottomrule
 \end{tabular}
 \end{center}
-Two channels share an envelope only in the case of \(h_+\) and \(v_+\).
-\(h_-\) and \(v_-\) have the same parity, but their sines run along
-different axes, so their envelopes differ.
+In \(\mathscr P_{\sw}\), two channels share an envelope only in the case
+of \(h_+\) and \(v_+\). \(h_-\) and \(v_-\) have the same parity, but their
+sines run along different axes, so their envelopes differ.
 
 \section{The standing waves of the reflecting shift}
 \label{sec:standing}
@@ -922,8 +929,8 @@ member \(C_+=\Id_2\), \(\alpha=\beta=0\) of the exactly solvable family of
 Section~\ref{sec:envelope}. Its 16-cell square has weight only on the
 diagonal, in allowed cells. It also belongs to the other three solvable
 families of Section~\ref{sec:squarelimits}: it is monomial, it is block
-diagonal by axis, and it is trivially its own gauge image. It is the most
-degenerate integrable walk of the rectangle.
+diagonal by axis, and it equals its own gauge image at \(D=\Id_4\). It is
+the simplest integrable walk of the rectangle.
 
 \begin{figure}[htbp]
 \centering
@@ -1044,11 +1051,18 @@ coherent square only.
 \(2\times2\) block followed by two diagonal cells. Another order permutes
 rows and columns together and moves the allowed cells, but does not
 change which pairs are allowed.
-\item \emph{Phases of the basis vectors.} These also leave the envelope
-rule unchanged.
+\item \emph{A \(U(2)\) rotation on \(\spanof\{h_+,v_+\}\) and phases on
+\(h_-,v_-\).} Because \(h_+\) and \(v_+\) share the same spatial envelope,
+any unitary basis change \(Q(W\oplus e^{i\phi_1}\oplus e^{i\phi_2})\) with
+\(W\in U(2)\) assigns every basis vector a single definite envelope and
+leaves the forbidden weight unchanged, as the basis-free form
+\(\mathcal L_{\sw}(C)=1-\tfrac14\sum_{k=1}^3\norm{\Pi_k C\Pi_k}_F^2\)
+(over the orthogonal projectors onto \(\spanof\{h_+,v_+\}\), \(\{h_-\}\),
+\(\{v_-\}\)) makes explicit.
 \end{itemize}
-Changing the coin itself by phases, \(C\to DCD\), is a different
-operation, a \emph{gauge transformation} of the walk. It is discussed in
+Changing the coin itself by \(C\to DCD\) with
+\(D=\diag(e^{ia},e^{-ia},e^{ib},e^{-ib})\) (up to a global phase) is a
+different operation, a \emph{gauge equivalence} of the walk, discussed in
 Section~\ref{sec:squarelimits}.
 
 With the coherent channels as columns, in the physical order
@@ -1166,10 +1180,16 @@ same formula also gives the compass Fourier walk
 \section{What the square can and cannot decide}
 \label{sec:squarelimits}
 
-The mask tests one family of geometric modes. A zero forbidden weight is
-\emph{sufficient} for an exact block solution. A nonzero weight is not a
-proof of non-integrability, for three demonstrated reasons, each with its
-own fingerprint in the squares.
+The mask tests one family of geometric modes. Zero forbidden weight is
+necessary and sufficient for every \(P_a\in\mathscr P_{\sw}\) to be
+conserved, and it is equivalent to \([C,\sigma_x]=[C,\sigma_y]=0\): in the
+coherent basis \(\sigma_x=\diag(1,1,-1,1)\) and
+\(\sigma_y=\diag(1,1,1,-1)\), whose joint eigenspaces are exactly
+\(\spanof\{h_+,v_+\}\), \(\{h_-\}\), \(\{v_-\}\). Every homogeneous coin
+commuting with both local mirrors is therefore exactly solvable in blocks
+of size at most four, with Grover as one instance. A nonzero weight is not
+a proof of non-integrability, for three demonstrated reasons, each with
+its own fingerprint in the squares.
 \begin{itemize}
 \item \textbf{Gauge.} The walks built from \(C\) and from
 \(DCD\), \(D=\diag(e^{ia},e^{-ia},e^{ib},e^{-ib})\), are unitarily
@@ -1213,17 +1233,17 @@ with \(S\), then
 \end{equation}
 For a homogeneous coin, the only remaining test is its commutator
 with the direction permutation in \(\mathcal G\). In particular,
-\begin{center}
-\begin{tabular}{@{}ll@{}}
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}lY@{}}
 \toprule
 Condition on the coin&Surviving full-walk geometric symmetry\\
 \midrule
 \([C,\sigma_x]=0\)&\(\mathcal P_x\)\\
 \([C,\sigma_y]=0\)&\(\mathcal P_y\)\\
 \([C,J]=0\)&\(\mathcal R\)\\
-\([C,\tau]=0\), on a square&Diagonal reflection\\
+\([C,\tau]=0\), on a square&Diagonal reflection (with anti-diagonal reflection and \(90^\circ\) rotation completing \(D_4\) when conserved)\\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{center}
 Likewise, because each mode projector commutes with \(S\),
 \begin{equation}
@@ -1234,10 +1254,13 @@ structures, and the coin determines which remain conserved.
 
 \begin{lesson}{The rectangle supplies several levels of structure}
 The shift has individual row/column cycles, geometric reflection
-parities, and complete standing-wave sectors. These are different
-labels. A coin may destroy one decomposition while preserving another.
-The rectangle alone does not determine the symmetries or solvability
-of the full Floquet operator.
+parities, and complete standing-wave sectors. A coin may destroy one
+decomposition while preserving another (for example, destroying
+row/column cycles while preserving standing-wave sectors). Note, however,
+that \(\mathscr P_{\sw}\) and the pair of mirror parities
+\(\{\mathcal P_x,\mathcal P_y\}\) are preserved by the exact same coins
+(\([C,\sigma_x]=[C,\sigma_y]=0\)). The rectangle alone does not determine
+the symmetries or solvability of the full Floquet operator.
 \end{lesson}
 
 
@@ -1287,8 +1310,9 @@ pair) and as a coherent square with the envelope mask (right). Red frames
 mark nonzero amplitude in a forbidden cell. \(DF_cD\) is the gauge image
 of the compass Fourier coin with \(D=\diag(i,-i,1,1)\): its forbidden
 cells are empty. \(\mathcal L^*_{\sw}\) is exact for \(G\) and \(F_c\)
-(zero) and a numerical minimum (an upper bound) for \(P\), \(F_p\),
-\(B_{\mathrm I}\) and \(B_{\mathrm{II}}\).}
+(\(0\)), \(P\) (\(1/2\)), \(B_{\mathrm I}\) (\(1/4\)), and
+\(B_{\mathrm{II}}\) (\(1/2\)), and a numerical minimum for \(F_p\)
+(\(\approx0.0732\)).}
 \label{fig:basecoins}
 \end{figure}
 
@@ -1589,7 +1613,8 @@ global factor \(i\) on the symmetric block and the phase \(i\) on
 The coherent square of \(F_p\) has weight in all sixteen cells
 (Fig.~\ref{fig:basecoins}), with \(\mathcal L_{\sw}(F_p)=9/16\).
 \session A numerical minimization over the gauge phases (169 starting
-points) gives \(\mathcal L^*_{\sw}(F_p)\le0.073\), and no smaller value
+points) gives \(\mathcal L^*_{\sw}(F_p)\approx0.07322\) (numerically matching
+\((2-\sqrt2)/8\) at \((a,b)=(5\pi/8,\pi/8)\)), and no smaller value
 was found. \(F_p\) is not monomial and has \(\mathcal M_{q_1}=1\), so it
 is in neither the routing family nor the row/column family. It therefore
 lies outside the four demonstrated reduction families as far as tested.
@@ -1643,18 +1668,19 @@ Their different spatial envelopes will matter in the full walk.
 The historical conversion from an earlier report's basis was not
 independently checked in the supplied session export. It does \emph{not}
 reproduce the project's Bell IPR figure; the matrix that does is
-\(B_{\mathrm{II}}\) below. Its numerical gauge minimum is
-\(\mathcal L^*_{\sw}(B_{\mathrm I})\le1/4\), equal to its fixed-mode value
-(computed for this revision).
+\(B_{\mathrm{II}}\) below. Since the retained weight of
+\(DB_{\mathrm I}D\) equals \(\cos^22a+\cos^22b+\cos^2(a-b)\le3\), its
+exact gauge minimum is \(\mathcal L^*_{\sw}(B_{\mathrm I})=1/4\), equal to
+its fixed-mode value.
 
 \subsection{A second matrix called Bell: \(B_{\mathrm{II}}\)}
 \label{sec:bellII}
 
 The project's Bell IPR figure was produced with QWProgramming's Bell
-coin. In the QWProgramming order \((U,D,R,L)\) its rows are the four Bell
-states \(\Phi^+,\Phi^-,\Psi^+,\Psi^-\) written in the computational basis
-\(\ket{00},\ket{01},\ket{10},\ket{11}\equiv U,D,R,L\). Translated to our
-physical order \((R,L,U,D)\), it is
+coin. QWProgramming's Bell coin has the four Bell states as its columns
+(\(\Phi^\pm=U\pm L\), \(\Psi^\pm=D\pm R\) in the order \((U,D,R,L)\)). In
+our physical order \((R,L,U,D)\) it equals \(B_{\mathrm{II}}^{\mathsf T}\),
+where
 \begin{equation}
 \boxed{
 B_{\mathrm{II}}=\frac1{\sqrt2}
@@ -1692,9 +1718,12 @@ The input \(h_+\) is sent entirely into antisymmetric channels and the
 input \(v_-\) entirely into symmetric ones. Both columns are therefore
 completely forbidden, and half of the \(h_-\) column is forbidden as
 well. This gives \(\mathcal L_{\sw}(B_{\mathrm{II}})=5/8\).
-\session The numerical gauge minimum is
-\(\mathcal L^*_{\sw}(B_{\mathrm{II}})\le1/2\) (169 starting points); no
-lower value was found.
+\exact Because \(\mathcal L_{\sw}(DB_{\mathrm{II}}D)
+=(6-\cos^2a-\sin^2b)/8\), the exact gauge minimum is
+\(\mathcal L^*_{\sw}(B_{\mathrm{II}})=1/2\) (attained at \((a,b)=(0,\pi/2)\));
+similarly, for the permutation coin \(P\),
+\(\mathcal L_{\sw}(DPD)=(1+\sin^2(a+b))/2\) gives the exact minimum
+\(\mathcal L^*_{\sw}(P)=1/2\).
 
 \exact \(B_{\mathrm I}\) and \(B_{\mathrm{II}}\) are not related by any
 relabeling of directions, with or without signs. All \(24\times16\)
@@ -1707,8 +1736,12 @@ convention.
 the project's Bell IPR figure, while \(B_{\mathrm I}\) gives 37
 eigenvalues at each of \(\pm1\) and a scattered IPR pattern instead. The
 transpose \(B_{\mathrm{II}}^{\mathsf T}\) gave the same IPR picture as
-\(B_{\mathrm{II}}\) at that size. Both Bell walks are kept in these notes
-under distinct names.
+\(B_{\mathrm{II}}\) at that size. This follows from an exact identity:
+for every coin, \((S\CC^{\mathsf T})^{\mathsf T}=(SP_0)\,U_C\,(SP_0)^{-1}\)
+(using \(P_0SP_0=S^{-1}\) and \([P_0,\CC]=0\)); hence
+\(\spec U_{C^{\mathsf T}}=\spec U_C\), and the eigenvectors are related by
+a site permutation and complex conjugation, so their IPRs coincide. Both
+Bell walks are kept in these notes under distinct names.
 
 \section{The modified Grover family}
 \label{sec:modcoin}
@@ -1911,9 +1944,13 @@ AUA^{-1}=U^{-1},\qquad A\ \text{antiunitary}.
 \label{eq:TR}
 \end{equation}
 These equations are not interchangeable. The relevant orthogonal-class
-time reversal has \(A^2=\Id\). It identifies the appropriate
-random-matrix benchmark \emph{if} a sector is chaotic; it does not
-make an exactly solvable walk chaotic.
+time reversal has \(A^2=\Id\) for a \emph{structured} (local,
+geometry-built) antiunitary that maps each desymmetrized sector to itself
+(every finite unitary admits \(K\) in its own eigenbasis, which is
+vacuous). It identifies the \(\beta=1\) random-matrix benchmark \emph{if}
+a sector is chaotic; it does not make an exactly solvable walk chaotic.
+For a real walk with no structured reverser, the chaotic reference is
+instead \(\beta=2\) (\(\langle\widetilde r\rangle\simeq0.600\)).
 
 For any symmetric homogeneous coin, \(C=C^{\mathsf T}\), the
 rectangle supplies a direct construction. Let
@@ -2176,7 +2213,9 @@ with blocks given by Eq.~\eqref{eq:generalblock}:
 them);
 \item the vertical terminal states carry eigenvalue \(-i\) (\(N_x\) of
 them);
-\item the \((0,0)\) block has eigenvalues \(\pm i\).
+\item the \((0,0)\) block has eigenvalues \(\pm i\), and each of the
+\(N_y-1\) edge blocks \(\mathcal K_{0n}\) (\(1\le n<N_y\)) also carries an
+eigenvalue \(-i\), so \(-i\) has total multiplicity \(N_x+N_y\).
 \end{itemize}
 \session The operator identity holds to \(5\times10^{-32}\), and the
 union of block spectra matches direct diagonalization of \(U_F\) to
@@ -2230,8 +2269,7 @@ leaks while the symmetric states remain within their sectors, giving
 \begin{equation}
 \boxed{\mathcal L_{\sw}(U_B)=\frac14.}
 \end{equation}
-Allowing deterministic relabeling of those mode sectors does not
-reduce this value. Basis-state routing leakage is \(1/2\).
+Basis-state routing leakage is \(1/2\).
 
 \recorded On \(25\times19\), the two rotation sectors give the
 half-circle mean \(0.4872\) each, with 22 eigenvalues at each of
@@ -2243,10 +2281,11 @@ nor demonstrate full random-matrix universality. Earlier broad claims
 that the displayed Bell coin was already proved integrable are not
 retained. Its complete structure remains an open part of the project.
 
-\section{Bell \(B_{\mathrm{II}}\): a regular spectrum outside the tested families}
+\section{Bell \(B_{\mathrm{II}}\): a Poisson-like value from an unresolved spectrum}
 \label{sec:bellIIfull}
 
 Write \(U_{B_{\mathrm{II}}}=S[\Id_{\mathrm{pos}}\otimes B_{\mathrm{II}}]\).
+\clnote{Audit 7.IV-4: needs recomputation, see audit}
 
 \textbf{Symmetries.} \([B_{\mathrm{II}},\sigma_x]\), \([B_{\mathrm{II}},\sigma_y]\)
 and \([B_{\mathrm{II}},J]\) are all nonzero, so by Eq.~\eqref{eq:inherit}
@@ -2296,13 +2335,14 @@ basis-dependent. This explains the values near \(0.18\) and \(0.012\) at
 these phases in the project's original Bell figure.
 
 \textbf{Placement among the reduction families.} The forbidden weight is
-\(5/8\) and the numerical gauge minimum \(1/2\). The coin is not monomial
+\(5/8\) and the exact gauge minimum is \(1/2\). The coin is not monomial
 (\(\mathcal M_{\mathrm{split}}=1/2\)), and it fully mixes the axis label
 (\(\mathcal M_{q_1}=1\)), so it is not of row/column type. \open The
-nearly Poisson half-circle statistic and the organized IPR families point
-to an exact structure. It is not supplied by any of the four demonstrated
-reduction families, and its origin, including the \(\pi/2\) quartets, is
-an open question.
+Poisson-like half-circle value comes from an unresolved spectrum with an
+unexplained exact \(\pi/2\) quartet structure (subspace dimension
+\(4(N_x-1)(N_y-1)\) on coprime rectangles), not supplied by any of the
+four demonstrated reduction families.
+\clnote{Audit 7.IV-4: needs recomputation, see audit}
 
 \begin{figure}[htbp]
 \centering
@@ -2392,6 +2432,7 @@ The source reports aspect-ratio and distribution checks as well;
 Appendix~\ref{app:record} preserves their scope. These results support
 orthogonal-class local repulsion at a deterministic coin. They do not
 establish an exhaustive absence of other conserved structures.
+\clnote{Audit 7.IV-6: needs recomputation, see audit}
 
 \begin{figure}[htbp]
 \centering
@@ -2481,6 +2522,7 @@ the same two sector sizes, processed identically: \(0.530\pm0.010\)
 \end{center}
 Statistical errors are about \(\pm0.007\); at \(\theta=0\) the error is
 \(\pm0.011\) with 704 ratios, and for \(\theta>0\) there are 1421 ratios.
+\clnote{Audit 7.IV-1: needs recomputation, see audit}
 Additional angles give \(0.486\) (\(\pi/32\)), \(0.502\) (\(\pi/16\)) and
 \(0.535\) (\(\pi/3\)). The last agrees with the recorded rotation-sector
 values \(0.5366\) and \(0.5327\) on the same rectangle in the table above,
@@ -2509,10 +2551,11 @@ sector-resolved half-circle \(\langle r\rangle\). Red points are exact
 \label{fig:collagegrover}
 \end{figure}
 
-\section{Modified Bell: the exact structures break, chaos is not reached}
+\section{Modified Bell: the exact structures break, RMT statistics not reached at tested sizes}
 \label{sec:modbellfull}
 
 Write \(U_B(\theta)=S[\Id_{\mathrm{pos}}\otimes B_{\mathrm{II}}(\theta)]\).
+\clnote{Audit 7.IV-5: needs recomputation, see audit}
 
 \textbf{Symmetries.} \session For \(\theta\ne0,\pi\), the search
 described for \(B_{\mathrm{II}}\) was extended to commuting antiunitaries
@@ -2594,15 +2637,15 @@ title gives \(\langle r\rangle\): single sector, full circle for
 \toprule
 Coin&Established full-walk structure&Current conclusion\\
 \midrule
-Identity \(\Id\)&The shift's own row and column cycles (Section~\ref{sec:identitycoin})&Exact; maximally degenerate spectrum\\
+Identity \(\Id\)&The shift's own row and column cycles (Section~\ref{sec:identitycoin})&Exact; simplest integrable walk, highly degenerate\\
 Permutation \(P\)&Complete deterministic basis cycles&Exact cycle solution\\
 Grover \(G\)&Complete standing-wave blocks, size at most four&Exact rectangular solution; Poisson-like resolved statistics, flat bands\\
 Compass Fourier \(F_c\)&Gauge-transformed standing-wave blocks (explicit \(W\))&Exact rectangular solution; statistics not computed\\
 Physical Fourier \(F_p\)&None found; outside tested families&Open; walk not examined\\
 Bell \(B_{\mathrm I}\)&Rotation and antiunitary relations; \(\mathcal L_{\sw}=\mathcal L^*_{\sw}=\tfrac14\)&Intermediate recorded \(\langle r\rangle\); classification open\\
-Bell \(B_{\mathrm{II}}\)&Reality pairing; exact \(\pi/2\) quartets for \(95\%\) of levels; corner states; no geometric symmetry found&Regular-looking (\(\langle r\rangle\approx0.39\)) but outside tested families; open\\
+Bell \(B_{\mathrm{II}}\)&Reality pairing; exact \(\pi/2\) quartets for \(95\%\) of levels (\(40\times35\)); corner states; no geometric symmetry found&Poisson-like value (\(\langle r\rangle\approx0.39\)) on an unresolved spectrum; open\\
 Modified Grover&Rotation and time reversal; envelope leakage \(\tfrac12\sin^2\theta\)&Orthogonal-class-like local statistics from \(\theta\approx\pi/4\) at tested sizes\\
-Modified Bell&No symmetry found for \(\theta\neq0,\pi\); quartets and pairing destroyed; \(\mathcal L_{\sw}=5/8\) constant&Exact structures broken, statistics intermediate (\(\le0.50\)); no RMT class reached\\
+Modified Bell&No symmetry found on \(7\times5\) (restricted search) for \(\theta\neq0,\pi\); quartets and pairing destroyed; \(\mathcal L_{\sw}=5/8\) constant&Exact structures broken, statistics intermediate (\(\le0.50\) at tested sizes); classification open\\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -2673,19 +2716,20 @@ escape \(\mathcal M^{\mathrm{alg}}\) vanishes.
 \begin{center}\small
 \begin{tabularx}{\textwidth}{@{}lccccccY@{}}\toprule
 Coin&\(\mathcal L_{\sw}\)&\(\mathcal L^*_{\sw}\)&\(\mathcal M_{\mathrm{split}}\)&\(\mathcal M_{q_1}\)&\([C,J]=0\)&\(C=C^{\mathsf T}\)&Family / status\\\midrule
-\(\Id\)&0&0&0&0&yes&yes&All four families; exact, maximally degenerate\\
-\(P\)&\(1/2\)&\(\le1/2\)&0&0&yes&yes&Routing; exact\\
+\(\Id\)&0&0&0&0&yes&yes&All four families; exact, simplest integrable\\
+\(P\)&\(1/2\)&\(1/2\)&0&0&yes&yes&Routing; exact\\
 \(G\)&0&0&1&1&yes&yes&Standing waves; exact\\
 \(F_c\)&\(1/2\)&0&1&1&no&yes&Gauge image; exact\\
-\(F_p\)&\(9/16\)&\(\le0.073\)&1&1&no&yes&None found; open\\
-\(B_{\mathrm I}\)&\(1/4\)&\(\le1/4\)&\(1/2\)&1&yes&yes&None found; open\\
-\(B_{\mathrm{II}}\)&\(5/8\)&\(\le1/2\)&\(1/2\)&1&no&no&None found; regular-looking, open\\
+\(F_p\)&\(9/16\)&\(\approx0.0732\)&1&1&no&yes&None found; open\\
+\(B_{\mathrm I}\)&\(1/4\)&\(1/4\)&\(1/2\)&1&yes&yes&None found; open\\
+\(B_{\mathrm{II}}\)&\(5/8\)&\(1/2\)&\(1/2\)&1&no&no&None found; unresolved Poisson-like, open\\
 \(C_G(\theta)\)&\(\tfrac12\sin^2\theta\)&\(\tfrac12\sin^2\theta\)&varies&\(\cos^2\theta\)&yes&yes&Leaves standing waves for \(0<\theta<\pi\)\\
 \(B_{\mathrm{II}}(\theta)\)&\(5/8\)&\(0.444\)--\(0.5\)&varies&1&no&no&None found; exact structures broken\\\bottomrule
 \end{tabularx}
 \end{center}
-Values marked \(\le\) are numerical gauge minima, which are upper bounds.
-The entries for \(C_G(\theta)\) are exact; Appendix~\ref{app:gauge} gives
+The gauge minima for \(\Id,P,G,F_c,B_{\mathrm I},B_{\mathrm{II}}\) and
+\(C_G(\theta)\) are exact; only \(F_p\) (and interior angles of
+\(B_{\mathrm{II}}(\theta)\)) are numerical minima. Appendix~\ref{app:gauge} gives
 the proof of its gauge minimum. The splitting entropy of \(C_G\) is
 \(0.906\) at \(\pi/4\) and \(0.772\) at \(\pi/3\); that of
 \(B_{\mathrm{II}}(\pi/4)\) is \(0.80\).
@@ -2716,8 +2760,10 @@ the orthogonal reference by \(\theta\approx\pi/4\)
 (Fig.~\ref{fig:collagegrover}).
 \end{enumerate}
 The rise of \(\langle r\rangle\) is steep at small \(\theta\), where the
-leakage is still small: no universal leakage threshold exists
-(Appendix~\ref{app:gauge}).
+leakage is still small: no size-independent leakage threshold is expected
+or found (nearby modes couple at \(O(1)\) while the sector level spacing
+scales as \(1/N\), suggesting \(\theta_c\propto 1/N\) and crossover
+leakage \(\propto N^{-2}\) [estimated]; see also Appendix~\ref{app:gauge}).
 
 \section{Route 2: leaving deterministic routing}
 
@@ -2740,14 +2786,15 @@ Grover on the same grid. Leaving one family with large leakage therefore
 did not, by itself, produce random-matrix statistics. This is a direct
 counterexample to reading any single leakage as a chaos measure.
 
-\section{Bell: regular outside the families, and a deformation that breaks without chaos}
+\section{Bell: unresolved Poisson-like spectrum, and a deformation that breaks without chaos}
 
 \(B_{\mathrm{II}}\) already violates the envelope rule strongly
-(\(\mathcal L_{\sw}=5/8\), \(\mathcal L^*_{\sw}\le1/2\)) and is neither
-monomial nor axis-preserving. Nevertheless its walk shows nearly Poisson
-half-circle statistics, organized IPR families, exact \(\pi/2\) quartets
-for \(95\%\) of the levels, and exact corner states. Whatever keeps it
-regular is \emph{not} one of the four label algebras.
+(\(\mathcal L_{\sw}=5/8\), \(\mathcal L^*_{\sw}=1/2\)) and is neither
+monomial nor axis-preserving. Nevertheless its walk shows a Poisson-like
+half-circle value on an unresolved spectrum, organized IPR families, exact
+\(\pi/2\) quartets for \(95\%\) of the levels on \(40\times35\) (\(0.926\)
+on \(31\times23\)), and exact corner states. Whatever organizes it is
+\emph{not} one of the four label algebras.
 
 Applying the Grover rotation to it gives the following:
 \begin{itemize}
@@ -2767,7 +2814,7 @@ structure, the envelope compatibility of \(h_-\) and \(v_-\). For
 logic'' is not the same mechanism: the deformation breaks
 \(B_{\mathrm{II}}\)'s exact structures without reaching a random-matrix
 regime at the tested sizes. \recorded \(B_{\mathrm I}\), with
-\(\mathcal L^*_{\sw}\le1/4\), likewise has intermediate rotation-sector
+\(\mathcal L^*_{\sw}=1/4\), likewise has intermediate rotation-sector
 values \(0.47\)--\(0.49\).
 
 \begin{figure}[htbp]
@@ -2824,11 +2871,12 @@ escape \(\mathcal M^{\mathrm{alg}}\) of the algebra that route destroys.
 The map tells us, coin by coin and before diagonalizing anything,
 whether the rectangle's standing waves survive. In a gauge-adjusted form
 it also detects hidden standing waves, as for the compass Fourier coin.
-It explains precisely why the Grover rotation breaks integrability, and
-why the same rotation applied to \(B_{\mathrm{II}}\) does not act through
-that structure. It does not detect other exact structures, such as
-routing, independent axes or whatever organizes \(B_{\mathrm{II}}\), and
-no leakage value sets a universal threshold for chaotic statistics.
+It explains why the standing-wave reduction (and its diagonal-gauge
+orbit) is lost under the Grover rotation, and why the same rotation
+applied to \(B_{\mathrm{II}}\) does not act through that structure. It
+does not detect other exact structures, such as routing, independent axes
+or whatever organizes \(B_{\mathrm{II}}\), and no size-independent
+leakage threshold is expected or found for chaotic statistics.
 \end{lesson}
 
 
@@ -2849,19 +2897,22 @@ govern the model:
 scatters exclusively through the isotropic scalar monopole while leaving
 horizontal and vertical dipole currents unmixed, making the coin commute
 with both orthogonal wall-reflection operators.
-\item \textbf{Kelvin's method of images:} mirror invariance unfolds the
+\item \textbf{Method-of-images torus isometry:} mirror invariance maps the
 finite reflecting rectangle isometrically onto the mirror-even sector of a
 wall-free \(2N_x\times2N_y\) periodic torus, eliminating boundary diffraction.
-\item \textbf{Local Liouville-type integrals of motion:} the folded torus
+\item \textbf{Local geometry-built integrals of motion:} the folded torus
 momenta yield two explicit, nearest-neighbor Hermitian operators
-\(\mathcal I_x\) and \(\mathcal I_y\) on \(\HH\) that commute with each
-other and with \(U_G\), and together with \(U_G\) generate a maximal
-abelian algebra of dimension \(D=4N_xN_y\).
+\(\mathcal I_x\) and \(\mathcal I_y\) on \(\HH\) (constructed prior to
+diagonalizing \(U_G\) and not functions of \(U_G\)) that commute with each
+other and with \(U_G\), reducing \(U_G\) to sectors of dimension \(\le4\)
+independent of \(N\); together with \(U_G\) they generate a maximal abelian
+algebra of dimension \(D=4N_xN_y\).
 \item \textbf{Exact factorization into discrete acoustics and plaquette
 caging:} on the entire Hilbert space, \(U_G\) obeys a fourth-order polynomial
 identity in \(\mathcal I_x+\mathcal I_y\) that splits \(\HH\) into a
-separable second-order lattice sound wave (\(2N-2\) states) and compactly
-localized destructive-interference plaquette traps (\(2N+2\) flat-band states).
+separable second-order dispersive recurrence (\(2N-2\) states) and \(2N+2\)
+flat-band states, all but one (\(\ket u\otimes\ket d\)) compactly localized in
+destructive-interference plaquette traps.
 \end{enumerate}
 
 \section{The apparent paradox: maximal ray splitting without mode mixing}
@@ -2898,7 +2949,9 @@ respects both orthogonal mirrors simultaneously.
 \subsection{Monopole, quadrupole, and dipole currents}
 
 To expose the physical content of \(G\), organize the four internal states at
-a site into irreducible multipoles of the square lattice:
+a site into point-group multipoles of the square lattice (under \(C_{4v}\),
+\(\ket s\) carries \(A_1\), \(\ket d\) carries \(B_1\), and
+\(\{\ket{h_-},\ket{v_-}\}\) together span the two-dimensional \(E\) irrep):
 \begin{align}
 \ket s&=\frac{\ket R+\ket L+\ket U+\ket D}{2}
 =\frac{\ket{h_+}+\ket{v_+}}{\sqrt2}
@@ -2949,13 +3002,13 @@ abelian local mirror point group
 with \(J=\sigma_x\sigma_y\).
 
 In the coherent basis \((\ket{h_+},\ket{v_+},\ket{h_-},\ket{v_-})\),
-the two mirror reflections are diagonal projectors onto channel parities:
+the two mirror reflections act diagonally by channel parity:
 \begin{equation}
 \widetilde\sigma_x=Q^\dagger\sigma_x Q=\diag(+1,+1,-1,+1),
 \qquad
 \widetilde\sigma_y=Q^\dagger\sigma_y Q=\diag(+1,+1,+1,-1),
 \end{equation}
-or equivalently, in basis-independent form on \(\mathbb C^4\),
+or equivalently, as reflections (\(\sigma=\Id_4-2P\)) on \(\mathbb C^4\),
 \begin{equation}
 \boxed{
 \sigma_x=\Id_4-2\ket{h_-}\bra{h_-},\qquad
@@ -3157,7 +3210,7 @@ redirects all weight into the cage.}
 \label{fig:groverunfolding}
 \end{figure}
 
-\section{Explicit local integrals of motion and quantum Liouville integrability}
+\section{Explicit local integrals of motion and exact sector reduction}
 \label{sec:localintegrals}
 
 \subsection{Construction of the local conserved observables \(\mathcal I_x\) and \(\mathcal I_y\)}
@@ -3218,9 +3271,14 @@ similarly \(T_y^\pm\), gives the channel decomposition
 +\Id_x\otimes T_y^-\otimes\ket{v_-}\bra{v_-}.
 \end{align}
 
-\subsection{Exact commutativity and generation of a maximal abelian algebra}
+\subsection{Exact commutativity and complete reduction by local charges}
 
-Direct operator algebra now establishes quantum Liouville integrability:
+For any finite unitary, its spectral projectors plus a basis splitting its
+degeneracies trivially form a maximal abelian algebra of dimension \(D\);
+the non-trivial content of integrability here is the existence of two
+strictly local (nearest-neighbor) Hermitian charges built from the
+geometry without diagonalizing \(U_G\) (and not functions of \(U_G\)) that
+reduce \(U_G\) to blocks of dimension \(\le4\) independent of \(N\):
 \begin{enumerate}
 \item \textbf{Mutual involution:} \(\mathcal I_x\) acts nontrivially on
 \(\HH_x\otimes\mathbb C^4\) (via \(\sigma_x\)) and \(\mathcal I_y\) on
@@ -3307,40 +3365,38 @@ on the full Hilbert space:
 dynamically into two orthogonal physical regimes without invoking an
 effective-Hamiltonian approximation.
 
-\subsection{The propagating branch: a separable lattice sound wave}
+\subsection{The propagating branch: a separable dispersive recurrence}
 
 On the \((2N-2)\)-dimensional dispersive subspace
 \(\HH_{\mathrm{disp}}=(\Id-\Pi_{+1}-\Pi_{-1})\HH\), \(U_G^2-\Id\) is
 invertible, so Eq.~\eqref{eq:globalcayley} simplifies after multiplying by
-\(U_G^{-1}\) to the exact second-order recurrence
+\(U_G^{-1}\) to the exact second-order recurrence (with integer time step
+\(t\))
 \begin{equation}
 \boxed{
-\frac{\ket{\psi_{n+1}}+\ket{\psi_{n-1}}}{2}
-=-\frac12\big(\mathcal I_x+\mathcal I_y\big)\ket{\psi_n}
-\qquad(\ket{\psi_n}\in\HH_{\mathrm{disp}}).
+\frac{\ket{\psi_{t+1}}+\ket{\psi_{t-1}}}{2}
+=-\frac12\big(\mathcal I_x+\mathcal I_y\big)\ket{\psi_t}
+\qquad(\ket{\psi_t}\in\HH_{\mathrm{disp}}).
 }
 \label{eq:acousticwave}
 \end{equation}
-Equation~\eqref{eq:acousticwave} explains a subtle feature of quantum-walk
-integrability. Unlike a continuous-time separable Hamiltonian
-\(H=H_x+H_y\), where \(e^{-iHt}=e^{-iH_xt}\otimes e^{-iH_yt}\) factorizes
-multiplicatively and quasi-energies add, \(U_G\) does \emph{not} factorize
-into an \(x\)-walk times a \(y\)-walk, nor is \(\varphi_{mn}\) a sum of
-one-dimensional functions. Instead, \(\tfrac12(U_G+U_G^\dagger)=\cos\varphi\)
-is \emph{additively separable}:
+Equation~\eqref{eq:acousticwave} holds on \(\HH_{\mathrm{disp}}\) only and
+explains a subtle feature of quantum-walk integrability. Unlike a
+continuous-time separable Hamiltonian \(H=H_x+H_y\), where
+\(e^{-iHt}=e^{-iH_xt}\otimes e^{-iH_yt}\) factorizes multiplicatively and
+quasi-energies add, \(U_G\) does \emph{not} factorize into an \(x\)-walk
+times a \(y\)-walk, nor is \(\varphi_{mn}\) a sum of one-dimensional
+functions. Instead, \(\tfrac12(U_G+U_G^\dagger)=\cos\varphi\) is
+\emph{additively separable}:
 \begin{equation}
 \cos\varphi_{mn}=-\frac12(\mu_m^x+\mu_n^y)
 =-\frac12\left(\cos\frac{\pi m}{N_x}+\cos\frac{\pi n}{N_y}\right).
 \end{equation}
-Physically, Eq.~\eqref{eq:acousticwave} is the discrete two-dimensional
-acoustic wave equation on the reflecting rectangle (up to the overall minus
-sign coming from Grover's \(-1\) reflection phase on dipole currents, which
-places the long-wavelength acoustic origin at \(\varphi=\pi\) rather than
-\(\varphi=0\)). In each step, spatial gradients of the scalar monopole
-amplitude \(\ket s\) drive the longitudinal dipole currents
-\(\ket{h_-},\ket{v_-}\), whose lattice divergence feeds back into \(\ket s\)
-at the next step. Because \(\mathcal I_x+\mathcal I_y\) is the sum of
-independent one-dimensional operators, the two-step Chebyshev generator
+After staggering the sign by \(\ket{\chi_t}=(-1)^t\ket{\psi_t}\) (centered
+near \(\varphi=\pi\), where \(\cos\varphi\approx-1+(k_m^2+q_n^2)/4\)),
+Eq.~\eqref{eq:acousticwave} becomes a discrete leapfrog wave equation with
+sound speed \(c^2=1/2\). Because \(\mathcal I_x+\mathcal I_y\) is the sum
+of independent one-dimensional operators, the two-step Chebyshev generator
 \(\tfrac12(U_G+U_G^\dagger)\) separates by standard separation of variables,
 producing the square-lattice tight-binding density of states with its
 logarithmic van Hove singularity at \(\cos\varphi=0\) (\(\varphi=\pi/2\),
@@ -3365,11 +3421,14 @@ the basis \((\ket{a_{mn}},\ket{b_{mn}},\ket{c_{mn}},\ket{d_{mn}})\):
 \end{align}
 When \(m=0,n>0\) (or \(m>0,n=0\)), setting \(c_x=1,s_x=0\) (or
 \(c_y=1,s_y=0\)) in \(\ket{\psi_{mn}^{\pm}}\) and \(\ket{\psi_{mn}^{(+1)}}\)
+(and dropping the absent \(\ket{c_{mn}}\) or \(\ket{d_{mn}}\) vector)
 yields the exact orthonormal eigenstates of the three-dimensional edge blocks
-with no modification. Notice that in \(\ket{\psi_{mn}^{(\pm1)}}\) the
-wall-even part lies purely along \(\ket{a_{mn}}+\ket{b_{mn}}\propto\ket s\),
-whereas the acoustic branches \(\ket{\psi_{mn}^\pm}\) excite the quadrupole
-component \(\ket{a_{mn}}-\ket{b_{mn}}\propto\ket d\) whenever \(c_x\neq c_y\).
+with no modification. In \(\ket{\psi_{mn}^{(\pm1)}}\) the wall-even part lies
+purely along \(\ket{a_{mn}}+\ket{b_{mn}}\propto\ket s\). The acoustic branches
+carry the quadrupole with weight exactly one half for every mode,
+\(|\langle f_m^xf_n^y;d|\psi^\pm_{mn}\rangle|^2=\tfrac12\) (since
+\(2e^{\pm i\varphi}+c_x+c_y=\pm2i\sin\varphi\)), and the monopole with weight
+\((c_y-c_x)^2/(8\sin^2\varphi)\), which vanishes iff \(c_x=c_y\).
 
 \subsection{The flat bands: destructive-interference plaquette and boundary caging}
 
@@ -3449,9 +3508,10 @@ where \(G\) turns \(\ket R+\ket U\) into \(\ket L+\ket D\) and the two
 corner walls immediately reverse \(\ket L+\ket D\) back to \(\ket R+\ket U\)
 on the single corner site (\(\mathrm{IPR}=1\)). The \((N_x-1)(N_y-1)\) bulk
 plaquettes \(\ket{\Phi^+_{x,y}}\), the \(2N_x+2N_y-4\) wall half-plaquettes,
-and the \(4\) corner traps supply \(N+N_x+N_y+1\) cages connected by a
-single checkerboard Euler syzygy, spanning the exact dimension
-\(n(+1)=N+N_x+N_y\).
+and the \(4\) corner traps supply \(N+N_x+N_y+1\) cages subject to a single
+linear relation (their checkerboard-signed sum vanishes), spanning the exact
+dimension \(n(+1)=N+N_x+N_y\). All flat-band states except the extended
+uniform quadrupole \(\ket u\otimes\ket d\) are therefore compact.
 \end{itemize}
 Standing-wave flat-band eigenstates \(\ket{\psi_{mn}^{(\pm1)}}\) are simply
 delocalized Fourier superpositions of these elementary real-space cages,
@@ -3497,9 +3557,9 @@ obey the exact polynomial and dispersive wave equations
 (Eqs.~\eqref{eq:globalcayley}--\eqref{eq:acousticwave}):
 \begin{align*}
 (U_G^2-\Id)\Big[U_G^2+(\mathcal I_x+\mathcal I_y)\,U_G+\Id\Big]&=0,\\
-\frac{\ket{\psi_{n+1}}+\ket{\psi_{n-1}}}{2}
-&=-\frac12(\mathcal I_x+\mathcal I_y)\ket{\psi_n}
-\qquad(\ket{\psi_n}\in\HH_{\mathrm{disp}}).
+\frac{\ket{\psi_{t+1}}+\ket{\psi_{t-1}}}{2}
+&=-\frac12(\mathcal I_x+\mathcal I_y)\ket{\psi_t}
+\qquad(\ket{\psi_t}\in\HH_{\mathrm{disp}}).
 \end{align*}
 \textbf{Dispersive bands} (\((m,n)\neq(0,0),\ 0\le m<N_x,\ 0\le n<N_y\)):
 \[
@@ -3565,15 +3625,15 @@ surgical perturbation imaginable:
 \emph{completely untouched} at every \(\theta\). The acoustic bulk medium
 retains its scalar pressure response.
 \item Controlled by a single continuous angle \(\theta\), it turns on a
-direct transverse rotation between the two dipole currents
-\(\ket{h_-}\leftrightarrow\ket{v_-}\). Physically, \(\theta\) acts like a
-local gyrotropic or Coriolis deflection: at every site and time step, a
-fraction \(\sin^2\theta\) of any horizontal current is diverted directly
-into a vertical current (and vice versa).
-\item Crucially, the deflection enters with a pure phase factor \(-i\) that
-keeps the coin matrix symmetric. As established in Chapter~\ref{ch:assembled},
-a symmetric coin preserves exact Floquet time-reversal symmetry
-(\(A^2=+\Id\)).
+symmetric rotation between the two dipole currents
+\(\ket{h_-}\leftrightarrow\ket{v_-}\) by angle \(\theta\): at every site and
+time step, a fraction \(\sin^2\theta\) of any horizontal current is diverted
+directly into a vertical current (and vice versa).
+\item Crucially, the off-diagonal coupling enters as \(+i\sin\theta\) in
+\(\widetilde C_G(\theta)\), keeping the coin matrix symmetric
+(\(C_G(\theta)=C_G(\theta)^{\mathsf T}\)). As established in
+Chapter~\ref{ch:assembled}, a symmetric coin with \([C,J]=0\) preserves exact
+Floquet time-reversal symmetry (\(A^2=+\Id\)).
 \end{itemize}
 Thus no alternative coin family is needed. Within the physical framework of
 Chapter~\ref{ch:groverintegrability}, \(C_G(\theta)\) isolates the exact
@@ -3620,30 +3680,20 @@ and bottom horizontal mirrors optically perfect
 
 Suppose we do break \(\mathcal I_x\) alone while keeping \(\mathcal I_y\)
 conserved. Do we observe Wigner--Dyson level repulsion? \textbf{No---never.}
-Degree-of-freedom counting (the quantum analogue of Liouville's theorem for
-a two-dimensional billiard) explains why:
+The exact single-channel reduction proves why:
 \begin{enumerate}
-\item A walker in a rectangle has \emph{two} spatial degrees of freedom,
-\(x\) and \(y\).
-\item Every time-periodic walk automatically conserves quasi-energy
-\(\varphi\) (one integral of motion). When \(\mathcal I_y\) also remains
-conserved, the system still possesses \emph{two} independent commuting
-conservation laws for \emph{two} spatial degrees of freedom---the exact
-threshold for complete integrability.
-\item Physically, conservation of \(\mathcal I_y\) locks the vertical
-standing-wave index \(n\) forever. Because horizontal mirrors remain
-transparent, the two-dimensional billiard slices into \(N_y\) completely
-decoupled \textbf{one-dimensional waveguides} (Fig.~\ref{fig:mirror_mode_network}(b)).
-\item Inside any single waveguide of fixed \(n\), the walker simply bounces
-back and forth between two endpoints in one dimension. A one-dimensional
-homogeneous cavity cannot be chaotic: at any quasi-energy, only one
-right-going wave and one left-going wave exist, quantizing into a regular,
-nearly rigid ladder of cavity resonances with no chaotic level repulsion.
-\item When all \(N_y\) decoupled waveguides are viewed together in the
-spectrum, eigenphases from different \(n\)-channels cannot interact or
-repel one another. Their independent ladders superimpose with random
-offsets, producing uncorrelated level crossings and keeping the spacing
-ratio near the Poisson value (\(\langle r\rangle\simeq0.39\)).
+\item If \(\mathcal I_y\) is conserved, each of its \(N_y+1\) eigensectors
+is a one-dimensional problem in which only \(R\) and \(L\) move along \(x\)
+(Fig.~\ref{fig:mirror_mode_network}(b)).
+\item Within any fixed \(\mathcal I_y\) sector, the bulk Bloch determinant is
+a Laurent polynomial of degree \(\pm1\) in \(e^{ik}\), so each quasi-energy
+admits at most one propagating right/left pair.
+\item Each sector is therefore a single-channel cavity with a rigid,
+non-crossing ladder of levels (\(\langle r\rangle\approx0.82\) inside one
+sector) and no chaotic level repulsion.
+\item The Poisson-like value (\(\langle r\rangle\approx0.39\)) arises only
+from superposing the \(N_y+1\) independent ladders when \(\mathcal I_y\) is
+not resolved.
 \end{enumerate}
 
 \subsection{Why \(C_G(\theta)\) triggers chaos with a single parameter}
@@ -3905,8 +3955,10 @@ places vertical flow at an antinode against the horizontal walls where a
 node is required, scattering a pure mode \((m,n)\) into a cascade of modes
 \((p,q)\). (b) In the flat bands, the phase mismatch between horizontal and
 vertical currents breaks Grover's exact two-ray destructive interference,
-causing the \(2N+2\) compact plaquette and boundary cages to leak and
-dispersively hybridize.}
+causing the compact plaquette and boundary cages to leak and dispersively
+hybridize (on coprime rectangles only the two uniform \(\pm1\) states
+survive at \(\lambda=\pm1\), whereas commensurate rectangles retain
+additional \(\theta\)-independent exact \(\pm1\) eigenstates).}
 \label{fig:sine_cosine_vs_cages}
 \end{figure}
 
@@ -3949,6 +4001,7 @@ is sensitive to the smallest nearest-neighbor gaps, wiping out these
 accidental near-degeneracies produces the steep initial rise of
 \(\langle r\rangle\) from \(\simeq0.39\) toward \(\simeq0.48\) even when
 the single-step leakage \(\tfrac12\sin^2\theta\) is still tiny.
+\clnote{Audit 7.IV-2: needs recomputation, see audit}
 \end{itemize}
 
 \item \textbf{Intermediate \(\theta\) (\(\pi/16\lesssim\theta\lesssim\pi/5\)) --- Percolation across the 2D mode web:}
@@ -3969,16 +4022,14 @@ particular \((m,n)\) labels. Every pair of neighboring levels now shares
 spatial and directional overlap, so every close approach is repelled
 linearly (\(P(s)\propto s\) at small spacing \(s\)).
 
-Why does \(\langle r\rangle\) plateau at \(\simeq0.531\) (the orthogonal
+Why does \(\langle r\rangle\) approach \(\simeq0.531\) (the orthogonal
 class, \(\beta=1\)) rather than \(\simeq0.600\) (the unitary class,
 \(\beta=2\))? Because \(C_G(\theta)\) preserves Floquet time-reversal
-symmetry (\(A^2=+\Id\)). Physically, any chaotic multi-bounce loop around
-the rectangle has a time-reversed partner loop that traverses the exact
-same sequence of walls and bulk sites in reverse order with \emph{identical
-quantum phase}. Constructive interference between forward and time-reversed
-loops makes the effective coupling matrix real and symmetric in an
-appropriate basis, locking the Floquet spectrum into Dyson's Circular
-Orthogonal Ensemble (COE, \(\langle r\rangle\simeq0.5307\)).
+symmetry (\(A^2=+\Id\)) inside each \(\mathcal R=\pm1\) sector (along with
+\(\mathcal P_x K\)), which provides a basis in which the restricted
+Floquet unitary is symmetric. Hence the symmetry class is \(\beta=1\)
+(Dyson's Circular Orthogonal Ensemble, COE, \(\langle r\rangle\simeq0.5307\))
+and the unitary class (\(\beta=2\)) is excluded.
 \end{enumerate}
 
 \emph{Remark on the special point \(\theta=\pi/2\).} Increasing \(\theta\)
@@ -4026,7 +4077,7 @@ its two companion insets on the right:
   xticklabels={\(\theta=0\),\(\text{Small }\theta\),\(\text{Chaotic }\theta\)},
   ytick=\empty,
   title style={font=\bfseries\footnotesize},
-  title={Eigenphase trajectories \(\varphi_j(\theta)\) in one \(\mathcal R\) sector},
+  title={Schematic eigenphase trajectories \(\varphi_j(\theta)\) in one \(\mathcal R\) sector},
   tick label style={font=\scriptsize},
   label style={font=\footnotesize}
 ]
@@ -4142,8 +4193,9 @@ its two companion insets on the right:
 \node[font=\scriptsize,accent!85!black] at (4.24,0.28) {\(s_1\sim s_2\ (r\simeq0.53)\)};
 \end{scope}
 \end{tikzpicture}
-\caption{Microscopic mechanism of level repulsion in the perturbed Grover
-walk. \emph{Left:} Eigenphase trajectories \(\varphi_j(\theta)\) inside a
+\caption{Schematic microscopic mechanism of level repulsion in the perturbed Grover
+walk (trajectories are analytical formulas illustrating the regimes, not
+computed eigenvalue data). \emph{Left:} Eigenphase trajectories \(\varphi_j(\theta)\) inside a
 single \(\mathcal R\) sector as \(\theta\) grows, showing linear splitting
 of the \(2N+2\) caged flat-band states (red fan), an integrable would-be
 crossing (dotted lines, open circle), isolated two-level avoided crossings
@@ -4161,15 +4213,14 @@ apart so neighboring gaps become comparable (\(r\sim0.53\)).}
 \begin{enumerate}
 \item \textbf{Linear fan-out of the \(2N+2\) flat-band cages (bottom left, red rays):}
 At \(\theta=0\), all \(N+N_x+N_y\) positive-band plaquette, wall, and corner
-cages sit at the exact same phase \(\varphi=0\) (and \(N-N_x-N_y+2\) cages
-sit at \(\varphi=\pi\)). Normally, a weak perturbation shifts energy levels
-only quadratically (\(\propto\theta^2\)) when they are separated from other
-states by a finite gap. Inside a flat band, however, neighboring \(2\times2\)
-plaquettes have \emph{zero} quasi-energy denominator between them! As soon
-as \(\theta>0\) opens radiative corner leaks (Fig.~\ref{fig:sine_cosine_vs_cages}(b)),
-adjacent cages hybridize at first order (\(\Delta\varphi\propto\theta\)),
-launching a dense fan of newly mobile states out of \(\varphi=0\) and
-\(\varphi=\pi\) into the acoustic bulk.
+states sit at the exact same phase \(\varphi=0\) (and \(N-N_x-N_y+2\) flat
+states sit at \(\varphi=\pi\)). For a unitary perturbation the first-order
+shift is generically nonzero; here it vanishes on the nondegenerate
+dispersive levels because \(\mathcal P_x(\Id_{\mathrm{pos}}\otimes V)\mathcal P_x
+=-(\Id_{\mathrm{pos}}\otimes V)\), while the degenerate flat bands split
+linearly (\(\Delta\varphi\propto\theta\)) as adjacent cages hybridize
+(Fig.~\ref{fig:sine_cosine_vs_cages}(b)), launching a dense fan of newly
+mobile states out of \(\varphi=0\) and \(\varphi=\pi\) into the acoustic bulk.
 
 \item \textbf{The integrable counterfactual: exact crossings and \(r\approx0\) doublets (dotted lines and bottom-right comb):}
 Follow two acoustic standing waves, labeled mode~\(A\) (say predominantly
@@ -4271,12 +4322,11 @@ symmetry benchmarks on the same scale.
 \node[violet!80!black,font=\scriptsize,anchor=south west] at (axis cs:0.008,0.602)
   {Unitary CUE ceiling (\(\beta=2,\ 0.600\)): forbidden while time reversal \(A^2=+\Id\) holds};
 
-% Data curve with error bars (from Chapter 6 31x23 sweep + resolved theta=0)
+% Data curve with error bars (from Chapter 6 31x23 sweep, theta > 0)
 \addplot[
   ink, very thick, mark=*, mark size=1.9pt,
   error bars/.cd, y dir=both, y explicit
 ] coordinates {
-  (0.0,0.386)     +- (0,0.010)
   (0.03125,0.486) +- (0,0.007)
   (0.05,0.476)    +- (0,0.007)
   (0.0625,0.502)  +- (0,0.007)
@@ -4346,7 +4396,9 @@ green band marking the finite-size GOE \(\pm1\sigma\) range
 \emph{Bottom:} Exact single-step standing-wave leakage
 \(\mathcal L_{\sw}(\theta)=\tfrac12\sin^2\theta\) on the identical
 \(\theta/\pi\) axis, highlighting why multi-step Floquet coherence triggers
-strong level repulsion long before single-step leakage becomes large.}
+strong level repulsion long before single-step leakage becomes large (the
+\(\theta=0\) endpoint is omitted from the \(\mathcal R\)-resolved curve).
+\clnote{Audit 7.IV-1: needs recomputation, see audit}}
 \label{fig:r_crossover}
 \end{figure}
 
@@ -4360,17 +4412,18 @@ Glancing vertically from the bottom curve to the top curve at
 \(\theta=\pi/32\) (\(\theta/\pi\simeq0.031\)), the walker has less than a
 \(0.5\%\) chance of leaking out of its standing-wave sector in a \emph{single}
 step, yet \(\langle r\rangle\) has already leaped nearly two-thirds of the
-way from Poisson (\(0.386\)) to COE (\(0.486\))! The reason is that
+way from Poisson (\(0.386\)) to \(0.486\) (COE: \(0.531\))! The reason is that
 eigenstates describe \emph{infinite-time} stationary patterns: a walker
 bounces across the finite box indefinitely, accumulating that small wall
 splashing step after step. Whenever two unperturbed modes sit closer in
 quasi-energy than their coupling amplitude, infinite-time coherent feedback
 hybridizes them completely into a \(50\text{--}50\) avoided crossing, wiping
 out the \(r_j\approx0\) doublets of Fig.~\ref{fig:level_dynamics} immediately.
-At the same time, the melted flat-band fans inject roughly \(700\) new
-dispersive levels per sector into \((0,\pi)\) on \(31\times23\); their
-sweep across the acoustic band edges produces the small finite-size
-reorganization wiggles around \(\theta/\pi\in[0.03,0.10]\).
+At the same time, the melted flat-band fans inject \(\approx357\) new
+dispersive levels per sector (\(\approx714\) in total) into \((0,\pi)\) on
+\(31\times23\); their sweep across the acoustic band edges produces the
+small finite-size reorganization wiggles around \(\theta/\pi\in[0.03,0.10]\).
+\clnote{Audit 7.IV-2: needs recomputation, see audit}
 
 \item \textbf{Why Zone~II (\(0.08\lesssim\theta/\pi\lesssim0.24\)) climbs gradually:}
 Removing near-zero doublets is only the first step toward chaos. At the
@@ -4384,12 +4437,14 @@ bridges wider and wider neighborhoods of the 2D checkerboard mode web until
 every state communicates across the entire Brillouin zone, pushing
 \(\langle r\rangle\) steadily from \(0.488\) to \(0.521\).
 
-\item \textbf{Why Zone~III (\(\theta/\pi\gtrsim0.24\)) saturates inside the green COE band even while \(\mathcal L_{\sw}\) keeps rising:}
+\item \textbf{Why Zone~III (\(\theta/\pi\gtrsim0.24\)) approaches the COE value even while \(\mathcal L_{\sw}\) keeps rising:}
 Notice the contrast on the right half of Fig.~\ref{fig:r_crossover}: in the
 bottom strip, single-step leakage \(\mathcal L_{\sw}(\theta)\) continues to
 climb steeply from \(0.25\) toward \(0.50\), yet in the top panel
-\(\langle r\rangle\) stops rising and sits flat inside the green finite-size
-GOE/COE band (\(0.530\pm0.010\)). Once the hybridization width exceeds the
+\(\langle r\rangle\) approaches the green finite-size GOE/COE band
+(\(0.530\pm0.010\)).
+\clnote{Audit 7.IV-3: needs recomputation, see audit}
+Once the hybridization width exceeds the
 scale needed to mix the whole finite rectangle ergodically, eigenstates are
 already statistically uniform speckles over all sites and directions;
 speeding up local mode scrambling further cannot make an already ergodic
@@ -4400,36 +4455,37 @@ mode-scrambling rate catches up with the finite \(N_x\times N_y\) level
 spacing) rather than sharp critical phase boundaries.
 
 \item \textbf{Visualizing the role of symmetries through the three horizontal lines:}
-The three horizontal lines in the top panel summarize the entire symmetry
-hierarchy of the rectangular Grover problem:
+The three horizontal lines in the top panel summarize the symmetry
+benchmarks of the rectangular Grover problem:
 \begin{itemize}
-\item Staying on the \textbf{dotted grey Poisson line (\(0.386\))} means at least
-one spatial conservation law (\(\mathcal I_x\) or \(\mathcal I_y\)) survives
-to partition the spectrum into non-interacting channels.
-\item Reaching the \textbf{dashed red COE plateau (\(0.531\))} proves that
-\emph{both} spatial charges have been broken inside each \(\mathcal R=\pm1\)
-sector, while \textbf{time-reversal loop reciprocity (\(A^2=+\Id\))} remains
-intact so forward and reversed multi-bounce paths interfere constructively.
+\item Staying near the \textbf{dotted grey Poisson line (\(0.386\))} occurs when
+at least one spatial conservation law (\(\mathcal I_x\) or \(\mathcal I_y\))
+survives to partition the spectrum into non-interacting channels.
+\item Approaching the \textbf{dashed red COE benchmark (\(0.531\))} reflects
+chaotic mixing once both spatial charges are broken (\(\norm{[U_G(\theta),\mathcal I_{x,y}]}=\tfrac12\sin\theta\)),
+while \(A^2=+\Id\) in each \(\mathcal R=\pm1\) sector provides a basis in which
+the restricted Floquet unitary is symmetric (\(\beta=1\)).
 \item Reaching the \textbf{dash-dotted purple CUE ceiling (\(0.600\))} is
 strictly forbidden for \(C_G(\theta)\) at every \(\theta\): climbing from
-\(0.531\) to \(0.600\) requires breaking time-reversal symmetry itself (for
-example by threading a magnetic Peierls flux through the rectangle so
-clockwise and counterclockwise loops acquire opposite phases).
+\(\beta=1\) to \(\beta=2\) requires breaking the \(A^2=+\Id\) time-reversal
+symmetry itself (for example by threading a magnetic Peierls flux through the
+rectangle).
 \end{itemize}
 \end{enumerate}
 
 \begin{lesson}{The physical mechanism of Grover integrability breaking}
 Breaking only one spatial conservation law (\(\mathcal I_x\) or
 \(\mathcal I_y\)) roughens one pair of mirrors while leaving the other
-intact; the rectangle slices into decoupled one-dimensional waveguides and
-\emph{never} becomes chaotic. The single-parameter dipole rotation
-\(C_G(\theta)\) reaches chaos because deflecting horizontal current directly
-into vertical current (\(p_x\leftrightarrow p_y\)) shatters \emph{both}
-mirrors at once, melts the destructive-interference plaquette cages, links
-the \((m,n)\) standing waves into a single two-dimensional network of
-avoided crossings, and---because time-reversal symmetry \(A^2=+\Id\)
-survives---locks the Floquet eigenvalues onto the Wigner--Dyson orthogonal
-plateau (\(\langle r\rangle\simeq0.531\)).
+intact; the rectangle slices into \(N_y+1\) (or \(N_x+1\)) decoupled
+single-channel one-dimensional cavities and \emph{never} becomes chaotic.
+The single-parameter symmetric dipole rotation \(C_G(\theta)\) reaches
+chaos because coupling horizontal and vertical dipole currents
+(\(h_-\leftrightarrow v_-\)) shatters \emph{both} mirrors at once, melts
+the destructive-interference plaquette cages, links the \((m,n)\) standing
+waves into a single two-dimensional network of avoided crossings,
+and---because \(A^2=+\Id\) in each \(\mathcal R\) sector puts \(U_G(\theta)\)
+in symmetry class \(\beta=1\)---drives the Floquet spacing ratio toward the
+Wigner--Dyson orthogonal value (\(\langle r\rangle\simeq0.531\)).
 \end{lesson}
 
 
@@ -4488,9 +4544,15 @@ The gauge-adjusted version is
 \mathcal L_{\sw}(DCD).
 }
 \end{equation}
-It tests membership in the gauge orbit of the specified standing-wave
-family. A numerical minimizer gives an upper bound on the true minimum.
-A positive value found numerically is not a proven global lower bound.
+It tests membership in the diagonal-gauge orbit of the specified
+standing-wave family (here \(D=\diag(e^{ia},e^{-ia},e^{ib},e^{-ib})\) is the
+same family as \(D_{\alpha\beta}\) in Eq.~\eqref{eq:gauge} with
+\(a=-\alpha/2,\ b=-\beta/2\); for coins with connected support, minimizing
+over \((a,b)\) equals the minimum over the full four-parameter diagonal
+gauge group because an axis phase and global phase leave \(\mathcal L_{\sw}\)
+unchanged, whereas non-diagonal similarities are not covered). Where closed
+forms are unavailable, a numerical minimizer gives an upper bound on
+\(\mathcal L^*_{\sw}\).
 
 \section{The established exact minimum for modified Grover}
 
@@ -4567,8 +4629,9 @@ original label. To accept deterministic exchanges of sectors, use
 \end{equation}
 Its zero is equivalent to \(UP_aU^\dagger=P_{\pi(a)}\) for an
 equal-rank permutation. The sum of projectors around a routing cycle
-is conserved. For the two equal-rank coin groups,
-\(\mathcal L_q^{\mathrm{route}}=\mathcal M_q/2\).
+is conserved. For the axis pair partition \(q_1\) (which commutes with the
+shift \(S\)), \(\mathcal L_{q_1}^{\mathrm{route}}=\mathcal M_{q_1}/2\) holds
+for the full walk; for \(q_2\) and \(q_3\), wall reversals change the label.
 
 The earlier restricted summary
 \(\min(\mathcal L_{\sw}^{\mathrm{route}},
@@ -4609,11 +4672,13 @@ zero escape makes conjugation an automorphism of this commutative
 algebra, and such an automorphism permutes its minimal projectors.
 No assignment optimization is needed for this test.
 
-For the binary groups it reduces to
+For a binary group it reduces to
 \begin{equation}
-\mathcal M_q^{\mathrm{alg}}=4p(1-p)
-=\mathcal M_q(2-\mathcal M_q).
+\mathcal M_q^{\mathrm{alg}}=4p(1-p),
 \end{equation}
+which equals \(\mathcal M_q(2-\mathcal M_q)\) for the full walk only when
+\(q=q_1\) (since \(q_1\) commutes with \(S\), whereas wall reversals change
+\(q_2\) and \(q_3\)).
 For the rank-one position--direction basis it becomes
 \begin{equation}
 \mathcal M^{\mathrm{alg}}_{\mathrm{basis}}(U)
@@ -4751,9 +4816,11 @@ hybridization indicator was
 The numerator must be compared to a symmetry-allowed phase separation,
 not only to one. Grover's extensive degenerate subspaces require
 degenerate perturbation theory instead. The retained mode-overlap
-selection rule can connect many labels, with an approximate overlap
-\(\langle f_p,g_m\rangle\simeq(4/\pi)m/(m^2-p^2)\) in the regime
-tested in the export. It is not an exact finite-size identity.
+selection rule can connect many labels: for \(p+m\) odd and \(p\ge1\),
+\(|\langle f_p,g_m\rangle|=\frac1L\big|\csc\frac{\pi(m+p)}{2L}+\csc\frac{\pi(m-p)}{2L}\big|
+\simeq\frac{4}{\pi}\frac{m}{|m^2-p^2|}\) (at \(p=0\),
+\(|\langle f_0,g_m\rangle|=\frac{\sqrt2}{L}\csc\frac{\pi m}{2L}\) carries an
+extra factor \(1/\sqrt2\) from the \(f_0\) normalization).
 
 Thus loss of exact mode conservation at any nonzero allowed coupling
 and the appearance of a random-matrix-like spectral window are
@@ -4881,7 +4948,8 @@ A two-dimensional irrep can occur many times. Its isotypic subspace
 contains a repeated symmetry copy of each associated eigenvalue; one
 row of the irrep is used for an independent spacing sequence. For
 example, in the recorded \(60\times60\) Grover calculation the
-dispersive \(E\) row contains 900 levels. Calling \(E\) a
+dispersive \(E\) row contains 900 levels on one conjugate branch in
+\((0,\pi)\) (1800 on the full circle). Calling \(E\) a
 two-dimensional representation does not say the full sector contains
 only two states.
 
@@ -4946,7 +5014,10 @@ a genuinely different tested reduction from gauge-transformed
 standing waves. At general parameter the ordinary rotation does not
 survive, but \(JCJ=C^{\mathsf T}\) gives time reversal and
 \(\Gamma\bar C\Gamma=C\) gives a commuting antiunitary.
-An additional anticommuting operator was found in the source search.
+An additional anticommuting operator was found in the source search;
+combined with the commuting antiunitary it mirrors the half circle
+(\(\varphi\leftrightarrow\pi-\varphi\)), leaving only a quarter circle of
+independent spacings.
 No complete symmetry classification was obtained.
 
 The recorded comparison uses half circles, with rotation sectors
@@ -5449,11 +5520,13 @@ statistics.
 \item \textbf{Gauge identifications are explicit where available.}
 The compass Fourier coin now has an explicit gauge transformation onto the
 standing-wave family (Section~\ref{sec:fourierfull}); the modified-Grover
-minimum has the exact proof of Appendix~\ref{app:gauge}. Other gauge
-minima quoted for \(P,F_p,B_{\mathrm I},B_{\mathrm{II}}\) are numerical
-upper bounds.
+minimum has the exact proof of Appendix~\ref{app:gauge}. The gauge minima
+for \(P\) (\(1/2\)), \(B_{\mathrm I}\) (\(1/4\)), and \(B_{\mathrm{II}}\)
+(\(1/2\)) are also exact, while \(\mathcal L^*_{\sw}(F_p)\approx0.07322\)
+is a numerical upper bound.
 \item \textbf{Two Bell matrices.} \(B_{\mathrm I}\) (earlier report) and
-\(B_{\mathrm{II}}\) (QWProgramming Bell basis, reproduces the IPR figure)
+\(B_{\mathrm{II}}\) (transpose of QWProgramming's Bell coin, with identical
+spectrum and IPR)
 are different coins, not related by any signed relabeling. Results are
 never transferred between them.
 \item \textbf{The designed Fourier family is removed} from the notes at
@@ -5495,6 +5568,7 @@ Y. Higuchi, E. Segawa, and A. Suzuki,
 \emph{Spectral mapping theorem of an abstract quantum walk},
 \url{https://arxiv.org/abs/1506.06457}.
 Referenced in E4 for the auxiliary Grover spectral reduction.
+\clnote{Audit 7.IV-7: needs recomputation, see audit}
 
 \bibitem{konno}
 N. Konno, I. Sato, E. Segawa, and Y. Shikano,
@@ -5503,6 +5577,7 @@ Quantum Studies: Mathematics and Foundations \textbf{10}, 41--65 (2023).
 \url{https://doi.org/10.1007/s40509-022-00281-1}.
 Its bibliographic details were confirmed in the earlier discussion,
 after E2 had left them unverified.
+\clnote{Audit 7.IV-7: needs recomputation, see audit}
 
 \bibitem{cgp}
 P. Zanardi, G. Styliaris, and L. Campos Venuti,
