@@ -81,11 +81,11 @@ Spatial Eigenstate Anatomy, and the Onset of Quantum Chaos\par}
 \begin{lesson}{The guiding question}
 Why does a two-dimensional discrete-time quantum walk driven by the
 four-way-splitting Grover coin---together with a broader multi-parameter
-hierarchy of mirror-symmetric and Peierls-twisted coins---remain integrable by
-local charges inside a finite reflecting rectangle, shaping both its exact
-spectrum and its spatial eigenstate anatomy, and how does a single continuous
-local deformation shatter those conservation laws and drive the Floquet spectrum
-into Wigner--Dyson quantum chaos?
+hierarchy of reflection-symmetric and phase-gauge-equivalent coins---remain
+integrable by local conserved charges inside a finite reflecting rectangle,
+shaping both its exact spectrum and its spatial eigenstate anatomy, and how does
+a single continuous local deformation shatter those conservation laws and drive
+the Floquet spectrum into Wigner--Dyson quantum chaos?
 \end{lesson}
 \vspace{10mm}
 November 2026
@@ -96,25 +96,26 @@ November 2026
 \chapter*{A reading guide}
 \addcontentsline{toc}{chapter}{A reading guide}
 
-These notes present a self-contained treatment of the two-dimensional
-discrete-time quantum walk in a finite \(N_x\times N_y\) reflecting rectangular
-billiard: first for the canonical Grover coin \(G\), next for the complete
-mirror-symmetric and diagonal-gauge-twisted coin families that remain integrable
-by local charges, and finally across the continuous integrability-breaking
-deformation \(C_G(\theta)\). Separating what belongs to the domain and the shift
-from what belongs to the coin organizes the monograph into four chapters:
+These notes present a self-contained quantum-mechanical treatment of the
+two-dimensional discrete-time quantum walk in a finite \(N_x\times N_y\)
+reflecting rectangular billiard: first for the canonical Grover coin \(G\), next
+for the complete reflection-symmetric and phase-gauge-equivalent coin families
+that remain integrable by local charges, and finally across the continuous
+integrability-breaking deformation \(C_G(\theta)\). Separating what belongs to
+the billiard geometry and shift from what belongs to the internal coin organizes
+the monograph into four chapters:
 
 \begin{center}\small
 \begin{tabularx}{\textwidth}{@{}lYY@{}}\toprule
 Chapter & Central question & Main ingredients established\\\midrule
 1. Foundations and notation & How is the rectangular quantum billiard defined, and what geometric, symmetry, and mode structures exist before diagonalizing the walk?
-& Hilbert space \(\HH\), ordered Floquet step \(U=S\CC\), stay-and-reverse boundary shift, row/column cycles, \(D_2\) reflections, time reversal, spacing ratios \(\langle r\rangle\) and IPR, coherent wall channels, standing-wave envelopes, the 16-cell compatibility map, and the Grover coin \(G\)\\
+& Hilbert space \(\HH\), ordered Floquet step \(U=S\CC\), stay-and-reverse boundary shift, row/column cycles, \(D_2\) reflections, time reversal, spacing ratios \(\langle r\rangle\) and IPR, wall-even/odd coin channels, standing-wave envelopes, the 16-cell compatibility map, and the Grover coin \(G\)\\
 2. Exact integrability of the Grover walk & Why is \(U_G=S(\Id_{\mathrm{pos}}\otimes G)\) solvable by local charges, why does its eigenstate IPR have a tent-cusp shape, and how does commensurability of \((N_x,N_y)\) shape the spectrum?
-& Multipole anatomy of \(G\), method-of-images torus isometry, local commuting charges \((\mathcal I_x,\mathcal I_y)\), dispersive wave recurrence, real-space plaquette caging, closed-form dispersive IPR and entanglement envelopes, and commensurate (\(\gcd>1\)) vs.\ coprime (\(\gcd=1\)) arithmetic\\
-3. Integrable coin families beyond \(G\) & Is the Grover coin unique, or do broader coin families stay integrable by the same or deformed local charges, and which spectral features change?
-& Six-parameter mirror-symmetric Class~I (\(\mathcal L_{\sw}=0\), unchanged \(\mathcal I_x,\mathcal I_y\)), anisotropic Grover reflections \(G(\gamma)\) with weighted cages and twin van Hove cusps, proper rotations \(C_{\mathrm{mir}}(\eta)\) lifting flat bands, Peierls congruence Class~II \(D_{a,b}C_0D_{a,b}\) (\(\mathcal L^*_{\sw}=0\), deformed \(\widetilde{\mathcal I}_x,\widetilde{\mathcal I}_y\)), and why conjugation \(D_{a,b}GD_{a,b}^\dagger\) breaks integrability\\
+& Reflection-parity decomposition of \(G\), billiard unfolding onto a torus, local commuting charges \((\mathcal I_x,\mathcal I_y)\), propagating vs.\ macroscopically degenerate (flat) quasi-energy bands, compact \(4\)-site trapped states, closed-form IPR and entanglement envelopes, and commensurate (\(\gcd>1\)) vs.\ coprime (\(\gcd=1\)) arithmetic\\
+3. Integrable coin families beyond \(G\) & Is the Grover coin unique, or do broader coin families stay integrable by the same or gauge-transformed local charges, and which spectral features change?
+& Six-parameter reflection-symmetric Class~I (\(\mathcal L_{\sw}=0\), unchanged \(\mathcal I_x,\mathcal I_y\)), anisotropic Grover reflections \(G(\gamma)\) with weighted \(4\)-site traps and split saddle-point cusps, proper rotations \(C_{\mathrm{mir}}(\eta)\) lifting degenerate bands, phase-gauge Class~II \(D_{a,b}C_0D_{a,b}\) (\(\mathcal L^*_{\sw}=0\), transformed \(\widetilde{\mathcal I}_x,\widetilde{\mathcal I}_y\)), and why conjugation \(D_{a,b}GD_{a,b}^\dagger\) breaks integrability\\
 4. Integrability breaking and quantum chaos & How does a single continuous parameter destroy Grover integrability and drive \(\langle r\rangle\) from Poisson (\(0.386\)) toward Wigner--Dyson COE (\(0.531\))?
-& Symmetric dipole rotation \(C_G(\theta)\), exact diagonal-gauge leakage \(\tfrac12\sin^2\theta\), why breaking only one conserved charge leaves the walk single-channel, wall-node splashing, plaquette-cage melting, schematic avoided-crossing dynamics, and the finite-size crossover\\\bottomrule
+& Odd-channel mixing coin \(C_G(\theta)\), exact diagonal-gauge leakage \(\tfrac12\sin^2\theta\), why breaking only one conserved charge leaves the walk single-channel, wall-node mismatch, breakup of \(4\)-site trapped states, schematic avoided-crossing dynamics, and the finite-size crossover\\\bottomrule
 \end{tabularx}
 \end{center}
 
@@ -129,6 +130,25 @@ direction with amplitude \(+1\). Moderate coprime rectangles (such as
 \(9\times7\) and \(19\times13\)) are used where individual modes and envelopes
 are visualized, alongside commensurate controls (\(20\times15\)) and larger
 statistical sweeps (\(31\times23\)).
+
+\textbf{Conceptual bridge for quantum-chaos and quantum-billiard readers.}
+Discrete-time quantum walks combine billiard reflection geometry with discrete
+lattice Floquet physics. Every concept is defined from scratch when it first
+appears; the table below summarizes how lattice-walk terms translate directly
+into standard quantum-billiard and spectral language:
+
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}lYY@{}}\toprule
+Concept in these notes & Quantum-billiard / spectral meaning & Exact role in the rectangular walk\\\midrule
+Floquet eigenphase \(\varphi\) (\(\varepsilon=-\varphi\)) & Stroboscopic counterpart of Helmholtz eigenenergy \(E_n\) (\(U\ket\psi=e^{i\varphi}\ket\psi\)) & Defined modulo \(2\pi\); unfolded spacing ratios \(\langle r\rangle\) test Berry--Tabor (\(\simeq0.386\)) vs.\ COE (\(\simeq0.531\))\\
+Wall-even (\(\ket{h_+},\ket{v_+}\)) and wall-odd (\(\ket{h_-},\ket{v_-}\)) channels & Internal parity eigenstates (\(\pm1\)) under specular wall reversal \(R\leftrightarrow L,\ U\leftrightarrow D\) & Even channels carry cosine standing waves \(f_m\); odd channels carry sine waves \(g_m\) vanishing at mirror walls\\
+Billiard unfolding (\(\mathcal V\)) & Standard mirror unfolding of a rectangular billiard onto a \(2N_x\times2N_y\) periodic torus & Exact unitary embedding whenever the coin commutes with both wall reflections (\([C,\sigma_x]=[C,\sigma_y]=0\))\\
+Propagating (dispersive) vs.\ flat quasi-energy bands & Eigenphases \(\varphi(k_m,q_n)\) with nonzero group velocity \(\nabla_{\mathbf k}\varphi\neq\mathbf 0\) vs.\ \(k\)-independent degenerate levels & Grover sectors split into propagating waves \(\cos\varphi=-\tfrac12(c_x+c_y)\) and \(O(N)\)-fold degenerate levels \(\lambda=\pm1\)\\
+Compact \(4\)-site trapped states (``plaquette caging'') & Finite-support eigenstates formed by superposing degenerate \(\lambda=\pm1\) standing waves & Destructive coin interference confines probability strictly to a \(2\times2\) unit square (``plaquette'') of \(4\) sites\\
+Dispersion saddle point (Van Hove peak) & Stationary point \(\nabla_{\mathbf k}\varphi=\mathbf 0\) of \(\varphi(k,q)\) where one curvature is \(+\) and one is \(-\) & Produces a logarithmic pile-up in the level density and the \(N\,\mathrm{IPR}\to9/4\) pure-cosine standing-wave cusp\\
+Local phase-gauge congruence (\(D_{a,b}C_0D_{a,b}\)) & Site- and direction-diagonal unitary basis change \(W_{2a,2b}\) (zero-flux lattice Peierls phase) & Preserves all Floquet eigenvalues and spatial densities \(P(x,y)\) while dressing \((\mathcal I_x,\mathcal I_y)\) by link phases\\\bottomrule
+\end{tabularx}
+\end{center}
 
 \begingroup
 \setlength{\parskip}{0pt}
@@ -149,38 +169,41 @@ statistical sweeps (\(31\times23\)).
 \section{Scope and physical motivation}
 
 In classical mechanics, a point particle bouncing elastically inside a
-two-dimensional \(N_x\times N_y\) rectangle is the canonical example of an
-integrable billiard. Straight-line motion in the interior and specular
-reflections at the flat, orthogonal walls preserve the magnitudes of both
-momentum components, \(|p_x|\) and \(|p_y|\), confining every trajectory to an
-invariant two-dimensional torus in phase space regardless of the aspect ratio
-of the box.
+two-dimensional \(N_x\times N_y\) rectangle is the textbook example of an
+integrable billiard \cite{berrytabor,richensberry,stockmann}: straight-line
+motion in the interior and specular reflections at the flat, orthogonal walls
+preserve the magnitudes of both momentum components, \(|p_x|\) and \(|p_y|\),
+confining every trajectory to an invariant two-dimensional torus in phase space
+for any aspect ratio of the box. In the corresponding continuum Helmholtz
+billiard \(-\nabla^2\psi=E\psi\), separability into product sine waves yields
+uncorrelated Poisson level spacings \cite{berrytabor}.
 
-Translating this billiard into a discrete-time quantum walk (DTQW) introduces
-two genuinely new physical ingredients. First, space and time are discrete, so
-evolution is governed directly by a one-step unitary Floquet operator \(U\)
-rather than by a continuum Helmholtz operator \(-\nabla^2\). Second, the walker
-carries a four-dimensional internal ``coin'' state labeling the lattice
-directions \((R,L,U,D)\). At every integer step and at every lattice
-site---even deep inside the bulk, far from any wall---the coin mixes the four
-directions before the shift moves the walker. For the Grover diffusion coin
-\(G\), every incoming direction splits with equal probability \(1/4\) into all
-four outgoing directions. Naive ray intuition suggests that four-way bulk
-diffraction repeated at every site, combined with hard-wall reflections, ought
-to scramble trajectories immediately. Yet the rectangular Grover walk is
-\emph{completely integrable} in an exact operator-algebraic and analytical
-sense, while a single continuous phase-preserving rotation of the Grover coin
-destroys that integrability and drives the Floquet spectrum into random-matrix
-universality.
+Translating this billiard into a discrete-time quantum walk (DTQW)
+\cite{aharonov,kempe} introduces two genuinely new quantum-mechanical
+ingredients. First, space and time are discrete, so evolution is governed
+directly by a one-step unitary Floquet operator \(U\) rather than by a continuum
+Laplacian \(-\nabla^2\) \cite{haake}. Second, the walker carries a
+four-dimensional internal ``coin'' Hilbert space labeling the lattice directions
+\((R,L,U,D)\). At every integer step and at every lattice site---even deep
+inside the bulk, far from any wall---the coin superposes the four directions
+before the shift moves the walker. For the Grover diffusion coin \(G\), every
+incoming direction splits with equal probability \(1/4\) into all four outgoing
+directions. Naive ray intuition suggests that four-way bulk scattering repeated
+at every site, combined with hard-wall reflections, ought to scramble
+trajectories immediately. Yet the rectangular Grover walk is \emph{completely
+integrable} by local conserved charges, while a single continuous
+phase-preserving rotation of the Grover coin destroys those charges and drives
+the Floquet spectrum into Bohigas--Giannoni--Schmit random-matrix universality
+\cite{bgs,haake}.
 
 Before proving exact integrability of \(U_G\) in Chapter~\ref{ch:integrability},
-classifying the broader mirror-symmetric and Peierls-twisted integrable coin
-families in Chapter~\ref{ch:family}, and exploring integrability breaking in
-Chapter~\ref{ch:breaking}, this chapter establishes all required mathematical
-definitions, notation, boundary rules, symmetry classifications, spectral
-diagnostics, and geometric standing-wave tools. A single principle organizes the
-setup: \emph{separate what is fixed by the lattice domain and the reflecting
-shift from what depends on the coin.}
+classifying the broader reflection-symmetric and phase-gauge-equivalent
+integrable coin families in Chapter~\ref{ch:family}, and exploring integrability
+breaking in Chapter~\ref{ch:breaking}, this chapter establishes all required
+mathematical definitions, notation, boundary rules, symmetry classifications,
+spectral diagnostics, and geometric standing-wave tools. A single principle
+organizes the setup: \emph{separate what is fixed by the lattice domain and the
+reflecting shift from what depends on the coin.}
 
 
 \section{Hilbert space, onsite coin, shift, and the Floquet step}
@@ -614,19 +637,21 @@ ratio \cite{atas} is
 \langle r\rangle=\frac1{M-2}\sum_{j=1}^{M-2}\widetilde r_j,
 \label{eq:rdef}
 \end{equation}
-with large-size benchmarks
+with large-size random-matrix and integrable benchmarks
+\cite{berrytabor,bgs,haake,atas}
 \begin{equation}
 \boxed{
 \langle r\rangle_{\mathrm{Poisson}}=2\ln2-1\simeq0.3863,\quad
 \langle r\rangle_{\mathrm{COE/GOE}\,(\beta=1)}\simeq0.5307,\quad
-\langle r\rangle_{\mathrm{CUE/GUE}\,(\beta=2)}\simeq0.5996.
+\langle r\rangle_{\mathrm{CUE/GUE}\,(\beta=2)}\simeq0.5996,
 }
 \label{eq:rbenchmarks}
 \end{equation}
-For each normalized Floquet eigenstate \(\ket{\phi_j}\), we also measure
-real-space localization via its site probability
-\(P_j(x,y)=\sum_d|\langle x,y,d|\phi_j\rangle|^2\) and \textbf{spatial inverse
-participation ratio (IPR)}:
+where \(\langle r\rangle\) requires no spectral unfolding because local density
+factors cancel in the ratio of consecutive spacings. For each normalized Floquet
+eigenstate \(\ket{\phi_j}\), we also measure real-space localization via its
+site probability \(P_j(x,y)=\sum_d|\langle x,y,d|\phi_j\rangle|^2\) and
+\textbf{spatial inverse participation ratio (IPR)} \cite{haake,stockmann}:
 \begin{equation}
 \mathrm{IPR}(\ket{\phi_j})=\sum_{(x,y)\in\Omega}P_j(x,y)^2\in\Big[\frac1N,\,1\Big],
 \qquad
@@ -877,7 +902,8 @@ changes the channel without altering the spatial envelope, \(\widetilde C_{ij}\)
 keeps \(\mathcal K_{mn}\) invariant iff channels \(i\) and \(j\) carry the same
 envelope (the 6 allowed cells of Fig.~\ref{fig:wallmask}(c)). Averaging the
 one-step escape probability from \(\mathscr P_{\sw}\) uniformly over \(\HH\)
-gives the exact identity
+via the algebraic commutator norm \cite{cgp,alggeom,gaac} gives the exact
+identity
 \begin{equation}
 \boxed{
 \begin{aligned}
@@ -894,16 +920,20 @@ Thus \(\mathcal L_{\sw}(U_C)=0\) is necessary and sufficient for \([U_C,P_a]=0\)
 for all \(P_a\in\mathscr P_{\sw}\), i.e.\ iff
 \(\widetilde C=C_+\oplus e^{i\alpha}\oplus e^{i\beta}\) with \(C_+\in U(2)\)
 (\(\iff[C,\sigma_x]=[C,\sigma_y]=0\)). Every homogeneous coin commuting with
-both local mirrors is therefore solvable in blocks of size \(\le4\), with
-Grover as one instance.
+both local wall reflections is therefore solvable in blocks of size \(\le4\),
+with Grover as one instance.
 
-\textbf{Two-phase gauge equivalence.} For any real phases \((\alpha,\beta)\),
-define
+\textbf{Two-phase local gauge equivalence.} A coin can exhibit nonzero raw
+leakage \(\mathcal L_{\sw}(U_C)>0\) simply because its standing waves carry
+uniform phase gradients along \(x\) and \(y\). For any real phases
+\((\alpha,\beta)\), define the site- and direction-diagonal unitary basis change
+(a pure-gauge lattice phase transformation carrying zero loop flux
+\cite{peierls})
 \begin{align}
 D_{\alpha\beta}&=\diag(e^{-i\alpha/2},e^{i\alpha/2},e^{-i\beta/2},e^{i\beta/2}),\\
 W_{\alpha\beta}\ket{x,y,d}&=e^{i(\alpha x+\beta y)}(D_{\alpha\beta})_{dd}\ket{x,y,d},
 \end{align}
-which yields the exact similarity
+which yields the exact similarity on the finite rectangle
 \begin{equation}
 \boxed{
 W_{\alpha\beta}\,U_C\,W_{\alpha\beta}^\dagger
@@ -916,8 +946,8 @@ W_{\alpha\beta}\,U_C\,W_{\alpha\beta}^\dagger
 where \(D=\bar D_{\alpha\beta}\) corresponds to \(a=\alpha/2,\ b=\beta/2\) (for
 coins with connected support this equals the minimum over all four-parameter
 diagonal gauges, whereas non-diagonal similarities are not covered), so
-\(\mathcal L^*_{\sw}(C)\) measures escape from the diagonal-gauge orbit of
-\(\mathscr P_{\sw}\).
+\(\mathcal L^*_{\sw}(C)\) measures genuine escape from the diagonal phase-gauge
+orbit of \(\mathscr P_{\sw}\).
 
 \subsection{Local splitting and direction-pair diagnostics}
 \label{sec:localmixing}
@@ -1175,8 +1205,8 @@ spatial eigenstate IPR.
 
 \section{The apparent paradox and overview of Chapter 2}
 
-Why does four-way Huygens diffraction at every bulk lattice site combined with
-hard-wall reflections never scramble wavelengths or trigger wave chaos in the
+Why does four-way ray splitting at every bulk lattice site combined with
+hard-wall reflections never scramble wavelengths or trigger quantum chaos in the
 rectangular Grover walk \(U_G=S(\Id_{\mathrm{pos}}\otimes G)\)? And why do its
 Floquet eigenstates arrange into such a distinctive tent-and-cusp spatial IPR
 profile?
@@ -1184,35 +1214,39 @@ profile?
 This chapter develops the complete analytical and physical solution of \(U_G\)
 in seven stages:
 \begin{enumerate}
-\item \textbf{Multipole selection and mirror invariance (Section~\ref{sec:multipole}):}
-\(G\) scatters exclusively through the isotropic scalar monopole \(\ket s\)
-without rotating horizontal and vertical dipole currents
-(\(\ket{h_-}\nleftrightarrow\ket{v_-}\)), preserving both wall-mirror operators
-\(\sigma_x\) and \(\sigma_y\).
-\item \textbf{Kelvin's method of images (Section~\ref{sec:images}):} Mirror
+\item \textbf{Reflection-parity structure of \(G\) (Section~\ref{sec:multipole}):}
+\(G\) acts purely within the wall-even subspace \(\spanof\{\ket{h_+},\ket{v_+}\}\)
+while multiplying both wall-odd channels \((\ket{h_-},\ket{v_-})\) by \(-1\)
+without mixing them (\(\ket{h_-}\nleftrightarrow\ket{v_-}\)), thereby commuting
+with both wall-reflection operators \(\sigma_x\) and \(\sigma_y\).
+\item \textbf{Rectangular billiard unfolding (Section~\ref{sec:images}):} Wall-reflection
 symmetry unfolds the bounded \(N_x\times N_y\) rectangle isometrically onto the
-mirror-even sector of a wall-free \(2N_x\times2N_y\) periodic torus.
+reflection-even sector of a wall-free \(2N_x\times2N_y\) periodic torus
+\cite{richensberry,stockmann}.
 \item \textbf{Local commuting charges (Section~\ref{sec:localintegrals}):}
-Folding the torus quasi-momenta yields two explicit nearest-neighbor Hermitian
-integrals of motion \(\mathcal I_x\) and \(\mathcal I_y\). Their joint
-eigenvalues label the \(N_xN_y+N_x+N_y\) standing-wave sectors one-to-one;
-together with \(U_G\) they generate a maximal abelian algebra of dimension
-\(D=4N_xN_y\).
-\item \textbf{Global dispersive recurrence and exact spectrum
+Projecting the torus quasi-momenta back onto \(\Omega\) yields two explicit
+nearest-neighbor Hermitian integrals of motion \(\mathcal I_x\) and
+\(\mathcal I_y\). Their joint eigenvalues label the \(N_xN_y+N_x+N_y\)
+standing-wave sectors one-to-one; together with \(U_G\) they generate a maximal
+abelian algebra of dimension \(D=4N_xN_y\).
+\item \textbf{Propagating versus macroscopically degenerate bands
 (Section~\ref{sec:acousticsplaquettes}):} \(U_G\) obeys a fourth-order operator
-identity splitting \(\HH\) into a separable second-order dispersive recurrence
-(\(2N-2\) dispersive states) and \(2N+2\) flat-band states at \(\lambda=\pm1\).
-\item \textbf{Real-space plaquette caging (Section~\ref{sec:caging}):}
-Two-ray destructive interference traps all but one (\(\ket u\otimes\ket d\),
-which is extended) of the \(2N+2\) flat-band states inside compact \(2\times2\)
-plaquettes, two-site wall traps, and single-site corner traps.
+identity splitting \(\HH\) into \(2N-2\) propagating standing-wave states
+governed by a separable two-step recurrence and \(2N+2\) macroscopically
+degenerate (``flat-band'') states pinned at \(\lambda=\pm1\)
+\cite{inui,kitagawa,leykam}.
+\item \textbf{Compact four-site trapped eigenstates (Section~\ref{sec:caging}):}
+Destructive two-ray interference traps all but one (\(\ket u\otimes\ket d\),
+which is extended) of the \(2N+2\) degenerate \(\lambda=\pm1\) states on
+elementary \(2\times2\) unit squares (``plaquettes''), two-site wall pairs, and
+single-site corners \cite{inui,vidal,leykam}.
 \item \textbf{Exact analytical anatomy of the eigenstate IPR, commensurability
 effects, and real-space morphologies (Section~\ref{sec:ipranatomy}):}
-Closed-form summation explains the \(5/(4N)\) node-filled floor, the
-\(\varphi=\pm\pi/2\) saddle-point cusp supremum \(9/(4N)\), the \(m=0\),
-quarter-wavelength (\(m=N_x/2\)), and uniform (\(N\,\mathrm{IPR}=1\)) families,
-the role of side commensurability and arithmetic, and the real-space
-localization morphologies across flat and dispersive bands.
+Closed-form summation explains why complementary \(\cos^2/\sin^2\) channel
+overlap sets the \(5/4\) bulk floor, why dispersion saddle points \cite{vanhove}
+create the \(\varphi=\pm\pi/2\) cusp supremum \(9/4\), how axial,
+quarter-wavelength (\(m=N_x/2\)), and uniform (\(N\,\mathrm{IPR}=1\)) families
+arise, and how side commensurability shapes spectral degeneracies.
 \item \textbf{Entanglement entropy of the Floquet eigenstates
 (Section~\ref{sec:entanglement}):} Exact Schmidt decomposition yields closed-form
 coin--position and inter-axis entanglement entropies versus \(\varphi\),
@@ -1221,51 +1255,52 @@ for interior modes and a charge-imposed rank-2 inter-axis bound.
 \end{enumerate}
 
 
-\section{Multipole anatomy and group-theoretic origin of the 16-cell rule}
+\section{Reflection-parity decomposition of \texorpdfstring{\(G\)}{G} and origin of the 16-cell rule}
 \label{sec:multipole}
 
-\subsection{Monopole pressure, quadrupole anisotropy, and dipole currents}
+\subsection{Wall-even states (\texorpdfstring{\(\ket s,\ket d\)}{|s>,|d>}) and wall-odd channels (\texorpdfstring{\(\ket{h_-},\ket{v_-}\)}{|h->,|v->})}
 
-Organize the four internal states at any site into point-group multipoles of
-the square lattice (under \(C_{4v}\), \(\ket s\) carries \(A_1\), \(\ket d\)
-carries \(B_1\), and \(\{\ket{h_-},\ket{v_-}\}\) together form the
-two-dimensional \(E\) irrep):
+At any single site, diagonalizing the wall-exchange parities separates the four
+internal direction states into two wall-even states and two wall-odd
+(counter-propagating) states (carrying the \(A_1\), \(B_1\), and two-dimensional
+\(E\) representations of the square-lattice point group \(C_{4v}\)):
 \begin{align}
 \ket s&=\frac{\ket R+\ket L+\ket U+\ket D}{2}
 =\frac{\ket{h_+}+\ket{v_+}}{\sqrt2}
-&&\text{(scalar }s\text{-wave monopole: isotropic pressure)},\\
+&&\text{(uniform superposition; wall-even)},\\
 \ket d&=\frac{\ket R+\ket L-\ket U-\ket D}{2}
 =\frac{\ket{h_+}-\ket{v_+}}{\sqrt2}
-&&\text{(quadrupole }d_{x^2-y^2}\text{-wave: axis anisotropy)},\\
+&&\text{(axis-contrast state; wall-even)},\\
 \ket{h_-}&=\frac{\ket R-\ket L}{\sqrt2}
-&&\text{(horizontal }p_x\text{-dipole: net }x\text{-current)},\\
+&&\text{(horizontal wall-odd channel)},\\
 \ket{v_-}&=\frac{\ket U-\ket D}{\sqrt2}
-&&\text{(vertical }p_y\text{-dipole: net }y\text{-current)}.
+&&\text{(vertical wall-odd channel)}.
 \end{align}
-In this orthonormal multipole basis, \(G=2\ket s\bra s-\Id_4\) is diagonal:
+In this orthonormal parity basis, \(G=2\ket s\bra s-\Id_4\) is manifestly
+diagonal:
 \begin{equation}
 \boxed{
 G=\ket s\bra s-\ket d\bra d-\ket{h_-}\bra{h_-}-\ket{v_-}\bra{v_-}.
 }
 \label{eq:Gmultipole}
 \end{equation}
-Equation~\eqref{eq:Gmultipole} reveals why maximal four-way splitting remains
-non-chaotic:
+Equation~\eqref{eq:Gmultipole} shows immediately why maximal four-way splitting
+remains non-chaotic:
 \begin{itemize}
 \item On the wall-even subspace \(\spanof\{\ket{h_+},\ket{v_+}\}
-=\spanof\{\ket s,\ket d\}\), \(G\) preserves the scalar monopole \(\ket s\)
-(\(+1\)) and flips the quadrupole \(\ket d\) (\(-1\)), exchanging
-\(\ket{h_+}\leftrightarrow\ket{v_+}\).
-\item On the wall-odd dipole subspace \(\spanof\{\ket{h_-},\ket{v_-}\}\), \(G\)
-acts as \(-\Id_2\): both currents reverse with phase \(-1\) and \emph{zero
-transverse rotation} between \(p_x\) and \(p_y\).
+=\spanof\{\ket s,\ket d\}\), \(G\) preserves the uniform superposition \(\ket s\)
+(\(+1\)) and flips the axis-contrast state \(\ket d\) (\(-1\)), thereby
+exchanging \(\ket{h_+}\leftrightarrow\ket{v_+}\).
+\item On the wall-odd subspace \(\spanof\{\ket{h_-},\ket{v_-}\}\), \(G\) acts as
+\(-\Id_2\): both odd channels reverse sign with \emph{zero cross-axis mixing}
+(\(\ket{h_-}\nleftrightarrow\ket{v_-}\)).
 \end{itemize}
 
-\subsection{Why mirror symmetry equals zero standing-wave leakage}
+\subsection{Why wall-reflection symmetry equals zero standing-wave leakage}
 
 In the coherent basis \((\ket{h_+},\ket{v_+},\ket{h_-},\ket{v_-})\), the local
-mirror reflections \(\sigma_x\) and \(\sigma_y\) of Eq.~\eqref{eq:sigmaxydef}
-are diagonal reflections (\(\sigma=\Id_4-2P\)) acting by channel parity:
+wall reflections \(\sigma_x\) and \(\sigma_y\) of Eq.~\eqref{eq:sigmaxydef}
+are diagonal involutions acting by channel parity:
 \begin{equation}
 \boxed{
 \sigma_x=\Id_4-2\ket{h_-}\bra{h_-},\qquad
@@ -1275,8 +1310,8 @@ are diagonal reflections (\(\sigma=\Id_4-2P\)) acting by channel parity:
 \end{equation}
 Under \(D_2=\{\Id_4,\sigma_x,\sigma_y,J\}\cong\mathbb Z_2\times\mathbb Z_2\),
 \(\mathbb C^4\) splits into \(2A_{++}\oplus A_{-+}\oplus A_{+-}\). By Schur's
-lemma, a unitary coin \(C\) commutes with both orthogonal wall mirrors iff it
-preserves these three isotypic blocks:
+lemma, a unitary coin \(C\) commutes with both orthogonal wall reflections iff it
+preserves these three parity blocks:
 \begin{equation}
 \boxed{
 [C,\sigma_x]=0\ \text{and}\ [C,\sigma_y]=0
@@ -1289,29 +1324,32 @@ preserves these three isotypic blocks:
 \end{equation}
 Every homogeneous coin commuting with \(\sigma_x\) and \(\sigma_y\) therefore
 gives a walk solvable in blocks of size \(\le4\) with the same local charges
-\(\mathcal I_x,\mathcal I_y\). Because \(\ket s\) is symmetric under all \(24\)
+\(\mathcal I_x,\mathcal I_y\). Because \(\ket s\) is invariant under all \(24\)
 direction permutations, \(G\) is a parameter-free member of this
-mirror-symmetric class.
+reflection-symmetric class.
 
 
-\section{Kelvin's method of images: exact unfolding onto a wall-free torus}
+\section{Rectangular billiard unfolding onto a periodic torus}
 \label{sec:images}
 
-Embed \(\Omega=\{1,\ldots,N_x\}\times\{1,\ldots,N_y\}\) into the doubled
-periodic torus \(\widetilde\Omega=\{1,\ldots,2N_x\}\times\{1,\ldots,2N_y\}\)
-with Hilbert space \(\HH_{\mathrm{torus}}=\mathbb C^{2N_x}\otimes\mathbb C^{2N_y}\otimes\mathbb C^4\)
+Just as a classical or Helmholtz trajectory in a hard-wall rectangle can be
+straightened by repeatedly reflecting the billiard table across its edges onto a
+periodic \(2N_x\times2N_y\) torus \cite{richensberry,stockmann,haake}, we embed
+\(\Omega=\{1,\ldots,N_x\}\times\{1,\ldots,N_y\}\) into the doubled periodic
+torus \(\widetilde\Omega=\{1,\ldots,2N_x\}\times\{1,\ldots,2N_y\}\) with Hilbert
+space \(\HH_{\mathrm{torus}}=\mathbb C^{2N_x}\otimes\mathbb C^{2N_y}\otimes\mathbb C^4\)
 and periodic shift \(S_{\mathrm{torus}}\ket{x,y,d}
 =\ket{(x+\delta_{d,x})\bmod2N_x,\,(y+\delta_{d,y})\bmod2N_y,\,d}\). Define two
-commuting wall-mirror involutions across the half-integer mirror planes
+commuting wall-reflection involutions across the half-integer boundary planes
 \(x\in\{\tfrac12,N_x+\tfrac12\}\) and \(y\in\{\tfrac12,N_y+\tfrac12\}\):
 \begin{align}
 M_x\ket{x,y,d}&=\ket{2N_x+1-x,\,y,\,\sigma_x(d)},\\
 M_y\ket{x,y,d}&=\ket{x,\,2N_y+1-y,\,\sigma_y(d)}.
 \end{align}
 Unlike the midline reflections \(\mathcal P_x,\mathcal P_y\), \(M_x\) and
-\(M_y\) reflect \(\Omega\) across its walls into the three image chambers of
+\(M_y\) reflect \(\Omega\) across its walls into the three image copies of
 \(\widetilde\Omega\) with no fixed points (Fig.~\ref{fig:groverunfolding}(a)).
-The \textbf{method-of-images lift} \(\mathcal V:\HH\to\HH_{\mathrm{torus}}\),
+The \textbf{billiard-unfolding isometry} \(\mathcal V:\HH\to\HH_{\mathrm{torus}}\),
 \begin{equation}
 \boxed{
 \mathcal V\ket{x,y,d}=\frac12(\Id+M_x)(\Id+M_y)\ket{x,y,d},\qquad
@@ -1319,12 +1357,12 @@ The \textbf{method-of-images lift} \(\mathcal V:\HH\to\HH_{\mathrm{torus}}\),
 }
 \label{eq:isometryV}
 \end{equation}
-is an exact unitary isometry onto the mirror-even torus subspace
+maps \(\HH\) unitarily onto the reflection-even torus subspace
 \(\HH_{\mathrm{even}}=\{M_x=M_y=+1\}\).
 
 At every wall and corner, an outgoing physical ket such as \(\ket{N_x,y,R}\)
-and its mirror partner \(M_x\ket{N_x,y,R}=\ket{N_x+1,y,L}\) cross the mirror
-simultaneously under \(S_{\mathrm{torus}}\), yielding
+and its reflected partner \(M_x\ket{N_x,y,R}=\ket{N_x+1,y,L}\) cross the boundary
+plane simultaneously under \(S_{\mathrm{torus}}\), yielding
 \(S_{\mathrm{torus}}\mathcal V=\mathcal V S\). Since \(G\) is homogeneous and
 commutes with \(\sigma_x,\sigma_y\), \(\CC_{G,\mathrm{torus}}\) commutes with
 \(M_x,M_y\), establishing the exact unfolding theorem:
@@ -1335,19 +1373,19 @@ U_G=\mathcal V^\dagger U_{G,\mathrm{torus}}\,\mathcal V.
 }
 \label{eq:unfolding}
 \end{equation}
-Every wall bounce on \(\Omega\) is the diffraction-free ballistic passage of a
-mirror image on the translationally invariant \(2N_x\times2N_y\) torus (so four
-planar bulk waves close around the corners with unit reflection-phase ratio
+Every wall bounce on \(\Omega\) becomes the boundary-free passage of a reflected
+copy on the translationally invariant \(2N_x\times2N_y\) torus (so four bulk
+plane waves close around the corners with unit reflection-phase ratio
 \(K_{\mathrm{corner}}=[r_x(q)r_y(k')]/[r_y(k)r_x(q')]=+1\)).
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[>=Stealth, font=\small]
-% Panel (a): Method of images unfolding
+% Panel (a): Billiard unfolding
 \begin{scope}[shift={(0,0)}]
 \draw[ink!70, rounded corners=3pt, fill=soft!35] (-0.45,-0.80) rectangle (6.85,4.95);
 \node[font=\bfseries\scriptsize,ink] at (3.20,4.55)
-  {(a) Kelvin unfolding onto the \(2N_x\times2N_y\) torus};
+  {(a) Billiard unfolding onto the \(2N_x\times2N_y\) torus};
 \fill[white] (0.2,0.15) rectangle (5.4,4.05);
 \fill[soft] (0.2,0.15) rectangle (2.8,2.10);
 \draw[thick,ink] (0.2,0.15) rectangle (5.4,4.05);
@@ -1371,11 +1409,11 @@ planar bulk waves close around the corners with unit reflection-phase ratio
 \node[accent!90!black,font=\tiny,right] at (5.56,2.10) {\(y{=}N_y{+}\tfrac12\)};
 \end{scope}
 
-% Panel (b): Plaquette, wall half-plaquette, and corner trap
+% Panel (b): Plaquette, wall trap, and corner trap
 \begin{scope}[shift={(7.75,0)}]
 \draw[ink!70, rounded corners=3pt, fill=soft!35] (-0.45,-0.80) rectangle (6.25,4.95);
 \node[font=\bfseries\scriptsize,ink] at (2.90,4.55)
-  {(b) Flat-band cages (\(\lambda=\pm1\))};
+  {(b) Compact trapped states (\(\lambda=\pm1\))};
 \fill[white] (0.3,0.15) rectangle (5.5,4.05);
 \draw[thick,ink] (0.3,0.15) rectangle (5.5,4.05);
 \foreach \ix in {0.95,2.25,3.55,4.85}{
@@ -1408,12 +1446,13 @@ planar bulk waves close around the corners with unit reflection-phase ratio
 \node[red!70!black,font=\tiny] at (1.60,0.38) {corner trap (\(+1\))};
 \end{scope}
 \end{tikzpicture}
-\caption{(a) Kelvin's method of images unfolds the reflecting \(N_x\times N_y\)
+\caption{(a) Standard billiard reflection unfolding embeds the \(N_x\times N_y\)
 rectangle \(\Omega\) onto a \(2N_x\times2N_y\) periodic torus across half-site
-mirrors when \([C,\sigma_x]=[C,\sigma_y]=0\).
-(b) Real-space flat-band eigenstates of \(U_G\) (Section~\ref{sec:caging}):
-bulk \(2\times2\) plaquettes \(\ket{\Phi^\pm_{x,y}}\), two-site wall
-half-plaquettes, and single-site corner traps.}
+boundary planes whenever \([C,\sigma_x]=[C,\sigma_y]=0\) \cite{richensberry}.
+(b) Compactly localized \(\lambda=\pm1\) eigenstates of \(U_G\)
+(Section~\ref{sec:caging}): four-site unit-square (``plaquette'') traps
+\(\ket{\Phi^\pm_{x,y}}\), two-site wall traps, and single-site corner traps
+\cite{inui,leykam}.}
 \label{fig:groverunfolding}
 \end{figure}
 
@@ -1483,7 +1522,7 @@ possesses a nondegenerate joint eigenbasis across \(\HH\) and generates a
 \end{enumerate}
 
 
-\section{Exact block solution and the global lattice acoustic wave equation}
+\section{Exact block solution: propagating versus flat quasi-energy bands}
 \label{sec:acousticsplaquettes}
 
 For \(1\le m<N_x\) and \(1\le n<N_y\), write \(k_m=\pi m/N_x\),
@@ -1506,11 +1545,23 @@ with
 \begin{equation}
 \boxed{
 \cos\varphi_{mn}=-\frac12(c_x+c_y)
-=-\frac12\left(\cos\frac{\pi m}{N_x}+\cos\frac{\pi n}{N_y}\right),
+=-\frac12\left(\cos\frac{\pi m}{N_x}+\cos\frac{\pi n}{N_y}\right).
 }
 \label{eq:groverspectrum}
 \end{equation}
-and exact orthonormal eigenstates
+Equations~\eqref{eq:Umnblock}--\eqref{eq:groverspectrum} introduce a central
+dichotomy of lattice Floquet physics \cite{inui,kitagawa,leykam}. Eigenvalues
+\(e^{\pm i\varphi_{mn}}\) whose quasi-energy \(\varepsilon=\mp\varphi_{mn}\)
+varies with the standing-wave wavenumbers \((k_m,q_n)\) form \textbf{propagating
+(dispersive) quasi-energy bands}: their group velocity
+\(\nabla_{\mathbf k}\varepsilon\neq\mathbf 0\) is generically nonzero, so
+superpositions of nearby \((m,n)\) modes propagate across the billiard. By
+contrast, the roots \(\lambda=\pm1\) (\(\varphi=0,\pi\)) are completely
+independent of \((m,n)\), forming \textbf{macroscopically degenerate (``flat'')
+quasi-energy bands} with identically zero group velocity
+(\(\nabla_{\mathbf k}\varepsilon=\mathbf 0\)).
+
+The four exact orthonormal eigenstates of \(U_{mn}\) in each interior block are
 \begin{align}
 \ket{\psi_{mn}^{\pm}}&=\frac1{2\sin\varphi_{mn}}
 \Big[(e^{\pm i\varphi_{mn}}+c_y)\ket{a_{mn}}
@@ -1529,12 +1580,13 @@ Eqs.~\eqref{eq:psidisp}--\eqref{eq:psiflatp} and dropping the absent
 (\(m=0,n>0\) or \(m>0,n=0\)); \(\mathcal K_{00}\) has eigenvalues \(\pm1\); and
 all \(N_x+N_y\) terminal singletons have eigenvalue \(+1\). In
 \(\ket{\psi_{mn}^{(\pm1)}}\) the wall-even part lies purely along
-\(\ket{a_{mn}}+\ket{b_{mn}}\propto\ket s\). The acoustic branches carry the
-quadrupole with weight exactly one half for every mode,
-\(|\langle f_m^xf_n^y;d|\psi^\pm_{mn}\rangle|^2=\tfrac12\) (since
-\(2e^{\pm i\varphi}+c_x+c_y=\pm2i\sin\varphi\)), and the monopole with weight
-\((c_y-c_x)^2/(8\sin^2\varphi)\), which vanishes iff \(c_x=c_y\). Across \(\HH\),
-there are \(2N-2\) dispersive states and \(2N+2\) flat-band states:
+\(\ket{a_{mn}}+\ket{b_{mn}}\propto\ket s\). Conversely, the propagating branches
+carry the axis-contrast state \(\ket d\) with weight exactly one half for every
+mode, \(|\langle f_m^xf_n^y;d|\psi^\pm_{mn}\rangle|^2=\tfrac12\) (since
+\(2e^{\pm i\varphi}+c_x+c_y=\pm2i\sin\varphi\)), and the uniform state \(\ket s\)
+with weight \((c_y-c_x)^2/(8\sin^2\varphi)\), which vanishes iff \(c_x=c_y\).
+Across \(\HH\), there are \(2N-2\) dispersive states and \(2N+2\) degenerate
+flat-band states \cite{inui}:
 \begin{equation}
 \boxed{
 n(+1)=N+N_x+N_y,\qquad n(-1)=N-N_x-N_y+2.
@@ -1546,7 +1598,7 @@ Simultaneous diagonalizability of \(\mathcal I_x,\mathcal I_y,U_G\) lifts
 Eq.~\eqref{eq:Umnblock} to an exact global fourth-order polynomial identity on
 \(\HH\), and on the \((2N-2)\)-dimensional dispersive subspace
 \(\HH_{\mathrm{disp}}\) only (with integer time step \(t\)) to a separable
-second-order recurrence \cite{spectralmapping,konno}:
+second-order wave recurrence \cite{spectralmapping,konno}:
 \begin{align}
 (U_G^2-\Id)\Big[U_G^2+(\mathcal I_x+\mathcal I_y)\,U_G+\Id\Big]&=0,
 \label{eq:globalcayley}\\
@@ -1555,24 +1607,32 @@ second-order recurrence \cite{spectralmapping,konno}:
 \qquad(\ket{\psi_t}\in\HH_{\mathrm{disp}}),
 \label{eq:acousticwave}
 \end{align}
-which becomes a leapfrog wave equation (\(c^2=1/2\)) after staggering
-\(\ket{\chi_t}=(-1)^t\ket{\psi_t}\) near \(\varphi=\pi\), where
-\(\cos\varphi\approx-1+(k_m^2+q_n^2)/4\).
+which reduces in the long-wavelength limit near \(\varphi=\pi\)
+(\(\cos\varphi\approx-1+(k_m^2+q_n^2)/4\), after staggering
+\(\ket{\chi_t}=(-1)^t\ket{\psi_t}\)) to a discrete two-dimensional wave equation
+with effective speed squared \(1/2\).
 
 
-\section{Real-space plaquette caging of the flat bands}
+\section{Compact four-site trapped eigenstates of the degenerate bands}
 \label{sec:caging}
 
-The \(2N+2\) frozen states at \(\lambda=\pm1\) arise in real space from
-Grover's exact two-ray cancellation identity: for any distinct pair
+Because the \(\lambda=\pm1\) eigenspaces have macroscopic dimensions
+\(n(\pm1)\sim N\), any linear combination of the standing-wave states
+\(\ket{\psi_{mn}^{(\pm1)}}\) remains an exact Floquet eigenstate. In lattice
+quantum mechanics, such macroscopic degeneracy makes it possible to construct
+\textbf{compactly localized states} (often called \emph{Grover trapping} or
+\emph{plaquette caging} \cite{inui,vidal,leykam}) whose wavefunction vanishes
+identically outside a few adjacent sites. Here they arise directly from Grover's
+exact two-ray cancellation identity: for any distinct direction pair
 \(\{d_1,d_2\}\) and its complement \(\{d_3,d_4\}\),
 \begin{equation}
 \boxed{G\big(\ket{d_1}+\ket{d_2}\big)=\ket{d_3}+\ket{d_4}.}
 \label{eq:tworay}
 \end{equation}
-Placing outward pairs on the four vertices of any \(2\times2\) plaquette
-\(\square_{x,y}=\{x,x+1\}\times\{y,y+1\}\) (Fig.~\ref{fig:groverunfolding}(b))
-defines compact eigenstates
+On any elementary \(2\times2\) unit square of four adjacent lattice sites---a
+\textbf{plaquette} \(\square_{x,y}=\{x,x+1\}\times\{y,y+1\}\)
+(Fig.~\ref{fig:groverunfolding}(b))---placing outward-pointing pairs on the four
+vertices defines four-site trapped eigenstates
 \begin{align*}
 \ket{\Phi^\pm_{x,y}}=\frac1{2\sqrt2}\Big[
 &\big(\ket{x,y,L}+\ket{x,y,D}\big)
@@ -1580,44 +1640,47 @@ defines compact eigenstates
 &\pm\big(\ket{x+1,y,R}+\ket{x+1,y,D}\big)
 +\big(\ket{x+1,y+1,R}+\ket{x+1,y+1,U}\big)\Big]
 \end{align*}
-obeying \(U_G\ket{\Phi^\pm_{x,y}}=\pm\ket{\Phi^\pm_{x,y}}\): \(G\) cancels all
-outward escape rays and turns them inward along \(\square_{x,y}\), after which
-\(S\) restores the vertex pairs around the perimeter. The \((N_x-1)(N_y-1)\)
-plaquette cages \(\ket{\Phi^+_{x,y}}\), the \(2(N_x-1)+2(N_y-1)\) mirror-folded
-wall half-plaquettes and the \(4\) corner traps
+obeying \(U_G\ket{\Phi^\pm_{x,y}}=\pm\ket{\Phi^\pm_{x,y}}\): at each step, \(G\)
+cancels all outward escape amplitudes by destructive interference and redirects
+them inward along \(\square_{x,y}\), after which \(S\) exchanges adjacent vertex
+pairs around the square. The \((N_x-1)(N_y-1)\) four-site plaquette traps
+\(\ket{\Phi^+_{x,y}}\), the \(2(N_x-1)+2(N_y-1)\) boundary-reflected two-site
+wall traps, and the \(4\) single-site corner traps
 \(\ket{\Phi^{\mathrm{corner}}_{1,1}}=(\ket{1,1,R}+\ket{1,1,U})/\sqrt2\)
 (\(N+N_x+N_y+1\) vectors, all with \(\lambda=+1\)) span the \(\lambda=+1\)
 eigenspace subject to exactly one linear relation: their checkerboard-signed
-sum vanishes. The \((N_x-1)(N_y-1)\) cages \(\ket{\Phi^-_{x,y}}\) (vertex signs
-\(+,-,-,+\)) together with the extended uniform quadrupole \(\ket u\otimes\ket d\)
-span the \(\lambda=-1\) eigenspace. All flat-band states except
-\(\ket u\otimes\ket d\) are therefore compact.
+sum vanishes. Likewise, the \((N_x-1)(N_y-1)\) odd four-site traps
+\(\ket{\Phi^-_{x,y}}\) (vertex signs \(+,-,-,+\)) together with the single
+extended uniform state \(\ket u\otimes\ket d\) span the \(\lambda=-1\)
+eigenspace. Every \(\lambda=\pm1\) basis state except \(\ket u\otimes\ket d\) is
+therefore strictly confined to \(1\), \(2\), or \(4\) sites.
 
 
 \section{Exact analytical anatomy of the eigenstate IPR and commensurability of the sides}
 \label{sec:ipranatomy}
 
 Numerical plots of the integrable Grover walk's spatial IPR versus eigenphase
-\(\varphi\) exhibit a striking, non-trivial geometry (Figs.~\ref{fig:ipr_anatomy}
-and \ref{fig:groversectors}(a)): a sharp tent-like arch peaking toward
+\(\varphi\) exhibit a striking geometry (Figs.~\ref{fig:ipr_anatomy} and
+\ref{fig:groversectors}(a)): a sharp tent-like arch peaking toward
 \(\varphi=\pm\pi/2\), a flat horizontal floor across the entire Brillouin zone,
 thin sub-bulk curves and uniform points underneath that floor, and vertical
-spikes at \(\varphi=0,\pm\pi\). Using the closed-form eigenstates
+degenerate spikes at \(\varphi=0,\pm\pi\). Using the closed-form eigenstates
 \eqref{eq:psidisp}, we can derive every mode family analytically (generic
 interior, axial, quarter-wavelength, and even-side uniform modes) and see
 precisely what changing the rectangle sides \((N_x,N_y)\) does and does not alter.
 
-\subsection{Node filling between pressure cosines and dipole-current sines}
+\subsection{Complementary cosine and sine channel overlap}
 
-A single scalar 2D standing wave \(f_m^x(x)f_n^y(y)\) with
-\(m\notin\{0,N_x/2\}\) and \(n\notin\{0,N_y/2\}\) would have a constant
-participation ratio \(N\,\mathrm{IPR}=(\tfrac32)^2=2.25\) at every
-energy. By contrast, in the Grover dispersive eigenstate \(\ket{\psi_{mn}^\pm}\)
-of Eq.~\eqref{eq:psidisp}, the four coherent channels
-\(\{\ket{h_+},\ket{v_+},\ket{h_-},\ket{v_-}\}\) are orthonormal at every site
-\((x,y)\), so by Parseval's identity the total site probability
-\(P_{mn}(x,y)=\sum_d|\langle x,y,d|\psi_{mn}^\pm\rangle|^2\) is an incoherent
-sum of \emph{three shifted spatial intensity patterns}:
+In a scalar Helmholtz billiard, a single 2D standing wave
+\(f_m^x(x)f_n^y(y)\) with \(m\notin\{0,N_x/2\}\) and \(n\notin\{0,N_y/2\}\) has
+zeros (nodal lines) across the box that fix its participation ratio to
+\(N\,\mathrm{IPR}=(\tfrac32)^2=2.25\) at every energy. By contrast, in the
+Grover dispersive eigenstate \(\ket{\psi_{mn}^\pm}\) of Eq.~\eqref{eq:psidisp},
+the four coherent channels \(\{\ket{h_+},\ket{v_+},\ket{h_-},\ket{v_-}\}\) are
+orthonormal at every site \((x,y)\), so by Parseval's identity the total site
+probability \(P_{mn}(x,y)=\sum_d|\langle x,y,d|\psi_{mn}^\pm\rangle|^2\) sums
+\emph{three shifted spatial intensity patterns} without cross-channel
+interference:
 \begin{equation}
 P_{mn}(x,y)=w_{ab}\,[f_m^x(x)]^2[f_n^y(y)]^2
 +w_c\,[g_m^x(x)]^2[f_n^y(y)]^2
@@ -1625,8 +1688,9 @@ P_{mn}(x,y)=w_{ab}\,[f_m^x(x)]^2[f_n^y(y)]^2
 \label{eq:Pmnexact}
 \end{equation}
 Using \(|e^{\pm i\varphi_{mn}}+c_y|^2=1+2c_y\cos\varphi_{mn}+c_y^2=1-c_xc_y\)
-and symmetrically \(|e^{\pm i\varphi_{mn}}+c_x|^2=1-c_xc_y\), the three channel
-weights are identical for \(+\varphi_{mn}\) and \(-\varphi_{mn}\):
+and symmetrically \(|e^{\pm i\varphi_{mn}}+c_x|^2=1-c_xc_y\), the wall-even
+(\(w_{ab}\)) and wall-odd (\(w_c,w_d\)) channel weights are identical for
+\(+\varphi_{mn}\) and \(-\varphi_{mn}\):
 \begin{equation}
 \boxed{
 w_{ab}=\frac{1-c_xc_y}{2\sin^2\varphi_{mn}},\qquad
@@ -1636,13 +1700,13 @@ w_{ab}+w_c+w_d=1.
 }
 \label{eq:channelweights}
 \end{equation}
-Physically, wherever a scalar-pressure cosine \([f_m^x(x)]^2\) has a
-\textbf{node}, the dipole-current sine \([g_m^x(x)]^2\) has an
-\textbf{antinode}, because \([f_m^x(x)]^2+[g_m^x(x)]^2=2/N_x\) is spatially
-constant! Whenever the dipole currents carry nonzero weight (\(w_c,w_d>0\)),
-they \textbf{fill in the spatial nodes} of the cosine wave
-(Fig.~\ref{fig:ipr_anatomy}, top right) and pull \(N\,\mathrm{IPR}\) strictly
-below \(2.25\).
+Crucially, wherever the wall-even cosine probability \([f_m^x(x)]^2\) vanishes
+at a spatial node, the wall-odd sine probability \([g_m^x(x)]^2\) reaches a
+maximum because \([f_m^x(x)]^2+[g_m^x(x)]^2=2/N_x\) is spatially constant.
+Whenever the odd channels carry nonzero weight (\(w_c,w_d>0\)), this
+\textbf{complementary \(\cos^2/\sin^2\) channel overlap} fills in the zeros of
+the cosine standing wave (Fig.~\ref{fig:ipr_anatomy}, top right), smoothing
+\(P_{mn}(x,y)\) and pulling \(N\,\mathrm{IPR}\) strictly below \(2.25\).
 
 \subsection{Closed-form dispersive IPR: the \texorpdfstring{\(5/4\)}{5/4} floor and the \texorpdfstring{\(\varphi=\pm\pi/2\)}{phi = +-pi/2} saddle-point cusp}
 
@@ -1682,10 +1746,10 @@ Because \(\delta^2\ge0\), the lower bound of Eq.~\eqref{eq:iprclosedform} at
 every \(\varphi\) is \(5/4=1.25\), attained along the isotropic diagonal
 \(c_x=c_y\) (\(\delta=0\), i.e.\ \(m/N_x=n/N_y\), which occurs iff
 \(\gcd(N_x,N_y)>1\)), where \(w_{ab}=\tfrac12\) and \(w_c=w_d=\tfrac14\)
-produce maximal two-axis node filling (this \(5/4\) floor holds for resolved
-generic interior modes; arbitrary superpositions inside degenerate eigenspaces
-can reach \(\approx1.02\) on \(20\times15\)).
-\item \textbf{Sharp cusp / tent upper envelope peaking at \(\varphi=\pm\pi/2\):}
+produce maximal two-axis \(\cos^2/\sin^2\) overlap (this \(5/4\) floor holds for
+resolved generic interior modes; arbitrary superpositions inside degenerate
+eigenspaces can reach \(\approx1.02\) on \(20\times15\)).
+\item \textbf{Sharp cusp / tent upper envelope at the dispersion saddle point \(\varphi=\pm\pi/2\):}
 Since \(c_x,c_y\in[-1,1]\) with \(\tfrac12(c_x+c_y)=-\cos\varphi\), the supremum
 of anisotropy at fixed \(\varphi\) is
 \(|\delta|_{\max}(\varphi)=1-|\cos\varphi|\). Substituting this into
@@ -1705,15 +1769,20 @@ N\,\mathrm{IPR}_{\max}(\varphi)
 \(N\,\mathrm{IPR}_{\max}\to\tfrac54+\tfrac14=1.50\), pinching the generic
 interior modes into \((1.25,\,1.50)\) (while axial modes reach down toward
 \(1.00\)).
-\item \emph{At the van Hove band center \(\varphi=\pm\pi/2\) (\(|\cos\varphi|=0\)):}
-\(N\,\mathrm{IPR}_{\max}\to\tfrac54+1=2.25\) (supremum as \(N\to\infty\)),
-forming a \textbf{sharp cusp} with slope discontinuity \(\pm3\) per radian in
-\(\varphi\) (\(\pm3\pi\) versus \(\varphi/\pi\)). Physically, \(\varphi=\pm\pi/2\)
-is approached by the Brillouin-zone saddle points \((k_m,q_n)\to(\pi,0)\) and
-\((0,\pi)\) (\(c_x\to\mp1,c_y\to\pm1\)), where \emph{both} sine currents vanish
-(\(s_x,s_y\to0\implies w_c,w_d\to0\), \(w_{ab}\to1\)), leaving a pure
-cosine--cosine standing wave with zero node filling. The kink at
-\(\varphi=\pm\pi/2\) marks the switch between pinning \(c=-1\) for
+\item \emph{At the dispersion saddle point \(\varphi=\pm\pi/2\) (\(|\cos\varphi|=0\)):}
+On the two-dimensional wavenumber surface
+\(\cos\varphi(k,q)=-\tfrac12(\cos k+\cos q)\), the points \((k,q)=(\pi,0)\) and
+\((0,\pi)\) are hyperbolic \textbf{saddle points} where the group velocity
+\(\nabla_{\mathbf k}\varphi=\mathbf 0\) vanishes while the two principal
+curvatures have opposite signs; in lattice physics such saddle points produce a
+logarithmic pile-up in the level density known as a \textbf{Van Hove
+singularity} \cite{vanhove}. Approaching \((k_m,q_n)\to(\pi,0)\) or \((0,\pi)\)
+(\(c_x\to\mp1,c_y\to\pm1\)) simultaneously kills \emph{both} odd-channel sine
+weights (\(s_x,s_y\to0\implies w_c,w_d\to0\), \(w_{ab}\to1\)), leaving an
+uncompensated pure cosine--cosine standing wave and driving
+\(N\,\mathrm{IPR}_{\max}\to\tfrac54+1=2.25\) with a sharp slope discontinuity
+\(\pm3\) per radian in \(\varphi\) (\(\pm3\pi\) versus \(\varphi/\pi\)). The
+kink at \(\varphi=\pm\pi/2\) marks the switch between pinning \(c=-1\) for
 \(|\varphi|<\pi/2\) and pinning \(c=+1\) for \(|\varphi|>\pi/2\).
 \end{itemize}
 \end{enumerate}
@@ -1741,7 +1810,7 @@ which approaches the uniform baseline \(N\,\mathrm{IPR}=1\) as
 Whenever \(N_x\) is even (e.g.\ \(20\times15\) in Fig.~\ref{fig:ipr_anatomy}(b),
 but \emph{absent} on \(19\times13\) in Fig.~\ref{fig:ipr_anatomy}(a)), the
 interior quarter-wavelength modes \(m=N_x/2,\ n\notin\{0,N_y/2\}\) have
-\(k_m=\pi/2\) (note the lattice Nyquist wavenumber is \(\pi\)), where
+\(k_m=\pi/2\) (half the zone-boundary wavenumber \(\pi\)), where
 \(\cos^2[\tfrac\pi2(x-\tfrac12)]=\tfrac12\) makes
 \([f_{N_x/2}^x(x)]^2=[g_{N_x/2}^x(x)]^2=1/N_x\) uniform along \(x\). Because
 \(c_x=0\), these states span \(|\varphi|\in(\pi/3,2\pi/3)\) along
@@ -1863,32 +1932,32 @@ is even, and \((N_x/2,N_y/2)\) gives \(N\,\mathrm{IPR}=1\) at
 \end{axis}
 \end{scope}
 
-% ================= RIGHT TOP: NODE-FILLING MECHANISM =================
+% ================= RIGHT TOP: CHANNEL OVERLAP MECHANISM =================
 \begin{scope}[shift={(8.00,4.55)}]
 \draw[ink!70, rounded corners=3pt, fill=soft!45] (0,0) rectangle (6.05,3.55);
 \node[font=\bfseries\scriptsize,ink,align=center] at (3.025,3.26)
-  {Why \(\mathrm{IPR}\) varies: node filling};
+  {Why \(\mathrm{IPR}\) varies: \(\cos^2/\sin^2\) overlap};
 % Mini plot of 1D spatial intensity along x
 \draw[gray!60, thin] (0.55,0.98) rectangle (5.50,2.88);
 % Pure cosine^2 (cusp w_ab=1): oscillates 0 to 2
 \draw[red!70!black, thick] plot[smooth,domain=0.55:5.50,samples=60]
   (\x, {0.98 + 1.70*cos(deg(2.0*(\x-0.55)))^2});
-% Node-filled 0.75*cos^2 + 0.25*sin^2 (floor delta=0)
+% Overlapped 0.75*cos^2 + 0.25*sin^2 (floor delta=0)
 \draw[accent, very thick] plot[smooth,domain=0.55:5.50,samples=60]
   (\x, {0.98 + 1.70*(0.75*cos(deg(2.0*(\x-0.55)))^2 + 0.25*sin(deg(2.0*(\x-0.55)))^2)});
 \draw[gray!75!black, dotted, thick] (0.55,1.83) -- (5.50,1.83);
 
 \node[red!70!black,font=\tiny,anchor=west] at (0.24,0.64)
-  {Saddle (\(\varphi{=}\pi/2\)): pure \(\cos^2\), deep nodes (\(2.25\))};
+  {Saddle (\(\varphi{=}\pi/2\)): pure \(\cos^2\), deep zeros (\(2.25\))};
 \node[accent!90!black,font=\tiny,anchor=west] at (0.24,0.28)
-  {Diagonal (\(\delta{=}0\)): \(\sin^2\) fills \(\cos^2\) nodes (\(1.25\))};
+  {Diagonal (\(\delta{=}0\)): \(\sin^2\) fills \(\cos^2\) zeros (\(1.25\))};
 \end{scope}
 
 % ================= RIGHT BOTTOM: COMMENSURABILITY SUMMARY CARD =================
 \begin{scope}[shift={(8.00,0.0)}]
 \draw[ink!70, rounded corners=3pt, fill=soft!45] (0,0) rectangle (6.05,3.90);
 \node[font=\bfseries\scriptsize,ink,align=center] at (3.025,3.58)
-  {Commensurability \& arithmetic of \((N_x,N_y)\)};
+  {Commensurability \& parity of \((N_x,N_y)\)};
 \node[ink,align=left] at (3.025,1.76) {\parbox{5.50cm}{\tiny\raggedright
   \(\bullet\) \textbf{Integrability:} Exact for \emph{all} \((N_x,N_y)\).\\[2pt]
   \(\bullet\) \textbf{Primes \(\ge7\) (\(19{\times}13\)):} No dispersive degeneracies; interior dots hit Eq.~\eqref{eq:iprclosedform}, axial hit Eq.~\eqref{eq:ipraxial}.\\[2pt]
@@ -1927,9 +1996,9 @@ together with the even/odd parities of \(N_x\) and \(N_y\):
 \begin{enumerate}
 \item \textbf{Exact integrability is independent of \((N_x,N_y)\):} Unfolding
 \(\mathcal V\), the commuting charges \((\mathcal I_x,\mathcal I_y)\), the
-dispersive recurrence \eqref{eq:acousticwave}, and the flat-band counts
+propagating recurrence \eqref{eq:acousticwave}, and the degenerate-band counts
 \eqref{eq:flatcounts} hold identically for \emph{every} pair \((N_x,N_y)\).
-\item \textbf{Exact van Hove eigenstates at \(\varphi=\pm\pi/2\) exist iff \(\gcd(N_x,N_y)>1\):}
+\item \textbf{Exact Van Hove eigenstates at \(\varphi=\pm\pi/2\) exist iff \(\gcd(N_x,N_y)>1\):}
 By Eq.~\eqref{eq:groverspectrum}, \(\cos\varphi_{mn}=0\) requires
 \(\cos(\pi m/N_x)+\cos(\pi n/N_y)=0\), i.e.\
 \begin{equation}
@@ -1969,7 +2038,7 @@ rectangles approach the COE spacing benchmark \(\langle r\rangle\simeq0.531\)
 states; Section~\ref{sec:modcoin}).
 \end{enumerate}
 
-\subsection{Notable real-space eigenstate morphologies: flat-band cages and dispersive extremes}
+\subsection{Notable real-space eigenstate morphologies: trapped states and propagating extremes}
 \label{sec:morphology}
 
 Because Eqs.~\eqref{eq:psidisp}--\eqref{eq:psiflatm}, \eqref{eq:tworay}, and
@@ -1977,14 +2046,15 @@ Because Eqs.~\eqref{eq:psidisp}--\eqref{eq:psiflatm}, \eqref{eq:tworay}, and
 spectrum, we can select six landmark eigenstates of \(U_G\) on the coprime
 \(19\times13\) rectangle (\(N=247\)) and inspect their exact spatial probability
 distributions \(P(x,y)=\sum_d|\langle x,y,d|\psi\rangle|^2\) across both the
-flat and dispersive bands (Fig.~\ref{fig:eigenstate_morphology}):
+degenerate (\(\lambda=\pm1\)) and propagating bands
+(Fig.~\ref{fig:eigenstate_morphology}):
 
-\begin{center}\small\setlength{\tabcolsep}{5pt}
+\begin{center}\small\setlength{\tabcolsep}{4.2pt}
 \begin{tabular}{@{}clccccr@{}}\toprule
 Panel & Eigenstate on \(19\times13\) (\(N=247\)) & \(\varphi/\pi\) & Support & \(N\cdot\mathrm{IPR}\) & \(N\cdot P_{\max}\) & \(S_{\mathrm{cp}}\) (bits)\\\midrule
-(a) & Corner flat-band trap \(\ket{\Phi^{\mathrm{corner}}_{1,1}}\) (\(\lambda=+1\)) & \(0\) & \(1\) site & \(247.00\) & \(247.00\) & \(0.000\)\\
-(b) & Bulk \(2\times2\) plaquette cage \(\ket{\Phi^+_{9,6}}\) (\(\lambda=+1\)) & \(0\) & \(4\) sites & \(61.75\) & \(61.75\) & \(1.500\)\\
-(c) & \(\mathcal I_{x,y}\)-resolved flat state \(\ket{\psi_{2,2}^{(+1)}}\) (\(\lambda=+1\)) & \(0\) & \(247\) sites & \(2.13\) & \(3.83\) & \(0.291\)\\\midrule
+(a) & Corner trapped state \(\ket{\Phi^{\mathrm{corner}}_{1,1}}\) (\(\lambda=+1\)) & \(0\) & \(1\) site & \(247.00\) & \(247.00\) & \(0.000\)\\
+(b) & Four-site plaquette trap \(\ket{\Phi^+_{9,6}}\) (\(\lambda=+1\)) & \(0\) & \(4\) sites & \(61.75\) & \(61.75\) & \(1.500\)\\
+(c) & \(\mathcal I_{x,y}\)-resolved state \(\ket{\psi_{2,2}^{(+1)}}\) (\(\lambda=+1\)) & \(0\) & \(247\) sites & \(2.13\) & \(3.83\) & \(0.291\)\\\midrule
 (d) & Sub-bulk 1D axial mode \(\ket{\psi_{13,0}^+}\) (\(n=0\)) & \(0.573\) & \(247\) sites & \(1.20\) & \(1.62\) & \(0.690\)\\
 (e) & Isotropic diagonal mode \(\ket{\psi_{6,4}^+}\) (\(\delta\approx0\)) & \(0.688\) & \(247\) sites & \(1.25\) & \(2.00\) & \(1.500\)\\
 (f) & Saddle-point cusp mode \(\ket{\psi_{18,1}^+}\) (\(\varphi\approx\pi/2\)) & \(0.498\) & \(247\) sites & \(2.19\) & \(3.86\) & \(0.167\)\\\bottomrule
@@ -1992,38 +2062,40 @@ Panel & Eigenstate on \(19\times13\) (\(N=247\)) & \(\varphi/\pi\) & Support & \
 \end{center}
 
 \begin{itemize}
-\item \textbf{Flat-band morphology dichotomy (Fig.~\ref{fig:eigenstate_morphology}(a--c)):}
+\item \textbf{Degenerate-band (\(\lambda=+1\)) morphology dichotomy (Fig.~\ref{fig:eigenstate_morphology}(a--c)):}
 Panels~(a), (b), and (c) are three linearly independent eigenvectors of the
 same \(\lambda=+1\) (\(\varphi=0\)) eigenspace; (a) and (b) are orthogonal
 (disjoint supports), but neither is orthogonal to (c)
 (\(|\langle\text{a}|\text{c}\rangle|=0.088\),
-\(|\langle\text{b}|\text{c}\rangle|=0.169\)). In the local cage basis,
+\(|\langle\text{b}|\text{c}\rangle|=0.169\)). In the local trapped basis,
 destructive interference confines \(\ket{\Phi^{\mathrm{corner}}_{1,1}}\)
 to a single corner site (\(\mathrm{IPR}=1\), \(N\,\mathrm{IPR}=N\)) and
 \(\ket{\Phi^+_{9,6}}\) to the four vertices of \(\square_{9,6}=\{9,10\}\times\{6,7\}\)
 (\(\mathrm{IPR}=1/4\), \(N\,\mathrm{IPR}=N/4\)), with strictly zero amplitude on
 all remaining lattice sites. Conversely, diagonalizing \(U_G\) jointly with
-\((\mathcal I_x,\mathcal I_y)\) superposes local cages into the lattice-wide
-standing wave \(\ket{\psi_{2,2}^{(+1)}}\) with \(N\,\mathrm{IPR}=2.13\). This
-basis freedom inside the \(n(\pm1)\sim N\) degenerate flat subspaces is why the
-flat bands appear as tall vertical spikes spanning \(N\,\mathrm{IPR}\in[O(1),N]\)
-in Figs.~\ref{fig:groversectors}(a) and \ref{fig:collagegrover}.
-\item \textbf{Dispersive morphology across the IPR tent (Fig.~\ref{fig:eigenstate_morphology}(d--f)):}
+\((\mathcal I_x,\mathcal I_y)\) superposes those local traps into the
+lattice-wide standing wave \(\ket{\psi_{2,2}^{(+1)}}\) with
+\(N\,\mathrm{IPR}=2.13\). This basis freedom inside the \(n(\pm1)\sim N\)
+degenerate eigenspaces is why \(\lambda=\pm1\) states appear as tall vertical
+spikes spanning \(N\,\mathrm{IPR}\in[O(1),N]\) in
+Figs.~\ref{fig:groversectors}(a) and \ref{fig:collagegrover}.
+\item \textbf{Propagating morphology across the IPR tent (Fig.~\ref{fig:eigenstate_morphology}(d--f)):}
 In the axial tail state \(\ket{\psi_{13,0}^+}\) (panel~(d)), \(f_0^y(y)=1/\sqrt{N_y}\)
 is completely uniform along \(y\) while \(w_c\,[g_{13}^x]^2\) partially fills
 the cosine minima along \(x\) (\(P_{\min}/P_{\max}=0.23\)), pulling
 \(N\,\mathrm{IPR}=1.20\) below the bulk floor. On the isotropic diagonal
 \(\ket{\psi_{6,4}^+}\) (panel~(e), \(6/19\approx4/13\implies\delta=-0.011\)),
-both dipole currents carry quarter weight (\(w_c\approx w_d\approx1/4\)),
-weaving a smooth two-dimensional carpet whose local peaks never exceed
-\(2/N\) and pinning \(N\,\mathrm{IPR}=1.250\) to the exact floor. Finally, near
-the van Hove saddle point \(\ket{\psi_{18,1}^+}\) (panel~(f),
+both wall-odd channels carry quarter weight (\(w_c\approx w_d\approx1/4\)),
+weaving a smooth two-dimensional probability carpet whose local peaks never
+exceed \(2/N\) and pinning \(N\,\mathrm{IPR}=1.250\) to the exact floor.
+Finally, near the dispersion saddle point \(\ket{\psi_{18,1}^+}\) (panel~(f),
 \(k_{18}\to\pi,q_1\to0\)), noting the identity
 \([f_{N_x-1}^x(x)]^2=\tfrac2{N_x}\sin^2[\tfrac\pi{N_x}(x-\tfrac12)]\), the state
-starves its dipole currents (\(w_c+w_d=0.02\)) and concentrates into \textbf{two
-intense wall-hugging domes} at \(x\approx N_x/2,\ y\in\{1,N_y\}\) separated by a
-deep near-zero canyon (\(N\cdot P\le0.057\)) along the horizontal midline
-\(y=(N_y+1)/2\) and dark vertical edges, driving \(N\,\mathrm{IPR}=2.19\to9/4\).
+suppresses its odd sine channels (\(w_c+w_d=0.02\)) and concentrates into
+\textbf{two intense wall-hugging domes} at \(x\approx N_x/2,\ y\in\{1,N_y\}\)
+separated by a deep near-zero canyon (\(N\cdot P\le0.057\)) along the horizontal
+midline \(y=(N_y+1)/2\) and dark vertical edges, driving
+\(N\,\mathrm{IPR}=2.19\to9/4\).
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -2089,14 +2161,14 @@ deep near-zero canyon (\(N\cdot P\le0.057\)) along the horizontal midline
 \end{tikzpicture}
 \caption{Real-space probability morphologies \(P(x,y)/P_{\max}\) of six exact
 eigenstates of \(U_G\) on the \(19\times13\) rectangle (\(N=247\)).
-\emph{Top row (flat band \(\lambda=+1\)):} (a) Single-site corner trap
-\(\ket{\Phi^{\mathrm{corner}}_{1,1}}\); (b) compact four-site bulk plaquette
-cage \(\ket{\Phi^+_{9,6}}\); (c) extended standing-wave flat state
+\emph{Top row (degenerate band \(\lambda=+1\)):} (a) Single-site corner trap
+\(\ket{\Phi^{\mathrm{corner}}_{1,1}}\); (b) compact four-site unit-square
+(plaquette) trap \(\ket{\Phi^+_{9,6}}\); (c) extended standing-wave state
 \(\ket{\psi_{2,2}^{(+1)}}\) resolved by \((\mathcal I_x,\mathcal I_y)\).
-\emph{Bottom row (dispersive acoustic band):} (d) \(y\)-uniform 1D axial mode
-\(\ket{\psi_{13,0}^+}\) on the sub-bulk tail; (e) node-filled isotropic mode
-\(\ket{\psi_{6,4}^+}\) on the \(5/4\) bulk floor; (f) van Hove saddle-point mode
-\(\ket{\psi_{18,1}^+}\) forming two wall-hugging domes separated by a nodal
+\emph{Bottom row (propagating dispersive band):} (d) \(y\)-uniform 1D axial mode
+\(\ket{\psi_{13,0}^+}\) on the sub-bulk tail; (e) smooth \(\cos^2/\sin^2\)-overlapped
+isotropic mode \(\ket{\psi_{6,4}^+}\) on the \(5/4\) bulk floor; (f) saddle-point
+mode \(\ket{\psi_{18,1}^+}\) forming two wall-hugging domes separated by a nodal
 canyon near the \(9/4\) cusp.}
 \label{fig:eigenstate_morphology}
 \end{figure}
@@ -2104,12 +2176,14 @@ canyon near the \(9/4\) cusp.}
 To provide a broader panoramic view across the spectrum without dissecting each
 mode individually, Fig.~\ref{fig:morphology_atlas} assembles sixteen
 representative eigenstates on \(19\times13\) into four physical families:
-(I)~the flat-band caging hierarchy from \(1\) corner site and \(2\) wall sites
-to \(4\) plaquette sites and an extended \((4,3)\) flat wave;
+(I)~the degenerate-band (\(\lambda=\pm1\)) localization hierarchy from \(1\)
+corner site and \(2\) wall sites to \(4\) plaquette sites and an extended
+\((4,3)\) wave;
 (II)~quasi-one-dimensional horizontal, vertical, and waveguide stripe modes;
-(III)~isotropic node-filled carpets (\(\delta\approx0\), \(N\,\mathrm{IPR}\simeq1.25\))
-from long to short wavelength; and (IV)~strongly anisotropic saddle and
-nodal-canyon modes (\(|\delta|\gg0\) near \(\varphi\approx\pi/2\)).
+(III)~smooth \(\cos^2/\sin^2\)-overlapped carpets (\(\delta\approx0\),
+\(N\,\mathrm{IPR}\simeq1.25\)) from long to short wavelength; and (IV)~strongly
+anisotropic saddle-point and nodal-canyon modes (\(|\delta|\gg0\) near
+\(\varphi\approx\pi/2\)).
 
 \begin{figure}[p]
 \centering
@@ -2134,9 +2208,9 @@ nodal-canyon modes (\(|\delta|\gg0\) near \(\varphi\approx\pi/2\)).
 \begin{tikzpicture}[>=Stealth, font=\small]
 % Group background cards and headers
 \foreach \grow/\gybot/\ghdr in {
-  3/-0.18/{Group I --- Flat-band hierarchy (\(\lambda=\pm1\)): corner, wall, plaquette, and extended wave},
+  3/-0.18/{Group I --- Degenerate band (\(\lambda=\pm1\)): corner, wall, 4-site square, and extended wave},
   2/-0.18/{Group II --- Quasi-1D axial \& waveguide modes: unidirectional stripes},
-  1/-0.18/{Group III --- Isotropic diagonal (\(\delta\approx0,\ N{\cdot}\mathrm{IPR}\simeq1.25\)): node-filled 2D carpets},
+  1/-0.18/{Group III --- Isotropic diagonal (\(\delta\approx0,\ N{\cdot}\mathrm{IPR}\simeq1.25\)): smooth \(\cos^2/\sin^2\) carpets},
   0/-0.66/{Group IV --- Anisotropic saddle modes (\(\varphi\approx\pi/2,\ |\delta|\gg0\)): wall domes \& canyons}
 }{
   \begin{scope}[shift={(0,\grow*3.92)}]
@@ -2198,11 +2272,11 @@ nodal-canyon modes (\(|\delta|\gg0\) near \(\varphi\approx\pi/2\)).
 \caption{Grouped morphology collage of sixteen exact Floquet eigenstates of
 \(U_G\) on the \(19\times13\) rectangle (\(P(x,y)/P_{\max}\in[0,1]\); bracketed
 values give \(N\cdot\mathrm{IPR}\)). Rows organize eigenstates by shared
-physical mechanism: (I)~compact vs.\ extended flat-band states at
+physical mechanism: (I)~compact trapped vs.\ extended states at
 \(\lambda=\pm1\), (II)~unidirectional axial and waveguide modes,
-(III)~node-filled isotropic carpets along \(\delta\approx0\) from fundamental to
-short wavelength, and (IV)~anisotropic saddle-point domes and nodal canyons near
-\(\varphi\approx\pi/2\).}
+(III)~smooth \(\cos^2/\sin^2\)-overlapped carpets along \(\delta\approx0\) from
+fundamental to short wavelength, and (IV)~anisotropic saddle-point domes and
+nodal canyons near \(\varphi\approx\pi/2\).}
 \label{fig:morphology_atlas}
 \end{figure}
 
@@ -2317,8 +2391,8 @@ S_{\mathrm{cp}}^{\max}(\varphi)
 strictly gapped by \(0.50\) bits below the \(2.00\)-bit Hilbert-space ceiling.
 \item \textbf{Lower logarithmic cusp approaching \(S_{\mathrm{cp}}=0\) as \(\varphi\to\pm\pi/2\):}
 Evaluating Eq.~\eqref{eq:scpclosedform} at maximal anisotropy
-\(|\delta|_{\max}(\varphi)=1-|\cos\varphi|\) sets one dipole weight to zero and
-leaves the remaining two weights as \(\frac1{1+|\cos\varphi|}\) and
+\(|\delta|_{\max}(\varphi)=1-|\cos\varphi|\) sets one wall-odd channel weight to
+zero and leaves the remaining two weights as \(\frac1{1+|\cos\varphi|}\) and
 \(\frac{|\cos\varphi|}{1+|\cos\varphi|}\) (attained only by the \(m=0\) and
 \(n=0\) axial modes on \(|\varphi|>\pi/2\)), yielding a closed-form lower
 envelope in terms of the binary entropy
@@ -2332,7 +2406,7 @@ S_{\mathrm{cp}}^{\min}(\varphi)
 }
 \label{eq:scpmin}
 \end{equation}
-At the acoustic band edges \(\varphi\to0,\pm\pi\) (\(|\cos\varphi|\to1\)),
+At the band edges \(\varphi\to0,\pm\pi\) (\(|\cos\varphi|\to1\)),
 \(S_{\mathrm{cp}}^{\min}\to h_2(\tfrac12)=1.000\) bit, pinching the dispersive
 spectrum into \((1.00,\,1.50]\) bits. At \(\varphi=\pm\pi/2\) (\(|\cos\varphi|=0\)),
 \(S_{\mathrm{cp}}^{\min}(\varphi)\) forms a \textbf{logarithmic cusp with
@@ -2345,16 +2419,16 @@ exception: on \(|\varphi|>\pi/2\), axial modes simultaneously attain both the
 lowest \(S_{\mathrm{cp}}\) and the lowest \(N\,\mathrm{IPR}\) at their \(\varphi\)).
 \end{enumerate}
 
-\subsection{Flat-band eigenspaces and basis dependence in degenerate sectors}
+\subsection{Degenerate (\texorpdfstring{\(\lambda=\pm1\)}{lambda=+-1}) eigenspaces and basis dependence}
 
 Care is required inside degenerate eigenspaces, where the entanglement of an
 individual vector depends on the chosen basis:
 \begin{enumerate}
-\item \textbf{Flat-band cages and resolved flat states (\(\lambda=\pm1\)):}
+\item \textbf{Compact trapped states and resolved degenerate states (\(\lambda=\pm1\)):}
 Across the entire \(\lambda=+1\) eigenspace, \(\Id_{\mathrm{pos}}\otimes\ket d\bra d\)
 vanishes identically, giving the basis-independent bound
 \(S_{\mathrm{cp}}\le\log_2 3\approx1.585\) bits for every \(\lambda=+1\)
-eigenvector. Particular non-orthogonal cages of Section~\ref{sec:caging} carry
+eigenvector. Particular non-orthogonal trapped states of Section~\ref{sec:caging} carry
 simple values: single-site corner traps \(\ket{\Phi^{\mathrm{corner}}}\) (and
 uniform modes \(\ket u\otimes\ket{s,d}\)) have \(S_{\mathrm{cp}}=0\) bits;
 two-site wall half-plaquettes carry coin states \((\ket L+\ket U)/\sqrt2\) and
@@ -2523,7 +2597,7 @@ joint \((\mathcal I_x,\mathcal I_y,U_G)\) eigenbasis restores
 \node[ink,align=left] at (2.925,1.68) {\parbox{5.35cm}{\tiny\raggedright
   \(\bullet\) \textbf{Isotropic (\(\delta=0\)):} \(N\,\mathrm{IPR}=5/4\) \emph{and} \(S_{\mathrm{cp}}=3/2\) bits (attained iff \(\gcd>1\)).\\[2pt]
   \(\bullet\) \textbf{Saddle (\(\varphi\to\pm\pi/2\)):} \(N\,\mathrm{IPR}\to9/4\) \emph{and} \(S_{\mathrm{cp}}\to0\) bits (log-cusp limit).\\[2pt]
-  \(\bullet\) \textbf{Flat bands:} \(S_{\mathrm{cp}}<\log_2 3\simeq1.585\) in resolved basis; cages at \(0\), \(0.81\), \(1.50\) bits.\\[2pt]
+  \(\bullet\) \textbf{Degenerate (\(\pm1\)):} \(S_{\mathrm{cp}}<\log_2 3\simeq1.585\) in resolved basis; traps at \(0\), \(0.81\), \(1.50\) bits.\\[2pt]
   \(\bullet\) \textbf{Charge rank-2 bound:} \(\mathcal I_x\) restricts \(\rho_x\) to \(\{\ket{f_m^x},\ket{g_m^x}\}\), so \(S_x=h_2(w_c)<1\) bit.}};
 \end{scope}
 \end{tikzpicture}
@@ -2565,11 +2639,11 @@ its internal current channel. Regrouping Eq.~\eqref{eq:schmidt} across
 \end{equation}
 displays two mutually orthogonal terms on \emph{both} factors, because
 \(\ket{h_-}\perp\{\ket{\chi_{ab}^\pm},\ket{v_-}\}\) and
-\(\langle f_m^x|g_m^x\rangle=0\). Tracing out \((y,\mathrm{coin})\) therefore
-decoheres the cosine pressure profile \(\ket{f_m^x}\) (weight \(1-w_c\)) and the
-quarter-wave-shifted sine current profile \(\ket{g_m^x}\) (weight \(w_c\)) into
-a rank-2 mixture \(\rho_x=(1-w_c)\ket{f_m^x}\bra{f_m^x}+w_c\ket{g_m^x}\bra{g_m^x}\),
-and symmetrically for \(\rho_y\):
+\(\langle f_m^x|g_m^x\rangle=0\). Tracing out \((y,\mathrm{coin})\) therefore decoheres the wall-even cosine
+profile \(\ket{f_m^x}\) (weight \(1-w_c\)) and the quarter-wave-shifted wall-odd
+sine profile \(\ket{g_m^x}\) (weight \(w_c\)) into a rank-2 mixture
+\(\rho_x=(1-w_c)\ket{f_m^x}\bra{f_m^x}+w_c\ket{g_m^x}\bra{g_m^x}\), and
+symmetrically for \(\rho_y\):
 \begin{equation}
 \boxed{
 S_x\big(\ket{\psi_{mn}^\pm}\big)=h_2(w_c)<1\text{ bit},\qquad
@@ -2578,7 +2652,7 @@ S_y\big(\ket{\psi_{mn}^\pm}\big)=h_2(w_d)<1\text{ bit}.
 \label{eq:sxclosedform}
 \end{equation}
 Physically, \(S_x\) measures \textbf{how strongly the horizontal coordinate is
-entangled with \((y,\mathrm{coin})\) via the horizontal dipole-current fraction
+entangled with \((y,\mathrm{coin})\) via the horizontal odd-channel weight
 \(w_c\)}, while \(S_y\) measures the analogous vertical entanglement via \(w_d\).
 Conservation of \(\mathcal I_x\) and \(\mathcal I_y\) confines each coordinate
 to a two-dimensional \(\{\text{cosine},\text{sine}\}\) subspace, enforcing a
@@ -2637,9 +2711,8 @@ eigenstate satisfies \(S_x(\ket{\psi_{mn}^\pm})=S_y(\ket{\psi_{mn}^\pm})\) iff
 on a coprime rectangle). Away from those lines, one axis is
 more entangled than the other---most starkly on axial modes, where \(n=0\) gives
 \(S_x=S_{\mathrm{cp}}^{\min}(\varphi)>0\) but \(S_y=0\), while \(m=0\) gives
-\(S_x=0\) but \(S_y=S_{\mathrm{cp}}^{\min}(\varphi)>0\). Across all dispersive
-states, \(w_c+w_d=1-w_{ab}\le\tfrac12\) confines \((S_x,S_y)\) inside the exact
-long-wavelength acoustic-angle boundary
+\(S_x=0\) but \(S_y=S_{\mathrm{cp}}^{\min}(\varphi)>0\). Across all dispersive states, \(w_c+w_d=1-w_{ab}\le\tfrac12\) confines
+\((S_x,S_y)\) inside the exact long-wavelength wavenumber-angle boundary
 \(\big(h_2(\tfrac12\cos^2\theta_k),\,h_2(\tfrac12\sin^2\theta_k)\big)\)
 (\(\theta_k\in[0,\pi/2]\)).
 \end{itemize}
@@ -2776,7 +2849,7 @@ long-wavelength acoustic-angle boundary
 \node[font=\bfseries\scriptsize,ink,align=center] at (3.075,3.84)
   {Why \(S_x\) and \(S_y\) differ \& form garlands};
 \node[ink,align=left] at (3.075,1.86) {\parbox{5.65cm}{\tiny\raggedright
-  \(\bullet\) \textbf{Physical meaning:} \(S_x=h_2(w_c)\) measures cosine \(\ket{f_m^x}\) vs.\ sine \(\ket{g_m^x}\) mixing driven by horizontal dipole current \(w_c\); \(S_y=h_2(w_d)\) tracks vertical current \(w_d\).\\[2pt]
+  \(\bullet\) \textbf{Physical meaning:} \(S_x=h_2(w_c)\) measures cosine \(\ket{f_m^x}\) vs.\ sine \(\ket{g_m^x}\) mixing driven by horizontal odd-channel weight \(w_c\); \(S_y=h_2(w_d)\) tracks vertical weight \(w_d\).\\[2pt]
   \(\bullet\) \textbf{Garland rule:} Fixing \(m\) locks \(\sin^2(\pi m/N_x)\), sweeping out \(\lfloor N_x/2\rfloor=9\) U-curves in \(S_x\) vs.\ \(\lfloor N_y/2\rfloor=6\) in \(S_y\).\\[2pt]
   \(\bullet\) \textbf{State asymmetry:} \(S_x\neq S_y\) whenever \(\sin k_m\neq\sin q_n\); axial modes sit on \((S_x{>}0,S_y{=}0)\) and \((S_x{=}0,S_y{>}0)\).\\[2pt]
   \(\bullet\) \textbf{Sum bound:} \(w_c+w_d=1-w_{ab}\le\tfrac12\) confines \((S_x,S_y)\) inside the red dashed curve.}};
@@ -2808,9 +2881,9 @@ accidental dispersive degeneracies across \(\HH\)) confirms every
 analytical formula to machine precision: \(n(+1)=767=N+N_x+N_y\),
 \(n(-1)=661=N-N_x-N_y+2\), zero dispersive degeneracies occur in any
 of the four \((p_x,p_y)\) sectors, and Fig.~\ref{fig:groversectors} displays the
-full logarithmic IPR (including the \(\pm1\) cage spikes), the four sector
-staircases, and the dispersive density of states peaking at the square-lattice
-van Hove singularity \(\varphi=\pi/2\).
+full logarithmic IPR (including the \(\pm1\) trapped-state spikes), the four sector
+staircases, and the propagating density of states peaking at the square-lattice
+Van Hove singularity \(\varphi=\pi/2\).
 
 \begin{figure}[htbp]
 \centering
@@ -2841,9 +2914,10 @@ van Hove singularity \(\varphi=\pi/2\).
   table[x=phi, y=ipr] {Figures/m2_31x23_logipr.dat};
 
 \node[red!75!black,font=\tiny,align=center] at (axis cs:0.46,0.068)
-  {\(\lambda=\pm1\)\\cage spikes};
-\node[ink,font=\tiny,anchor=south] at (axis cs:-0.48,6.2e-3) {acoustic tent};
-\draw[->,ink,thin] (axis cs:-0.48,6.2e-3) -- (axis cs:-0.50,3.5e-3);
+  {\(\lambda=\pm1\)\\trap spikes};
+\node[ink,font=\tiny,align=center,anchor=south] at (axis cs:-0.50,6.2e-3)
+  {propagating\\tent};
+\draw[->,ink,thin] (axis cs:-0.50,6.2e-3) -- (axis cs:-0.50,3.5e-3);
 \end{axis}
 \end{scope}
 
@@ -2897,18 +2971,18 @@ van Hove singularity \(\varphi=\pi/2\).
 \draw[accent, dashed, thin] (axis cs:0.50,0) -- (axis cs:0.50,3.65);
 \addplot[ink, thick, fill=accent!18] table[x=phi, y=rho] {Figures/m2_31x23_dos.dat} \closedcycle;
 \node[red!70!black,font=\tiny,align=left,anchor=north west] at (axis cs:0.54,3.48)
-  {2D van Hove\\log peak\\(\(\cos\varphi=0\))};
+  {2D Van Hove\\log peak\\(\(\cos\varphi=0\))};
 \end{axis}
 \end{scope}
 \end{tikzpicture}
 \caption{Exact Grover walk \(U_G\) on the coprime \(31\times23\) rectangle.
 (a) Full-spectrum logarithmic \(\mathrm{IPR}\), linking the basis-dependent
-\(\lambda=\pm1\) flat-band spikes at \(0,\pm1\) to the dispersive acoustic tent
-zoomed linearly in Fig.~\ref{fig:ipr_anatomy}.
+\(\lambda=\pm1\) degenerate-band spikes at \(0,\pm1\) to the propagating
+standing-wave tent zoomed linearly in Fig.~\ref{fig:ipr_anatomy}.
 (b) Dispersive spectral staircase \(N(\varphi)\) across the four \(D_2\) parity
 sectors (\(712\) levels in \((0,\pi)\)).
-(c) Normalized dispersive density of states, peaking at the square-lattice
-logarithmic van Hove singularity \(\varphi=\pi/2\).}
+(c) Normalized dispersive density of states, peaking at the two-dimensional
+saddle-point (Van Hove) singularity \(\varphi=\pi/2\) \cite{vanhove}.}
 \label{fig:groversectors}
 \end{figure}
 
@@ -2916,19 +2990,19 @@ logarithmic van Hove singularity \(\varphi=\pi/2\).}
 
 \begin{lesson}{Summary: why the rectangular Grover billiard is integrable}
 Maximal ray splitting in the Grover coin is coherent four-way scattering
-preserving \(\ket s\) and flipping \(\ket d\), with zero transverse coupling
-between the dipole currents \(\ket{h_-}\) and \(\ket{v_-}\). Because this
-preserves both orthogonal mirror reflections (\([G,\sigma_x]=[G,\sigma_y]=0\)),
-the method-of-images isometry maps the finite rectangle onto the even sector of
-a translationally invariant \(2N_x\times2N_y\) torus. The folded torus momenta
-become two explicit nearest-neighbor commuting integrals of motion
+preserving \(\ket s\) and flipping \(\ket d\), with zero cross-axis mixing
+between the wall-odd channels \(\ket{h_-}\) and \(\ket{v_-}\). Because this
+preserves both orthogonal wall reflections (\([G,\sigma_x]=[G,\sigma_y]=0\)),
+billiard unfolding maps the finite rectangle unitarily onto the reflection-even
+sector of a translationally invariant \(2N_x\times2N_y\) torus. Projecting the
+torus momenta yields two explicit nearest-neighbor commuting integrals of motion
 \(\mathcal I_x\) and \(\mathcal I_y\) that reduce \(U_G\) to blocks of size
 \(\le4\), resolving the dynamics into a separable second-order recurrence on
 \(\HH_{\mathrm{disp}}\) (with resolved \(\mathrm{IPR}\in[1/N,9/(4N))\): generic
 interior modes in \([5/(4N),9/(4N))\), axial modes in \((1/N,3/(2N))\),
 quarter-wavelength modes \(>9/(8N)\), and even-side uniform modes at \(1/N\))
-and \(2N+2\) flat-band states on \(\HH_{\mathrm{flat}}\) (all but
-\(\ket u\otimes\ket d\) compactly caged).
+and \(2N+2\) degenerate \(\lambda=\pm1\) states on \(\HH_{\mathrm{flat}}\) (all
+but \(\ket u\otimes\ket d\) strictly trapped on \(1\), \(2\), or \(4\) sites).
 \end{lesson}
 
 \begin{lesson}{Complete set of commuting integrals of motion}
@@ -2988,18 +3062,18 @@ attained iff \(\gcd(N_x,N_y)>1\)).
 % =============================================================================
 % CHAPTER 3
 % =============================================================================
-\chapter{Exact Integrability Beyond the Standard Grover Coin: Mirror-Symmetric and Gauge-Twisted Families}
+\chapter{Exact Integrability Beyond the Standard Grover Coin: Reflection-Symmetric and Phase-Gauge Families}
 \label{ch:family}
 
 Chapter~\ref{ch:integrability} proved that the rectangular Grover walk
 \(U_G=S(\Id_{\mathrm{pos}}\otimes G)\) is completely integrable by local
 conserved charges and traced every detail of its spectrum and eigenstates back to
-standing-wave decoupling and real-space caging. A natural structural question
-immediately arises: \emph{is the Grover coin unique}, or does it belong to a
-broader continuous family of coins that remain integrable in the finite
+standing-wave decoupling and destructive two-ray trapping. A natural structural
+question immediately arises: \emph{is the Grover coin unique}, or does it belong
+to a broader continuous family of coins that remain integrable in the finite
 rectangle by the same underlying mechanisms---either preserving the exact same
-integrals of motion \((\mathcal I_x,\mathcal I_y)\) or deforming them by a local
-unitary transformation?
+integrals of motion \((\mathcal I_x,\mathcal I_y)\) or transforming them by a
+local unitary phase gauge?
 
 Before turning on genuine chaos-inducing perturbations in
 Chapter~\ref{ch:breaking}, this chapter answers that question with complete
@@ -3027,12 +3101,12 @@ content).
 Reviewing the proofs of Chapter~\ref{ch:integrability} shows that four distinct
 algebraic properties of \(G\) entered at different stages:
 \begin{enumerate}
-\item \textbf{Local mirror commutation \([C,\sigma_x]=[C,\sigma_y]=0\) (\(\iff\mathcal L_{\sw}(C)=0\)):}
+\item \textbf{Local wall-reflection commutation \([C,\sigma_x]=[C,\sigma_y]=0\) (\(\iff\mathcal L_{\sw}(C)=0\)):}
 This was the \emph{sole} condition needed in Eqs.~\eqref{eq:unfolding} and
-\eqref{eq:IxCcomm}--\eqref{eq:IyCcomm} for the method-of-images isometry
+\eqref{eq:IxCcomm}--\eqref{eq:IyCcomm} for the billiard-unfolding isometry
 \(\mathcal V\) to intertwine \(U_C\) with the \(2N_x\times2N_y\) torus walk and
 for the nearest-neighbor charges \(\mathcal I_x,\mathcal I_y\) to commute with
-\(U_C\). It defines a \textbf{six-real-parameter mirror-symmetric family}
+\(U_C\). It defines a \textbf{six-real-parameter reflection-symmetric family}
 (Class~I, Section~\ref{sec:classI}),
 \[
 \widetilde C=Q^\dagger CQ=C_+\oplus e^{i\alpha}\oplus e^{i\beta},\qquad
@@ -3040,37 +3114,38 @@ C_+\in U(2),\quad \alpha,\beta\in\mathbb R,
 \]
 every member of which shares the \emph{exact same} conserved charges
 \((\mathcal I_x,\mathcal I_y)\) and standing-wave sectors \(\mathcal K_{mn}\).
-\item \textbf{Improper reflection \(\det C_+=-1\) with pinned dipole phases \(e^{i\alpha}=e^{i\beta}=-1\):}
+\item \textbf{Improper reflection \(\det C_+=-1\) with pinned odd-channel phases \(e^{i\alpha}=e^{i\beta}=-1\):}
 Within Class~I, setting \(C_+\) to a traceless real reflection
 \(C_+(\gamma)=\cos 2\gamma\,\sigma_z^{(2)}+\sin 2\gamma\,\sigma_x^{(2)}\) and
 keeping \(e^{i\alpha}=e^{i\beta}=-1\) yields the one-parameter
 \textbf{anisotropic Grover family} \(G(\gamma)\) (\(\gamma\in(0,\pi/2)\),
 Section~\ref{sec:anisotropicG}), reducing to \(G\) at \(\gamma=\pi/4\). Every
-\(G(\gamma)\) preserves \emph{both} extensive flat bands \(\lambda=\pm1\) with
-unchanged multiplicities, weighted \(2\times2\) plaquette cages, and a closed
-global quartic operator identity, while splitting the single \(\varphi=\pm\pi/2\)
-van Hove saddle peak into twin cusps at \(\cos\varphi=\mp\cos 2\gamma\).
-Conversely, choosing a \emph{proper} rotation \(C_+=R(\eta)\in SO(2)\)
-(\(\det C_+=+1\), Section~\ref{sec:propermirror}) preserves
-\((\mathcal I_x,\mathcal I_y)\) while completely lifting both extensive flat
-bands into two dispersive branches.
-\item \textbf{Opposite-pair diagonal congruence \(C=D_{a,b}C_0D_{a,b}\) (\(\mathcal L^*_{\sw}(C)=0\)):}
+\(G(\gamma)\) preserves \emph{both} macroscopically degenerate bands
+\(\lambda=\pm1\) with unchanged multiplicities, weighted \(4\)-site plaquette
+traps, and a closed global quartic operator identity, while splitting the single
+\(\varphi=\pm\pi/2\) dispersion saddle peak \cite{vanhove} into twin cusps at
+\(\cos\varphi=\mp\cos 2\gamma\). Conversely, choosing a \emph{proper} rotation
+\(C_+=R(\eta)\in SO(2)\) (\(\det C_+=+1\), Section~\ref{sec:propermirror})
+preserves \((\mathcal I_x,\mathcal I_y)\) while completely lifting both
+extensive degenerate bands into two propagating branches.
+\item \textbf{Opposite-pair diagonal phase congruence \(C=D_{a,b}C_0D_{a,b}\) (\(\mathcal L^*_{\sw}(C)=0\)):}
 Multiplying any Class-I coin \(C_0\) symmetrically on both sides by
 \(D_{a,b}=\diag(e^{ia},e^{-ia},e^{ib},e^{-ib})\) produces nonzero raw
 standing-wave leakage \(\mathcal L_{\sw}(C)>0\), yet Eq.~\eqref{eq:Lstar} shows
 that \(U_C\) is intertwined on the finite rectangle---with zero boundary
-discrepancy---by the local diagonal gauge \(W_{2a,2b}\). This defines the
-\textbf{Peierls-twisted congruence family} (Class~II,
+discrepancy---by the local diagonal unitary \(W_{2a,2b}\). This defines the
+\textbf{local phase-gauge congruence family} (Class~II,
 Section~\ref{sec:peierlsfamily}), whose Floquet spectrum and spatial probability
 densities \(P(x,y)\) are identical to those of \(U_{C_0}\), and whose conserved
-charges deform explicitly into local Peierls-dressed operators
-\(\big(\widetilde{\mathcal I}_x(a),\widetilde{\mathcal I}_y(b)\big)\).
+charges transform explicitly into phase-dressed nearest-neighbor operators
+\(\big(\widetilde{\mathcal I}_x(a),\widetilde{\mathcal I}_y(b)\big)\)
+\cite{peierls}.
 \item \textbf{Congruence \(D_{a,b}GD_{a,b}\) versus unitary conjugation \(D_{a,b}GD_{a,b}^\dagger\):}
 Replacing the right factor \(D_{a,b}\) by \(D_{a,b}^\dagger\) leaves all single-site
 coin eigenvalues and entry moduli \(|C_{d'd}|=\tfrac12\) unchanged and produces
 the \emph{exact same} raw leakage \(\mathcal L_{\sw}\), yet wall reflections now
 double rather than cancel the directional phases, giving \(\mathcal L^*_{\sw}>0\),
-destroying wall cages, and breaking both local charges
+destroying wall traps, and breaking both local charges
 (Section~\ref{sec:congruence_vs_conj}).
 \end{enumerate}
 
@@ -3170,11 +3245,11 @@ turn.
   Charges \(\mathcal I_x,\mathcal I_y\); \(2\) bands}};
 \end{scope}
 
-% ---------- Panel (d): Peierls congruence D_{a,b} G D_{a,b} ----------
+% ---------- Panel (d): Phase-gauge congruence D_{a,b} G D_{a,b} ----------
 \begin{scope}[shift={(11.46,0)}]
 \draw[ink!70, rounded corners=3pt, fill=soft!38] (0,0) rectangle (3.64,4.58);
 \node[ink] at (1.82,4.15) {\parbox{3.44cm}{\centering\bfseries\scriptsize
-  (d) Peierls \(D_{a,b}GD_{a,b}\)\\[-1pt]{\normalfont\tiny Congruence \(\mathcal L^*_{\sw}=0\)}}};
+  (d) Gauge \(D_{a,b}GD_{a,b}\)\\[-1pt]{\normalfont\tiny Congruence \(\mathcal L^*_{\sw}=0\)}}};
 \fill[red!7] (0.72,0.98) rectangle (3.12,3.38);
 \fill[accent!22] (0.72,2.18) rectangle (1.92,3.38);
 \fill[accent!22] (1.92,1.58) rectangle (2.52,2.18);
@@ -3196,7 +3271,7 @@ turn.
   \node[orange!70!black,font=\bfseries\tiny] at (\cx,\cy) {\(\neq0\)};
 \node[ink] at (1.82,0.46) {\parbox{3.40cm}{\centering\tiny
   \(\mathcal L_{\sw}>0,\ \mathcal L^*_{\sw}=0\) (\(W_{2a,2b}\))\\[1pt]
-  Deformed \(\widetilde{\mathcal I}_x(a),\widetilde{\mathcal I}_y(b)\)}};
+  Charges \(\widetilde{\mathcal I}_x(a),\widetilde{\mathcal I}_y(b)\)}};
 \end{scope}
 \end{tikzpicture}
 \caption{Coherent-basis \(16\)-cell anatomy (\(\widetilde C=Q^\dagger CQ\),
@@ -3205,24 +3280,24 @@ integrable coin families on the finite rectangle.
 (a)~Standard Grover coin \(G\).
 (b)~Anisotropic Grover reflections \(G(\gamma)\) (\(\det C_+=-1\)), which retain
 all ten zeros in the forbidden cells (\(\mathcal L_{\sw}=0\)), the exact charges
-\((\mathcal I_x,\mathcal I_y)\), and extensive flat bands while splitting the
-van Hove saddle peak.
-(c)~Proper mirror rotations \(C_{\mathrm{mir}}(\eta)\) (\(\det C_+=+1\)), which
-keep \(\mathcal L_{\sw}=0\) and \((\mathcal I_x,\mathcal I_y)\) while lifting
-both extensive flat bands.
-(d)~Peierls-congruent coins \(D_{a,b}GD_{a,b}\), which populate forbidden cells
-in the raw basis (\(\mathcal L_{\sw}>0\), amber) yet satisfy
-\(\mathcal L^*_{\sw}=0\) under \(W_{2a,2b}\), preserving the full Floquet
-spectrum and IPR distribution via deformed local charges
+\((\mathcal I_x,\mathcal I_y)\), and extensive degenerate bands while splitting
+the dispersion saddle peak.
+(c)~Proper rotations \(C_{\mathrm{mir}}(\eta)\) (\(\det C_+=+1\)), which keep
+\(\mathcal L_{\sw}=0\) and \((\mathcal I_x,\mathcal I_y)\) while lifting both
+extensive degenerate bands.
+(d)~Phase-congruent coins \(D_{a,b}GD_{a,b}\), which populate forbidden cells in
+the raw basis (\(\mathcal L_{\sw}>0\), amber) yet satisfy \(\mathcal L^*_{\sw}=0\)
+under \(W_{2a,2b}\), preserving the full Floquet spectrum and IPR distribution
+via gauge-transformed local charges
 \(\big(\widetilde{\mathcal I}_x(a),\widetilde{\mathcal I}_y(b)\big)\).}
 \label{fig:family_taxonomy}
 \end{figure}
 
 
-\section{Class I: the six-parameter mirror-symmetric coin family}
+\section{Class I: the six-parameter reflection-symmetric coin family}
 \label{sec:classI}
 
-\subsection{Complete characterization, torus unfolding, and unchanged local charges}
+\subsection{Complete characterization, billiard unfolding, and unchanged local charges}
 
 By Eq.~\eqref{eq:Lswcells} of Chapter~\ref{ch:foundations}, a homogeneous coin
 \(C\in U(4)\) commutes with every standing-wave sector projector
@@ -3241,8 +3316,8 @@ C_+\in U(2),\quad \alpha,\beta\in\mathbb R.
 \label{eq:classIdef}
 \end{equation}
 Since \(\dim_{\mathbb R}U(2)=4\) and \((\alpha,\beta)\in(\mathbb R/2\pi\mathbb Z)^2\)
-supply two independent dipole phases, Class~I is a six-real-parameter manifold
-of coins (five parameters modulo overall global phase). Writing
+supply two independent wall-odd channel phases, Class~I is a six-real-parameter
+manifold of coins (five parameters modulo overall global phase). Writing
 \(C_+=\bigl(\begin{smallmatrix}u_{11}&u_{12}\\u_{21}&u_{22}\end{smallmatrix}\bigr)\),
 its physical-basis matrix in the order \((R,L,U,D)\) takes the explicit block-bisymmetric form
 \begin{equation}
@@ -3258,12 +3333,12 @@ u_{21} & u_{21} & u_{22}-e^{i\beta} & u_{22}+e^{i\beta}
 Two structural theorems from Chapter~\ref{ch:integrability} extend verbatim to
 \emph{every} coin in Eq.~\eqref{eq:classIdef}:
 \begin{enumerate}
-\item \textbf{Method-of-images torus intertwining with unchanged \(\mathcal V\):}
+\item \textbf{Billiard unfolding onto the torus with unchanged \(\mathcal V\):}
 In Eq.~\eqref{eq:unfolding}, the intertwining relation
 \(\mathcal V\,U_C=U_C^{\mathrm{tor}}\,\mathcal V\) required only
-\(C\sigma_x=\sigma_x C\) across horizontally reflected image chambers and
-\(C\sigma_y=\sigma_y C\) across vertically reflected image chambers. Hence the
-\emph{exact same} parameter-independent isometry \(\mathcal V\)
+\(C\sigma_x=\sigma_x C\) across horizontally reflected copies of \(\Omega\) and
+\(C\sigma_y=\sigma_y C\) across vertically reflected copies. Hence the
+\emph{exact same} parameter-independent unfolding isometry \(\mathcal V\)
 (Eq.~\eqref{eq:isometryV}) embeds every Class-I walk \(U_C\) into the
 translation-invariant \(2N_x\times2N_y\) periodic walk
 \(U_C^{\mathrm{tor}}=S_{\mathrm{tor}}(\Id_{\mathrm{tor}}\otimes C)\).
@@ -3322,16 +3397,16 @@ of dimension \(\le4\) plus \(N_x+N_y\) explicit boundary singletons across all
 six parameters of Class~I.
 
 
-\section{Anisotropic Grover reflections \texorpdfstring{\(G(\gamma)\)}{G(gamma)}: weighted cages and twin van Hove splitting}
+\section{Anisotropic Grover reflections \texorpdfstring{\(G(\gamma)\)}{G(gamma)}: weighted four-site traps and split saddle cusps}
 \label{sec:anisotropicG}
 
-\subsection{Definition, weighted two-ray caging, and unchanged flat-band counts}
+\subsection{Definition, weighted two-ray trapping, and unchanged degenerate-band counts}
 
 The closest relatives of \(G\) inside Class~I keep the real involutive
 reflection structure \(C^2=\Id_4\), \(\Tr C=-2\) (\(\det C_+=-1\),
-\(e^{i\alpha}=e^{i\beta}=-1\)) while tilting the symmetric monopole state between
-the horizontal and vertical axes. For \(\gamma\in(0,\pi/2)\), define the
-orthonormal even pair
+\(e^{i\alpha}=e^{i\beta}=-1\)) while tilting the wall-even reflection axis
+between the horizontal and vertical channels. For \(\gamma\in(0,\pi/2)\), define
+the orthonormal wall-even pair
 \begin{equation}
 \ket{s_\gamma}=\cos\gamma\,\ket{h_+}+\sin\gamma\,\ket{v_+},\qquad
 \ket{d_\gamma}=\sin\gamma\,\ket{h_+}-\cos\gamma\,\ket{v_+},
@@ -3378,13 +3453,13 @@ G(\gamma)\big(\cos\gamma\,\ket{d_H}+\sin\gamma\,\ket{d_V}\big)
 }
 \label{eq:weightedtworay}
 \end{equation}
-Equation~\eqref{eq:weightedtworay} immediately preserves the entire real-space
-caging hierarchy of Section~\ref{sec:caging} for \emph{all}
+Equation~\eqref{eq:weightedtworay} immediately preserves the entire compact
+trapping hierarchy of Section~\ref{sec:caging} for \emph{all}
 \(\gamma\in(0,\pi/2)\):
 \begin{itemize}
-\item On every interior \(2\times2\) plaquette
-\(\square_{x,y}=\{(x,y),(x+1,y),(x,y+1),(x+1,y+1)\}\), dressing horizontal arrows
-by \(\cos\gamma\) and vertical arrows by \(\sin\gamma\),
+\item On every interior \(2\times2\) unit square (plaquette)
+\(\square_{x,y}=\{(x,y),(x+1,y),(x,y+1),(x+1,y+1)\}\), weighting horizontal
+arrows by \(\cos\gamma\) and vertical arrows by \(\sin\gamma\),
 \begin{align}
 \ket{\Phi^\pm_{x,y}(\gamma)}=\frac12\Big[
 &\big(\cos\gamma\ket{x,y,R}+\sin\gamma\ket{x,y,U}\big)\nonumber\\
@@ -3393,17 +3468,18 @@ by \(\cos\gamma\) and vertical arrows by \(\sin\gamma\),
 &+\big(\cos\gamma\ket{x+1,y+1,L}+\sin\gamma\ket{x+1,y+1,D}\big)\Big],
 \label{eq:weightedplaquette}
 \end{align}
-yields exact four-site eigenstates \(U_{G(\gamma)}\ket{\Phi^\pm_{x,y}(\gamma)}=\pm\ket{\Phi^\pm_{x,y}(\gamma)}\)
-whose site weights remain \(\tfrac14\) on each of the four plaquette vertices
+yields exact four-site trapped eigenstates
+\(U_{G(\gamma)}\ket{\Phi^\pm_{x,y}(\gamma)}=\pm\ket{\Phi^\pm_{x,y}(\gamma)}\)
+whose site weights remain \(\tfrac14\) on each of the four vertices
 (\(N\,\mathrm{IPR}=N/4\), identical to \(\gamma=\pi/4\)).
-\item Similarly, \(2(N_x-1)+2(N_y-1)\) two-site wall half-plaquettes and all
-\(4\) single-site corner traps
+\item Similarly, \(2(N_x-1)+2(N_y-1)\) two-site wall traps and all \(4\)
+single-site corner traps
 \(\ket{\Phi^{\mathrm{corner}}_{x_c,y_c}(\gamma)}=\ket{x_c,y_c}\otimes(\cos\gamma\ket{d_H^{\mathrm{out}}}+\sin\gamma\ket{d_V^{\mathrm{out}}})\)
 remain exact eigenstates at \(\lambda=+1\) (satisfying one global checkerboard
 relation, spanning all \(N+N_x+N_y\) states of \(E_{+1}\)), while the uniform
-anisotropic quadrupole \(\ket u\otimes\ket{d_\gamma}\) together with the
-\((N_x-1)(N_y-1)\) odd cages \(\ket{\Phi^-_{x,y}(\gamma)}\) spans all
-\(N-N_x-N_y+2\) states of \(E_{-1}\). Thus the flat-band multiplicities
+wall-even state \(\ket u\otimes\ket{d_\gamma}\) together with the
+\((N_x-1)(N_y-1)\) odd four-site traps \(\ket{\Phi^-_{x,y}(\gamma)}\) spans all
+\(N-N_x-N_y+2\) states of \(E_{-1}\). Thus the degenerate-band multiplicities
 \begin{equation}
 n(+1)=N+N_x+N_y,\qquad n(-1)=N-N_x-N_y+2
 \label{eq:Ggamma_flatcounts}
@@ -3421,8 +3497,8 @@ exact characteristic polynomial of every interior \(4\times4\) block
 =(\lambda^2-1)\Big(\lambda^2+2\big(\sin^2\gamma\,c_x+\cos^2\gamma\,c_y\big)\lambda+1\Big),
 \label{eq:Ggamma_charpoly}
 \end{equation}
-giving one flat pair \(\{1,-1\}\) and one dispersive conjugate pair
-\(e^{\pm i\varphi_{mn}(\gamma)}\) governed by the \textbf{anisotropic acoustic
+giving one degenerate pair \(\{1,-1\}\) and one propagating conjugate pair
+\(e^{\pm i\varphi_{mn}(\gamma)}\) governed by the \textbf{anisotropic propagating
 dispersion relation}
 \begin{equation}
 \boxed{
@@ -3476,10 +3552,11 @@ strictly dark in both resolved flat states
 \(\ket{\psi_{mn}^{(\pm1)}(\gamma)}\) (capping their coin--position entanglement
 strictly below \(\log_2 3\simeq1.585\) bits).
 
-\subsection{Twin van Hove saddle cusps, bowed floor/ceiling, and split axial tails}
+\subsection{Twin saddle-point cusps, bowed floor/ceiling, and split axial tails}
 
-From Eq.~\eqref{eq:Ggamma_psidisp}, the dipole and cosine-cosine channel weights
-of an interior dispersive pair \(\ket{\psi_{mn}^\pm(\gamma)}\) are
+From Eq.~\eqref{eq:Ggamma_psidisp}, the wall-odd (\(w_c,w_d\)) and wall-even
+(\(w_{ab}\)) channel weights of an interior dispersive pair
+\(\ket{\psi_{mn}^\pm(\gamma)}\) are
 \begin{equation}
 w_c=\frac{\sin^2\gamma\,s_x^2}{2\sin^2\varphi},\qquad
 w_d=\frac{\cos^2\gamma\,s_y^2}{2\sin^2\varphi},\qquad
@@ -3509,10 +3586,10 @@ the phase-resolved envelopes in three striking ways, all illustrated at
 \(\gamma=\pi/6\) (\(\sin^2\gamma=\tfrac14,\ \cos^2\gamma=\tfrac34,\ \cos 2\gamma=\tfrac12\))
 in Fig.~\ref{fig:anisotropic_grover}:
 \begin{enumerate}
-\item \textbf{Splitting of the van Hove peak into twin cusps at \(\cos\varphi=\mp\cos 2\gamma\):}
+\item \textbf{Splitting of the dispersion saddle peak into twin cusps at \(\cos\varphi=\mp\cos 2\gamma\):}
 The continuum dispersion \(\cos\varphi(k,q)=-\sin^2\gamma\cos k-\cos^2\gamma\cos q\)
-has its two saddle points at \((k,q)=(\pi,0)\) and \((0,\pi)\). When
-\(\gamma=\pi/4\), both saddles sit at \(\cos\varphi=0\) (\(\varphi=\pm\pi/2\)).
+has its two saddle points \cite{vanhove} at \((k,q)=(\pi,0)\) and \((0,\pi)\).
+When \(\gamma=\pi/4\), both saddles sit at \(\cos\varphi=0\) (\(\varphi=\pm\pi/2\)).
 When \(\gamma\neq\pi/4\), they \textbf{split symmetrically} to
 \(\cos\varphi=\mp\cos 2\gamma\), i.e.\ to the four phases
 \begin{equation}
@@ -3520,10 +3597,10 @@ When \(\gamma\neq\pi/4\), they \textbf{split symmetrically} to
 \qquad\big(\text{at }\gamma=\tfrac\pi6:\ \varphi_{\mathrm{vH}}=\pm\tfrac\pi3,\ \pm\tfrac{2\pi}{3}\big).
 \label{eq:twin_vh}
 \end{equation}
-Minimizing total dipole weight \(w_c+w_d\) over \((c_x,c_y)\in[-1,1]^2\) at fixed
-\(\varphi\) pins one axis to a Brillouin-zone boundary (\(c_x\text{ or }c_y=\pm1\));
-with \(M=\max(\sin^2\gamma,\cos^2\gamma)\) and \(m_0=\min(\sin^2\gamma,\cos^2\gamma)\),
-the exact minimum dipole weight is
+Minimizing total odd-channel weight \(w_c+w_d\) over \((c_x,c_y)\in[-1,1]^2\) at
+fixed \(\varphi\) pins one axis to a Brillouin-zone boundary
+(\(c_x\text{ or }c_y=\pm1\)); with \(M=\max(\sin^2\gamma,\cos^2\gamma)\) and
+\(m_0=\min(\sin^2\gamma,\cos^2\gamma)\), the exact minimum odd-channel weight is
 \begin{equation}
 \boxed{
 w_{\min}(\varphi;\gamma)=
@@ -3547,8 +3624,9 @@ the twin \(9/4\) cusps and \(0\)-bit log-cusps at \(\varphi_{\mathrm{vH}}\) as
 \(\varphi=\pm\pi/2\) (\(\cos\varphi=0\)), \(w_{\min}(\pm\pi/2;\gamma)=|\cos 2\gamma|/(2M)\),
 creating a central valley \(N\,\mathrm{IPR}_{\max}(\pm\pi/2;\pi/6)=\tfrac{19}{12}\simeq1.583\)
 and an upward arch \(S_{\mathrm{cp}}^{\min}(\pm\pi/2;\pi/6)=h_2(\tfrac13)\simeq0.918\)~bits,
-while the dispersive density of states splits into two logarithmic van Hove
-singularities separated by a flat plateau (Fig.~\ref{fig:anisotropic_grover}(c)).
+while the dispersive density of states splits into two logarithmic saddle-point
+(Van Hove) peaks \cite{vanhove} separated by a flat plateau
+(Fig.~\ref{fig:anisotropic_grover}(c)).
 \item \textbf{Bowed lower IPR floor and upper entanglement ceiling:}
 Along the equal-wavenumber diagonal \(\delta=0\) (\(c_x=c_y=-\cos\varphi\)),
 \(w_{ab}=\tfrac12\), \(w_c=\tfrac12\sin^2\gamma\), and \(w_d=\tfrac12\cos^2\gamma\)
@@ -3570,13 +3648,14 @@ to bow smoothly from \(1+\tfrac12 h_2(\sin^2\gamma)\) up to \(3/2\)~bits
 At \(\gamma=\pi/4\), the \(x\)-uniform (\(m=0\)) and \(y\)-uniform (\(n=0\))
 axial tails lay on top of one another on \(|\varphi|\in(\pi/2,\pi)\). When
 \(\gamma\neq\pi/4\), \(m=0\) (\(c_x=+1\)) spans
-\(\cos\varphi=-\sin^2\gamma-\cos^2\gamma\,c_y\in(-1,\cos 2\gamma)\) with dipole
+\(\cos\varphi=-\sin^2\gamma-\cos^2\gamma\,c_y\in(-1,\cos 2\gamma)\) with odd-channel
 weight \(w_d=(1-\cos\varphi)(2\cos^2\gamma-1-\cos\varphi)/(2\cos^2\gamma\sin^2\varphi)\),
 whereas \(n=0\) (\(c_y=+1\)) spans \(\cos\varphi\in(-1,-\cos 2\gamma)\) with
 \(w_c=(1-\cos\varphi)(2\sin^2\gamma-1-\cos\varphi)/(2\sin^2\gamma\sin^2\varphi)\),
-splitting into two distinct curves \(N\,\mathrm{IPR}=\tfrac32-2w_{\mathrm{dip}}(1-w_{\mathrm{dip}})\in(1,3/2)\)
-and \(S_{\mathrm{cp}}=h_2(w_{\mathrm{dip}})\in(0,1]\) that terminate precisely at
-the two split van Hove thresholds (dash-dotted and dotted curves in
+splitting into two distinct curves
+\(N\,\mathrm{IPR}=\tfrac32-2w_{\mathrm{odd}}(1-w_{\mathrm{odd}})\in(1,3/2)\) and
+\(S_{\mathrm{cp}}=h_2(w_{\mathrm{odd}})\in(0,1]\) that terminate precisely at the
+two split saddle-point thresholds (dash-dotted and dotted curves in
 Fig.~\ref{fig:anisotropic_grover}(a,b)).
 \end{enumerate}
 
@@ -3741,14 +3820,14 @@ Fig.~\ref{fig:anisotropic_grover}(a,b)).
 \node[font=\bfseries\scriptsize,ink,align=center] at (3.10,3.24)
   {\(G(\gamma)\): universal vs.\ deformed features};
 \node[ink,align=left] at (3.10,1.54) {\parbox{5.70cm}{\tiny\raggedright
-  \(\bullet\) \textbf{Unchanged \(\forall\gamma\in(0,\pi/2)\):} Exact local charges \(\mathcal I_x,\mathcal I_y\); flat counts \(n(+1)=N+N_x+N_y\), \(n(-1)=N-N_x-N_y+2\); \(4\)-site plaquette cages (\(N{\cdot}\mathrm{IPR}=N/4\)); half-weight on \(\ket{d_\gamma}\).\\[2.5pt]
+  \(\bullet\) \textbf{Unchanged \(\forall\gamma\in(0,\pi/2)\):} Exact local charges \(\mathcal I_x,\mathcal I_y\); degenerate counts \(n(+1)=N+N_x+N_y\), \(n(-1)=N-N_x-N_y+2\); \(4\)-site trapped states (\(N{\cdot}\mathrm{IPR}=N/4\)); half-weight on \(\ket{d_\gamma}\).\\[2.5pt]
   \(\bullet\) \textbf{Twin saddle cusps:} Brillouin saddles split to \(\cos\varphi=\mp\cos 2\gamma\) (\(\pm\tfrac\pi3,\pm\tfrac{2\pi}3\) at \(\gamma=\tfrac\pi6\)), creating central valley \(\tfrac{19}{12}\) and arch \(h_2(\tfrac13)\).\\[2.5pt]
   \(\bullet\) \textbf{Split axial curves:} \(m=0\) (dash-dotted, \(|\varphi|>\tfrac\pi3\)) separates from \(n=0\) (purple dotted, \(|\varphi|>\tfrac{2\pi}3\)).}};
 \end{scope}
 \end{tikzpicture}
 \caption{Exact analytical anatomy of the anisotropic Grover walk \(U_{G(\gamma)}\)
 at \(\gamma=\pi/6\) (\(\sin^2\gamma=\tfrac14,\ \cos^2\gamma=\tfrac34\)).
-(a)~Dispersive \(N\cdot\mathrm{IPR}(\varphi)\) on \(19\times13\): interior modes
+(a)~Propagating-band \(N\cdot\mathrm{IPR}(\varphi)\) on \(19\times13\): interior modes
 (\(\bullet\)) are bounded between the twin-cusped upper envelope
 \(N\,\mathrm{IPR}_{\max}(\varphi;\pi/6)\) (Eq.~\eqref{eq:Ggamma_envelopes}, red
 dashed, peaking at \(9/4\) at \(\varphi/\pi=\pm\tfrac13,\pm\tfrac23\) with central
@@ -3760,21 +3839,21 @@ axial tails split onto \(|\varphi/\pi|\in(\tfrac13,1)\) and \((\tfrac23,1)\).
 between the bowed ceiling (\(\ge1.406\)~bits) and the twin \(0\)-bit log-cusp
 envelope \(S_{\mathrm{cp}}^{\min}(\varphi;\pi/6)\) (central arch
 \(h_2(\tfrac13)\simeq0.918\)~bits).
-(c)~Normalized dispersive DOS on \(31\times23\), showing how the single
-\(\gamma=\pi/4\) van Hove peak at \(\varphi=\pi/2\) (gray) splits into twin
+(c)~Normalized propagating-band DOS on \(31\times23\), showing how the single
+\(\gamma=\pi/4\) Van Hove peak at \(\varphi=\pi/2\) (gray) splits into twin
 peaks at \(\varphi/\pi=\tfrac13,\tfrac23\) separated by a flat plateau (teal).}
 \label{fig:anisotropic_grover}
 \end{figure}
 
 
-\section{Proper mirror rotations \texorpdfstring{\(C_{\mathrm{mir}}(\eta)\)}{C\_mir(eta)} and dipole phase detuning: integrability without extensive flat bands}
+\section{Proper rotations \texorpdfstring{\(C_{\mathrm{mir}}(\eta)\)}{C\_mir(eta)} and odd-channel phase detuning: integrability without degenerate bands}
 \label{sec:propermirror}
 
 Does integrability via the local charges \((\mathcal I_x,\mathcal I_y)\)
-require macroscopic flat bands or real-space plaquette caging? Within Class~I
-\eqref{eq:classIdef}, switching \(\det C_+\) from \(-1\) (improper reflection) to
-\(+1\) (proper rotation) answers this in the negative. For \(\eta\in(0,\pi)\),
-define the \textbf{proper mirror-rotation coin}
+require macroscopically degenerate (\(\lambda=\pm1\)) bands or compact four-site
+trapping? Within Class~I \eqref{eq:classIdef}, switching \(\det C_+\) from \(-1\)
+(improper reflection) to \(+1\) (proper rotation) answers this in the negative.
+For \(\eta\in(0,\pi)\), define the \textbf{proper even-channel rotation coin}
 \begin{equation}
 \boxed{
 \widetilde C_{\mathrm{mir}}(\eta)=R(\eta)\oplus(-1)\oplus(-1),\qquad
@@ -3801,7 +3880,7 @@ Because \(\mathcal L_{\sw}\big(C_{\mathrm{mir}}(\eta)\big)=0\),
 still ensures \([\mathcal P_{x,y},U_{C_{\mathrm{mir}}(\eta)}]=0\)). Its spectral
 structure, however, differs fundamentally from \(G(\gamma)\):
 \begin{enumerate}
-\item \textbf{Complete lifting of extensive flat bands into two dispersive branches:}
+\item \textbf{Complete lifting of extensive degenerate bands into two propagating branches:}
 In every interior \(4\times4\) sector \(\mathcal K_{mn}\) (\(1\le m\le N_x-1\),
 \(1\le n\le N_y-1\)), \(U_{mn}=S_{mn}\widetilde C_{\mathrm{mir}}(\eta)\in SO(4)\)
 has \(\det U_{mn}=+1\), decomposing into two conjugate pairs
@@ -3821,13 +3900,13 @@ p_{mn}(+1)=\sin^2\frac\eta2\,(1+c_x)(1+c_y)>0,\qquad
 p_{mn}(-1)=\sin^2\frac\eta2\,(1-c_x)(1-c_y)>0.
 \]
 Hence \emph{neither \(+1\) nor \(-1\) occurs in any interior block}: both \(O(N)\)
-extensive flat bands are completely lifted into dispersive standing waves. Only
+extensive flat bands are completely lifted into propagating standing waves. Only
 perimeter-scaling boundary states remain at \(\pm1\): the \(N_x+N_y\) terminal
 singletons \eqref{eq:classIterminals} give \(n(+1)=N_x+N_y\), while on the axial
 \(3\times3\) blocks (\(c_y=1\) or \(c_x=1\)),
 \(p_{m0}(u)=(u+1)\big(u-\cos^2\tfrac\eta2+\sin^2\tfrac\eta2\,c_x\big)\) factors
 to give one edge eigenvalue \(-1\) per axial sector, yielding
-\(n(-1)=N_x+N_y-2\) (and if the dipole phases in Eq.~\eqref{eq:classIdef} are
+\(n(-1)=N_x+N_y-2\) (and if the wall-odd phases in Eq.~\eqref{eq:classIdef} are
 also detuned to \(e^{i\alpha},e^{i\beta}\neq\pm1\), even \(\pm1\) is emptied).
 \item \textbf{Exact bulk band gap for \(\eta\in(0,\pi/2)\):}
 When \(\eta\in(0,\pi/2)\) (\(\cos\eta>0\)), evaluating \(p_{mn}(u)\) at
@@ -3857,39 +3936,39 @@ linking \(U\equiv U_{C_{\mathrm{mir}}(\eta)}\) directly to \(\mathcal I_x\) and
 }
 \label{eq:Cmir_global}
 \end{equation}
-Resolved by \((\mathcal P_x,\mathcal P_y)\) on coprime boxes, the unfolded
-quasi-energy spacings remain uncorrelated and Poisson-like (e.g.\ at
+Resolved by \((\mathcal P_x,\mathcal P_y)\) on coprime boxes, the quasi-energy
+spacings remain uncorrelated and Poisson-like \cite{berrytabor} (e.g.\ at
 \(\eta=\pi/3\), \(\langle r\rangle\simeq0.419\) on \(19\times13\) and \(0.415\)
 on \(31\times23\), converging toward \(2\ln2-1\simeq0.386\)).
 \end{enumerate}
 
 
-\section{Class II: the Peierls congruence family \texorpdfstring{\(D_{a,b}C_0D_{a,b}\)}{D\_(a,b) C\_0 D\_(a,b)} and deformed local charges}
+\section{Class II: local phase-gauge congruence \texorpdfstring{\(D_{a,b}C_0D_{a,b}\)}{D\_(a,b) C\_0 D\_(a,b)} and transformed local charges}
 \label{sec:peierlsfamily}
 
-\subsection{Exact boundary-compatible intertwining and deformed conserved charges}
+\subsection{Exact boundary-compatible gauge equivalence and transformed conserved charges}
 
 Every Class-I coin satisfies \(\mathcal L_{\sw}(C_0)=0\). What if a coin breaks
-raw mirror symmetry (\([C,\sigma_{x,y}]\neq0\), \(\mathcal L_{\sw}(C)>0\)), yet
-belongs to the \textbf{opposite-pair diagonal congruence orbit} of a Class-I coin
-\(C_0\)? For any real phases \((a,b)\in\mathbb R^2\), set
+raw wall-reflection symmetry (\([C,\sigma_{x,y}]\neq0\), \(\mathcal L_{\sw}(C)>0\)),
+yet belongs to the \textbf{opposite-pair diagonal congruence orbit} of a Class-I
+coin \(C_0\)? For any real phases \((a,b)\in\mathbb R^2\), set
 \begin{equation}
 D_{a,b}=\diag(e^{ia},e^{-ia},e^{ib},e^{-ib}),\qquad
 C_{a,b}=D_{a,b}\,C_0\,D_{a,b}\qquad\big([C_0,\sigma_x]=[C_0,\sigma_y]=0\big),
 \label{eq:ClassII_def}
 \end{equation}
-and define the strictly local, site-diagonal unitary transformation on \(\HH\)
-(Eq.~\eqref{eq:Lstar} with \(\alpha=2a,\ \beta=2b\)):
+and define the strictly local, site- and direction-diagonal unitary basis change
+on \(\HH\) (Eq.~\eqref{eq:Lstar} with \(\alpha=2a,\ \beta=2b\)):
 \begin{equation}
 W_{2a,2b}\ket{x,y,d}=e^{2i(ax+by)}(\bar D_{a,b})_{dd}\ket{x,y,d}.
 \label{eq:W2a2b}
 \end{equation}
 Checking both interior links and reflecting walls shows why congruence
 \(D_{a,b}C_0D_{a,b}\) works on the finite rectangle with \emph{zero boundary
-defect}: moving from \(x\) to \(x+1\) in state \(\ket R\) multiplies by
-\(e^{2ia}\) while \((\bar D_{a,b})_{RR}=e^{-ia}\) supplies no change, whereas a
-blocked right-wall bounce \(\ket{N_x,y,R}\mapsto\ket{N_x,y,L}\) keeps \(x=N_x\)
-fixed while flipping \((\bar D_{a,b})_{RR}=e^{-ia}\mapsto(\bar D_{a,b})_{LL}=e^{+ia}\)---picking
+defect}: advancing from \(x\) to \(x+1\) in state \(\ket R\) multiplies by
+\(e^{2ia}\) while \((\bar D_{a,b})_{RR}=e^{-ia}\) is unchanged, whereas a blocked
+right-wall bounce \(\ket{N_x,y,R}\mapsto\ket{N_x,y,L}\) keeps \(x=N_x\) fixed
+while flipping \((\bar D_{a,b})_{RR}=e^{-ia}\mapsto(\bar D_{a,b})_{LL}=e^{+ia}\)---picking
 up the \emph{exact same} factor \(e^{2ia}\)! Consequently,
 \(W_{2a,2b}SW_{2a,2b}^\dagger=S(\Id_{\mathrm{pos}}\otimes D_{2a,2b})\), and combining
 this with \(W_{2a,2b}(\Id_{\mathrm{pos}}\otimes C_0)W_{2a,2b}^\dagger
@@ -3912,9 +3991,9 @@ eigenstate \(\ket{\widetilde\psi}=W_{2a,2b}\ket\psi\) of \(U_{C_{a,b}}\) has the
 \(P_{\widetilde\psi}(x,y)=\sum_d|\langle x,y,d|\widetilde\psi\rangle|^2=P_\psi(x,y)\)
 and the exact same local coin spectrum (hence identical \(\mathrm{IPR}\),
 \(S_{\mathrm{cp}}\), \(S_x\), and \(S_y\) in the gauge-transformed joint
-eigenbasis) as \(U_{C_0}\), including \(4\)-site plaquette cages and unchanged
-flat-band counts when \(C_0=G(\gamma)\).
-\item \textbf{Explicit deformed local integrals of motion \(\big(\widetilde{\mathcal I}_x(a),\widetilde{\mathcal I}_y(b)\big)\):}
+eigenbasis) as \(U_{C_0}\), including \(4\)-site plaquette traps and unchanged
+degenerate-band counts when \(C_0=G(\gamma)\).
+\item \textbf{Explicit phase-dressed local integrals of motion \(\big(\widetilde{\mathcal I}_x(a),\widetilde{\mathcal I}_y(b)\big)\):}
 Conjugating Eqs.~\eqref{eq:Ixdef}--\eqref{eq:Iydef} by \(W_{2a,2b}\) yields two
 mutually commuting, nearest-neighbor Hermitian charges
 \(\widetilde{\mathcal I}_{x,y}=W_{2a,2b}\mathcal I_{x,y}W_{2a,2b}^\dagger\)
@@ -3925,13 +4004,14 @@ conserved by \(U_{C_{a,b}}\):
 \widetilde{\mathcal I}_y(b)&=\frac12\Id_x\otimes\big(e^{2ib}\tau_y+e^{-2ib}\tau_y^\dagger\big)\otimes\Id_4
 +\frac12\Id_x\otimes\big(\ket1\bra1+\ket{N_y}\bra{N_y}\big)\otimes\widetilde\sigma_y(b),\label{eq:Iytilde}
 \end{align}
-with twisted wall reflections
+with phase-twisted wall reflections
 \(\widetilde\sigma_x(a)=\bar D_{a,b}\sigma_x D_{a,b}=e^{-2ia}\ket R\bra L+e^{2ia}\ket L\bra R+\ket U\bra U+\ket D\bra D\)
 and
 \(\widetilde\sigma_y(b)=\bar D_{a,b}\sigma_y D_{a,b}=\ket R\bra R+\ket L\bra L+e^{-2ib}\ket U\bra D+e^{2ib}\ket D\bra U\).
-Physically, \(2a\) and \(2b\) act as pure Abelian Peierls vector-potential phases
-along \(x\) and \(y\) (carrying zero net magnetic flux around every lattice
-plaquette) paired with matching reflection phases at the walls.
+In lattice-gauge terminology, \(2a\) and \(2b\) are pure-gauge link phases
+(Peierls phases \cite{peierls} whose phases around every closed \(2\times2\)
+square sum to zero, i.e.\ zero magnetic flux) paired with matching reflection
+phases at the walls.
 \item \textbf{Large raw leakage \(\mathcal L_{\sw}>0\) alongside notable special coins:}
 For \(C_0=G\), a direct coherent-basis evaluation gives
 \begin{equation}
@@ -3996,10 +4076,10 @@ exact diagonal-gauge minimum
 For every \(\vartheta\notin\tfrac\pi2\mathbb Z\), \(\mathcal L^*_{\sw}>0\)
 (peaking at \(5/8=0.625\) at \(\vartheta=\pi/4\), before returning to \(0\) at
 \(\vartheta=\pi/2\) where \(C_{\mathrm{conj}}(\pi/2)=ZGZ=-C_{\mathrm{cong}}(\pi/2)\);
-Fig.~\ref{fig:optical_and_peierls}(b)): all \(2(N_x+N_y)\) wall and corner cages
-at \(\lambda=+1\) shatter (\(n(+1)\) drops from \(N+N_x+N_y\) to
-\(N-N_x-N_y+2\) while interior \(2\times2\) bulk cages survive with phase-dressed
-legs), and both local charges break.
+Fig.~\ref{fig:optical_and_peierls}(b)): all \(2(N_x+N_y)\) wall and corner
+traps at \(\lambda=+1\) break apart (\(n(+1)\) drops from \(N+N_x+N_y\) to
+\(N-N_x-N_y+2\) while interior \(2\times2\) four-site traps survive with
+phase-dressed legs), and both local charges fail to commute with the walk.
 
 \begin{figure}[htbp]
 \centering
@@ -4018,7 +4098,7 @@ legs), and both local charges break.
   ytick={1.0,1.25,1.5,2.25},
   yticklabels={\(1.00\),\(1.25\),\(1.50\),\(2.25\)},
   title style={font=\bfseries\scriptsize,ink,align=center},
-  title={(a) Proper mirror \(C_{\mathrm{mir}}(\pi/3)\) on \(19\times13\)\\[-1pt]{\normalfont\tiny Extensive flat bands lifted; exact bulk gap}},
+  title={(a) Proper rotation \(C_{\mathrm{mir}}(\pi/3)\) on \(19\times13\)\\[-1pt]{\normalfont\tiny Degenerate \(\pm1\) bands lifted; exact bulk gap}},
   tick label style={font=\tiny},
   label style={font=\scriptsize}
 ]
@@ -4093,14 +4173,14 @@ legs), and both local charges break.
 \end{axis}
 \end{scope}
 \end{tikzpicture}
-\caption{Lifting of extensive flat bands within Class~I and gauge-invariant
+\caption{Lifting of extensive degenerate bands within Class~I and gauge-invariant
 separation of Class~II congruence from integrability-breaking deformations.
-(a)~Dispersive \(N\cdot\mathrm{IPR}(\varphi)\) of the proper mirror-rotation coin
+(a)~Dispersive \(N\cdot\mathrm{IPR}(\varphi)\) of the proper rotation coin
 \(C_{\mathrm{mir}}(\pi/3)\) on \(19\times13\): switching \(\det C_+=-1\to+1\)
 conserves \((\mathcal I_x,\mathcal I_y)\) while lifting all \(2(N-1)\) interior
-flat states into two dispersive branches separated by the exact open bulk gap
-\(|\varphi|\in(\pi/3,2\pi/3)\) (pink shaded; teal diamonds mark the uniform
-\(\mathcal K_{00}\) modes at \(\varphi=\pm\pi/3\)).
+\(\lambda=\pm1\) states into two propagating branches separated by the exact open
+bulk gap \(|\varphi|\in(\pi/3,2\pi/3)\) (pink shaded; teal diamonds mark the
+uniform \(\mathcal K_{00}\) modes at \(\varphi=\pm\pi/3\)).
 (b)~Comparison of raw leakage \(\mathcal L_{\sw}\) and diagonal-gauge-minimized
 leakage \(\mathcal L^*_{\sw}\) as functions of \(\vartheta/\pi\in[0,\tfrac12]\):
 congruence \(D_{\vartheta,\vartheta}GD_{\vartheta,\vartheta}\) and conjugation
@@ -4108,7 +4188,7 @@ congruence \(D_{\vartheta,\vartheta}GD_{\vartheta,\vartheta}\) and conjugation
 leakage (up to \(2/3\), gray dashed), yet \(W_{2\vartheta,2\vartheta}\) reduces
 congruence to \(\mathcal L^*_{\sw}\equiv0\) (solid teal), whereas conjugation
 retains \(\mathcal L^*_{\sw}>0\) on \((0,\pi/2)\) (purple dash-dotted, peaking at
-\(5/8\)) alongside the dipole rotation \(C_G(\vartheta)\) of
+\(5/8\)) alongside the odd-channel mixing coin \(C_G(\vartheta)\) of
 Chapter~\ref{ch:breaking} (solid red, \(\tfrac12\sin^2\vartheta\)).}
 \label{fig:optical_and_peierls}
 \end{figure}
@@ -4119,31 +4199,32 @@ The standard Grover coin \(G\) is \textbf{not isolated}: it sits at the
 isotropic reflection point of an explicit hierarchy of coins integrable by local
 conserved charges on \emph{every} \(N_x\times N_y\) reflecting rectangle:
 \begin{enumerate}
-\item \textbf{Class~I --- Mirror-symmetric coins (\([C,\sigma_x]=[C,\sigma_y]=0 \iff \mathcal L_{\sw}=0\), \(6\) real parameters):}
-Every \(\widetilde C=C_+\oplus e^{i\alpha}\oplus e^{i\beta}\) unfolds via the
-exact same torus isometry \(\mathcal V\), conserves the exact same local charges
-\((\mathcal I_x,\mathcal I_y)\), and reduces to blocks of size \(\le4\).
+\item \textbf{Class~I --- Reflection-symmetric coins (\([C,\sigma_x]=[C,\sigma_y]=0 \iff \mathcal L_{\sw}=0\), \(6\) real parameters):}
+Every \(\widetilde C=C_+\oplus e^{i\alpha}\oplus e^{i\beta}\) unfolds onto the
+\(2N_x\times2N_y\) torus via the exact same isometry \(\mathcal V\), conserves
+the exact same local charges \((\mathcal I_x,\mathcal I_y)\), and reduces to
+blocks of size \(\le4\).
 \begin{itemize}
 \item \emph{Anisotropic Grover reflections \(G(\gamma)\) (\(\det C_+=-1\), \(e^{i\alpha}=e^{i\beta}=-1\)):}
-Preserve \(n(+1)=N+N_x+N_y\), \(n(-1)=N-N_x-N_y+2\), weighted \(2\times2\)
-plaquette cages, and a global quartic wave identity while splitting the single
-van Hove saddle peak into twin cusps at \(\cos\varphi=\mp\cos 2\gamma\), bowing
+Preserve \(n(+1)=N+N_x+N_y\), \(n(-1)=N-N_x-N_y+2\), weighted \(4\)-site
+plaquette traps, and a global quartic wave identity while splitting the single
+dispersion saddle peak into twin cusps at \(\cos\varphi=\mp\cos 2\gamma\), bowing
 the IPR floor to \(\tfrac54+\tfrac14\cos^2 2\gamma\) at \(\varphi=\pm\pi/2\),
 and splitting the \(m=0\) and \(n=0\) axial tails.
-\item \emph{Proper mirror rotations \(C_{\mathrm{mir}}(\eta)\) (\(\det C_+=+1\)):}
+\item \emph{Proper rotations \(C_{\mathrm{mir}}(\eta)\) (\(\det C_+=+1\)):}
 Conserve \((\mathcal I_x,\mathcal I_y)\) and obey the exact quartic identity
-\eqref{eq:Cmir_global} on all of \(\HH\), while lifting both extensive flat bands
-into two dispersive branches (with an exact bulk band gap
+\eqref{eq:Cmir_global} on all of \(\HH\), while lifting both extensive
+degenerate bands into two propagating branches (with an exact bulk band gap
 \(|\varphi|\in(\eta,\pi-\eta)\) for \(\eta\in(0,\pi/2)\)).
 \end{itemize}
-\item \textbf{Class~II --- Peierls-congruent coins (\(C_{a,b}=D_{a,b}C_0D_{a,b}\), \(\mathcal L^*_{\sw}=0\), \(+2\) gauge phases):}
+\item \textbf{Class~II --- Local phase-gauge congruent coins (\(C_{a,b}=D_{a,b}C_0D_{a,b}\), \(\mathcal L^*_{\sw}=0\), \(+2\) gauge phases):}
 Intertwined on the finite rectangle with zero boundary error by \(W_{2a,2b}\),
-preserving the entire Floquet spectrum and spatial IPR profile while deforming
-the conserved charges into Peierls-dressed nearest-neighbor operators
+preserving the entire Floquet spectrum and spatial IPR profile while transforming
+the conserved charges into phase-dressed nearest-neighbor operators
 \(\big(\widetilde{\mathcal I}_x(a),\widetilde{\mathcal I}_y(b)\big)\) (including
 \(-ZGZ\) and compass Fourier \(F_c\)). By contrast, unitary conjugation
 \(D_{a,b}GD_{a,b}^\dagger\) doubles rather than cancels wall phases, giving
-\(\mathcal L^*_{\sw}>0\) and shattering wall cages.
+\(\mathcal L^*_{\sw}>0\) and breaking wall traps.
 \end{enumerate}
 \end{lesson}
 
@@ -4158,7 +4239,7 @@ Chapters~\ref{ch:integrability} and~\ref{ch:family} established both why the
 standard Grover walk in a rectangle is completely integrable and how far that
 integrability extends: as long as a homogeneous coin either commutes with both
 local wall reflections (\(\mathcal L_{\sw}=0\), conserving
-\((\mathcal I_x,\mathcal I_y)\)) or lies in their opposite-pair Peierls
+\((\mathcal I_x,\mathcal I_y)\)) or lies in their opposite-pair local phase-gauge
 congruence orbit (\(\mathcal L^*_{\sw}=0\), conserving
 \((\widetilde{\mathcal I}_x,\widetilde{\mathcal I}_y)\)), the Floquet operator
 decouples into standing-wave sectors of dimension at most \(4\). Escaping
@@ -4166,16 +4247,16 @@ integrability therefore requires a perturbation that leaves the diagonal
 congruence orbit altogether (\(\mathcal L^*_{\sw}>0\)) and breaks \emph{both}
 spatial charges. We now turn on a single continuous phase-preserving deformation
 of \(G\) to explore how those conservation laws shatter and why Wigner--Dyson
-level repulsion emerges.
+level repulsion emerges \cite{bgs,stockmann,haake}.
 
-\section{The dipole-rotation coin \texorpdfstring{\(C_G(\theta)\)}{C\_G(theta)}: surgical integrability breaking}
+\section{The odd-channel mixing coin \texorpdfstring{\(C_G(\theta)\)}{C\_G(theta)}: surgical integrability breaking}
 \label{sec:modcoin}
 
 \subsection{Physical motivation and explicit definition}
 
-Leaving the scalar monopole \(\ket s\) and quadrupole \(\ket d\) untouched in
+Leaving the wall-even states \(\ket s\) and \(\ket d\) untouched in
 Eq.~\eqref{eq:Gmultipole}, introduce a single-parameter unitary rotation in the
-odd dipole subspace \(\spanof\{\ket{h_-},\ket{v_-}\}\):
+wall-odd subspace \(\spanof\{\ket{h_-},\ket{v_-}\}\):
 \begin{equation}
 \boxed{
 C_G(\theta)=G\,e^{-i\theta V},\qquad
@@ -4205,9 +4286,10 @@ c&-c&1-is&1+is\\
 \end{equation}
 Physically, \(\theta\) implements a symmetric rotation
 \(\ket{h_-}\leftrightarrow\ket{v_-}\) by angle \(\theta\), diverting a fraction
-\(\sin^2\theta\) of horizontal current \(\ket{h_-}\) directly into vertical
-current \(\ket{v_-}\) at every site while keeping \(C_G(\theta)=C_G(\theta)^{\mathsf T}\)
-symmetric and preserving \(A^2=+\Id\) (Fig.~\ref{fig:deformed_grover_squares}).
+\(\sin^2\theta\) of horizontal odd-channel amplitude \(\ket{h_-}\) directly into
+vertical odd-channel amplitude \(\ket{v_-}\) at every site while keeping
+\(C_G(\theta)=C_G(\theta)^{\mathsf T}\) symmetric and preserving \(A^2=+\Id\)
+(Fig.~\ref{fig:deformed_grover_squares}).
 
 \begin{figure}[htbp]
 \centering
@@ -4285,7 +4367,7 @@ symmetric and preserving \(A^2=+\Id\) (Fig.~\ref{fig:deformed_grover_squares}).
 \caption{Evolution of the 16-cell coherent matrix \(\widetilde C_G(\theta)\) at
 \(\theta=0,\pi/8,\pi/4,\pi/2\). Increasing \(\theta\) leaves the upper-left
 \((h_+,v_+)\) swap untouched while rotating weight smoothly out of the allowed
-diagonal cells \((h_-,h_-),(v_-,v_-)\) into the forbidden cross-dipole cells
+diagonal cells \((h_-,h_-),(v_-,v_-)\) into the forbidden cross-channel odd cells
 \((h_-,v_-),(v_-,h_-)\) (red).}
 \label{fig:deformed_grover_squares}
 \end{figure}
@@ -4419,7 +4501,7 @@ across the entire two-dimensional \((m,n)\) checkerboard
 \begin{scope}[shift={(10.16,0)}]
 \draw[ink!70, rounded corners=3pt, fill=soft!35] (-0.42,-0.82) rectangle (4.42,6.95);
 \node[font=\bfseries\scriptsize,ink,align=center] at (2.0,6.42)
-  {(c) Dipole rotation (\(\theta>0\))\\Both \(\mathcal I_x,\mathcal I_y\) broken at once};
+  {(c) Odd-channel mixing (\(\theta>0\))\\Both \(\mathcal I_x,\mathcal I_y\) broken at once};
 \fill[white] (0.2,3.4) rectangle (3.8,5.8);
 \fill[soft] (0.2,3.4) rectangle (2.0,4.6);
 \draw[thick,ink] (0.2,3.4) rectangle (3.8,5.8);
@@ -4428,7 +4510,7 @@ across the entire two-dimensional \((m,n)\) checkerboard
 \draw[very thick,red!70!black] (0.2,4.6)
   \foreach \xx in {0.35,0.65,...,3.65} { -- (\xx,4.68) -- (\xx+0.15,4.52) } -- (3.8,4.6);
 \draw[<->,thick,red!70!black] (0.68,4.35) to[bend left=35] (1.38,3.95);
-\node[red!70!black,font=\scriptsize] at (1.08,3.66) {\(p_x\leftrightarrow p_y\)};
+\node[red!70!black,font=\scriptsize] at (1.08,3.66) {\(h_-\leftrightarrow v_-\)};
 \node[red!70!black,font=\scriptsize] at (2.0,2.98) {both mirrors diffractive};
 
 \fill[white] (0.2,0.2) rectangle (3.8,2.6);
@@ -4451,33 +4533,35 @@ across the entire two-dimensional \((m,n)\) checkerboard
 \end{scope}
 \end{tikzpicture}
 \caption{Why breaking one conserved charge never produces quantum chaos, and
-how \(C_G(\theta)\) breaks both at once. Top: Kelvin's mirror-unfolding
-picture. Bottom: coupling graph on the two-dimensional mode grid \((m,n)\).}
+how \(C_G(\theta)\) breaks both at once. Top: Billiard reflection-unfolding
+picture \cite{richensberry,stockmann}. Bottom: coupling graph on the
+two-dimensional mode grid \((m,n)\).}
 \label{fig:mirror_mode_network}
 \end{figure}
 
 
-\section{Single-step scattering: wall-node splashing and cage melting}
+\section{Single-step scattering: wall-node mismatch and breakup of trapped states}
 \label{sec:splashingcages}
 
-Inside a single Floquet step, turning on \(\theta>0\) perturbs the acoustic and
-flat-band sectors through two distinct mechanisms
+Inside a single Floquet step, turning on \(\theta>0\) perturbs the propagating
+and degenerate (\(\lambda=\pm1\)) sectors through two distinct mechanisms
 (Fig.~\ref{fig:sine_cosine_vs_cages}):
 \begin{enumerate}
-\item \textbf{Acoustic wall-node mismatch (Fig.~\ref{fig:sine_cosine_vs_cages}(a)):}
+\item \textbf{Propagating-mode wall-node mismatch (Fig.~\ref{fig:sine_cosine_vs_cages}(a)):}
 Converting \(\ket{h_-}\) (envelope \(g_m^x f_n^y\)) onsite into \(\ket{v_-}\)
-places vertical current at an \emph{antinode} across the half-site horizontal
-mirrors \(y=\tfrac12,N_y+\tfrac12\) where a node is required, splashing
-\((m,n)\) into parity-flipped modes \((p,q)\) (\(p+m\) and \(q+n\) odd) with
-overlap \(i\sin\theta\,\langle f_p^x,g_m^x\rangle\langle g_q^y,f_n^y\rangle\).
-\item \textbf{Plaquette-cage melting (Fig.~\ref{fig:sine_cosine_vs_cages}(b)):}
+places vertical odd-channel amplitude at an \emph{antinode} across the half-site
+horizontal reflection planes \(y=\tfrac12,N_y+\tfrac12\) where a node is
+required, scattering \((m,n)\) into parity-flipped modes \((p,q)\) (\(p+m\) and
+\(q+n\) odd) with overlap
+\(i\sin\theta\,\langle f_p^x,g_m^x\rangle\langle g_q^y,f_n^y\rangle\).
+\item \textbf{Breakup of four-site trapped states (Fig.~\ref{fig:sine_cosine_vs_cages}(b)):}
 Multiplying \(\ket{h_-}\pm\ket{v_-}\) by \(-e^{\mp i\theta}\) instead of \(-1\)
-spoils Grover's two-ray cancellation \eqref{eq:tworay} at plaquette corners,
+spoils Grover's two-ray cancellation \eqref{eq:tworay} at unit-square corners,
 opening radiative leaks \(\propto(1-e^{-i\theta})\) at two opposite corners and
 \(\propto(1-e^{+i\theta})\) at the other two (\(\norm{U_G(\theta)\Phi-\Phi}=|1-e^{i\theta}|/\sqrt2\)),
-which dissolve all compact cages on coprime rectangles (leaving only the uniform
-\(\pm1\) states, plus extra \(\theta\)-independent \(\pm1\) states when
-\(\gcd(N_x,N_y)>1\)).
+which dissolve all compact four-site trapped states on coprime rectangles
+(leaving only the uniform \(\pm1\) states, plus extra \(\theta\)-independent
+\(\pm1\) states when \(\gcd(N_x,N_y)>1\)).
 \end{enumerate}
 
 \begin{figure}[htbp]
@@ -4487,7 +4571,7 @@ which dissolve all compact cages on coprime rectangles (leaving only the uniform
 \begin{scope}[shift={(0,0)}]
 \draw[ink!70, rounded corners=3pt, fill=soft!35] (-0.45,-0.70) rectangle (6.65,4.78);
 \node[font=\bfseries\scriptsize,ink] at (3.10,4.38)
-  {(a) Acoustic branch: wall-node mismatch};
+  {(a) Propagating branch: wall-node mismatch};
 \fill[white] (0.0,1.4) rectangle (2.2,3.5);
 \fill[accent!20] (0.25,1.4) rectangle (0.95,3.5);
 \fill[red!18] (1.25,1.4) rectangle (1.95,3.5);
@@ -4498,7 +4582,7 @@ which dissolve all compact cages on coprime rectangles (leaving only the uniform
   {\(\ket{h_-}\) envelope:\\zero at \(x\)-walls,\\antinode at \(y\)-walls};
 
 \draw[->,very thick,red!70!black] (2.32,2.45) -- (3.52,2.45)
-  node[midway,above,font=\scriptsize,align=center] {coin \(\theta>0\)\\\(p_x\to p_y\)};
+  node[midway,above,font=\scriptsize,align=center] {coin \(\theta>0\)\\\(h_-\to v_-\)};
 
 \fill[white] (3.65,1.4) rectangle (5.85,3.5);
 \fill[accent!20] (3.90,1.4) rectangle (4.60,3.5);
@@ -4513,14 +4597,14 @@ which dissolve all compact cages on coprime rectangles (leaving only the uniform
   \draw[->,thick,red!75!black] (\sx,1.4) -- ++(0.26,-0.34);
 }
 \node[font=\scriptsize,red!70!black,align=center,anchor=north] at (4.75,0.92)
-  {Wrong envelope for \(\ket{v_-}\):\\hits \(y\)-walls at antinodes,\\splashes into \((p,q)\)};
+  {Wrong envelope for \(\ket{v_-}\):\\hits \(y\)-walls at antinodes,\\scatters into \((p,q)\)};
 \end{scope}
 
-% ================= PANEL (b): PLAQUETTE CAGE MELTING =================
+% ================= PANEL (b): TRAPPED STATE BREAKUP =================
 \begin{scope}[shift={(7.50,0)}]
 \draw[ink!70, rounded corners=3pt, fill=soft!35] (-0.45,-0.70) rectangle (6.65,4.78);
 \node[font=\bfseries\scriptsize,ink] at (3.10,4.38)
-  {(b) Flat bands: plaquette cage melts};
+  {(b) Degenerate bands: 4-site trap breaks};
 \fill[white] (0.65,1.8) rectangle (2.25,3.4);
 \fill[soft] (0.65,1.8) rectangle (2.25,3.4);
 \draw[very thick,accent] (0.65,1.8) rectangle (2.25,3.4);
@@ -4545,14 +4629,14 @@ which dissolve all compact cages on coprime rectangles (leaving only the uniform
   \draw[->,thick,red!75!black] (\px,\py) -- ++(0,\dy);
 }
 \node[font=\scriptsize,red!70!black,align=center,anchor=north] at (5.00,1.10)
-  {Phase imbalance spoils\\cancellation: cage leaks\\into bulk continuum};
+  {Phase imbalance spoils\\cancellation: trap leaks\\into bulk continuum};
 \end{scope}
 \end{tikzpicture}
 \caption{Microscopic action of a single perturbed Floquet step \(U_G(\theta)\).
-(a) Wall-node mismatch scatters an acoustic mode \((m,n)\) diagonally across
+(a) Wall-node mismatch scatters a propagating mode \((m,n)\) diagonally across
 \((p,q)\).
-(b) Phase imbalance between \(\ket{h_-}\) and \(\ket{v_-}\) melts the
-\(2N+2\) compact flat-band cages.}
+(b) Phase imbalance between \(\ket{h_-}\) and \(\ket{v_-}\) breaks up the
+\(2N+2\) compact degenerate-band trapped states.}
 \label{fig:sine_cosine_vs_cages}
 \end{figure}
 
@@ -4589,23 +4673,23 @@ independent and the uncertainty is a further factor \(\approx\sqrt2\) larger).
 
 Figure~\ref{fig:collagegrover} visualizes the real-space eigenstate transition
 on the moderate rectangle \(19\times13\) (\(N=247\), \(D=988\)) on a
-linear \(N\cdot\mathrm{IPR}\) scale that resolves the entire dispersive tent
+linear \(N\cdot\mathrm{IPR}\) scale that resolves the entire propagating-band tent
 (\(\theta=0\) panel \(\langle r\rangle=0.334\) resolved \((\mathcal P_x,\mathcal P_y)\),
 whereas \(\theta>0\) panels resolve \(\mathcal R\)
 \clnote{Audit 7.IV-1: needs recomputation, see audit}):
 \begin{itemize}
-\item At \(\theta=0\), the dispersive eigenstates fill the analytical tent
+\item At \(\theta=0\), the propagating eigenstates fill the analytical tent
 \([1.25,\,2.25)\) (with axial tails down toward \(1.00\)), while \(2N+2=496\)
-flat-band states spike vertically at \(\varphi=0,\pm\pi\).
-\item At \(\theta=\pi/32\) (\(\mathcal L_{\sw}=0.48\%\)), the flat-band cages
-melt into dispersing fans near \(0\) and \(\pm\pi\), and resonant avoided
-crossings already lift \(\langle r\rangle\) to \(0.478\).
+degenerate-band states spike vertically at \(\varphi=0,\pm\pi\).
+\item At \(\theta=\pi/32\) (\(\mathcal L_{\sw}=0.48\%\)), the four-site trapped
+states break up into dispersing fans near \(0\) and \(\pm\pi\), and resonant
+avoided crossings already lift \(\langle r\rangle\) to \(0.478\).
 \clnote{Audit 7.IV-2: needs recomputation, see audit}
 \item By \(\theta=\pi/4\) and \(\theta=\pi/3\), the standing-wave tent has
 washed out completely; bulk eigenstates cluster with mean moving to the
 four-component real Gaussian (COE) random-wave expectation
-\(\mathbb E[N\cdot\mathrm{IPR}]=\tfrac{4+2}{4}=1.50\) (via the site-local
-reverser \(\CC_G(\theta)^\dagger\mathcal J K\)).
+\(\mathbb E[N\cdot\mathrm{IPR}]=\tfrac{4+2}{4}=1.50\) \cite{stockmann,haake}
+(via the site-local reverser \(\CC_G(\theta)^\dagger\mathcal J K\)).
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -4648,7 +4732,7 @@ reverser \(\CC_G(\theta)^\dagger\mathcal J K\)).
     \draw[->,red!75!black,thick] (axis cs:-0.99,1.10) -- (axis cs:-0.99,3.08);
     \draw[->,red!75!black,thick] (axis cs:0.99,1.10) -- (axis cs:0.99,3.08);
     \node[red!75!black,font=\tiny,fill=white,inner sep=1pt] at (axis cs:0.0,2.78)
-      {\(2N{+}2\) cages (\(\uparrow N\))};
+      {\(2N{+}2\) traps (\(\uparrow N\))};
   \else
     \addplot[red!70!black, dashed, thick, domain=-1.04:1.04] {1.50};
     \ifnum\idx=5
@@ -4666,11 +4750,11 @@ reverser \(\CC_G(\theta)^\dagger\mathcal J K\)).
 \end{tikzpicture}
 \caption{Evolution of the rescaled spatial participation \(N\cdot\mathrm{IPR}\)
 for all eigenstates of \(U_G(\theta)\) on the \(19\times13\) rectangle across
-six angles \(\theta\). At \(\theta=0\), dispersive states fill the analytical
-tent \([1.25,2.25]\) (teal) while \(2N+2\) flat-band cages spike at
-\(0,\pm1\). Turning on \(\theta\) melts the cages into dispersing fans, washes
-out the \(\pm\pi/2\) cusp, and collapses the spectrum onto the four-channel COE
-random-wave band around \(N\cdot\mathrm{IPR}=1.50\) (red dashed).}
+six angles \(\theta\). At \(\theta=0\), propagating states fill the analytical
+tent \([1.25,2.25]\) (teal) while \(2N+2\) degenerate-band trapped states spike
+at \(0,\pm1\). Turning on \(\theta\) breaks up the trapped states into dispersing
+fans, washes out the \(\pm\pi/2\) cusp, and collapses the spectrum onto the
+four-channel COE random-wave band around \(N\cdot\mathrm{IPR}=1.50\) (red dashed).}
 \label{fig:collagegrover}
 \end{figure}
 
@@ -4694,7 +4778,7 @@ We conclude by examining the microscopic eigenphase collisions
   scale only axis,
   width=8.2cm, height=6.4cm,
   xmin=0, xmax=1.0, ymin=0, ymax=1.18,
-  xlabel={Dipole-rotation angle \(\theta\)},
+  xlabel={Odd-channel mixing angle \(\theta\)},
   ylabel={Quasi-energy \(\varphi\) (window)},
   xtick={0.07,0.36,0.78},
   xticklabels={\(\theta=0\),\(\text{Small }\theta\),\(\text{Chaotic }\theta\)},
@@ -4713,7 +4797,7 @@ We conclude by examining the microscopic eigenphase collisions
 \addplot[red!70!black,thick,domain=0:0.46,samples=40] {0.05 + 0.13*x};
 \addplot[red!70!black,thick,domain=0:0.48,samples=40] {0.05 + 0.03*x};
 \node[red!75!black,font=\scriptsize,anchor=west,align=left] at (axis cs:0.49,0.09)
-  {\(2N{+}2\) cages split\\linearly (\(\Delta\varphi\propto\theta\))};
+  {\(2N{+}2\) traps split\\linearly (\(\Delta\varphi\propto\theta\))};
 
 \addplot[gray!80,dotted,thick,domain=0:0.45] {0.37 + 0.30*x};
 \addplot[gray!80,dotted,thick,domain=0:0.45] {0.57 - 0.30*x};
@@ -4803,9 +4887,10 @@ We conclude by examining the microscopic eigenphase collisions
 (trajectories are analytical formulas illustrating the regimes, not computed
 eigenvalue data).
 \emph{Left:} Eigenphase trajectories \(\varphi_j(\theta)\) inside one
-\(\mathcal R\) sector, showing linear splitting of the \(2N+2\) flat-band cages
-(red fan), an integrable counterfactual crossing (dotted lines, open circle),
-isolated two-level avoided crossings, and overlapping multi-level repulsion.
+\(\mathcal R\) sector, showing linear splitting of the \(2N+2\) degenerate-band
+trapped states (red fan), an integrable counterfactual crossing (dotted lines,
+open circle), isolated two-level avoided crossings, and overlapping multi-level
+repulsion.
 \emph{Top right:} Zoom of a two-mode avoided crossing and identity swap.
 \emph{Bottom right:} Poisson doublet clusters (\(r\approx0\)) versus repelled
 Wigner--Dyson combs (\(r\simeq0.53\)).}
@@ -4813,18 +4898,19 @@ Wigner--Dyson combs (\(r\simeq0.53\)).}
 \end{figure}
 
 \begin{enumerate}
-\item \textbf{First-order flat-band fan-out (\(\Delta\varphi\propto\theta\)):}
-Zero quasi-energy denominators inside the degenerate \(\varphi=0,\pi\) flat
-bands allow corner-leaking plaquette cages to hybridize linearly in \(\theta\),
-launching dispersing fans into \((0,\pi)\).
+\item \textbf{First-order degenerate-band fan-out (\(\Delta\varphi\propto\theta\)):}
+Zero quasi-energy denominators inside the macroscopically degenerate
+\(\varphi=0,\pi\) subspaces allow corner-leaking four-site states to hybridize
+linearly in \(\theta\), launching dispersing fans into \((0,\pi)\).
 \item \textbf{Integrable crossings versus avoided crossings:}
 When \(\mathcal I_y\) is conserved, modes \(A\) and \(B\) from different
 channels cross freely (\(s_1\ll s_2\implies r\approx0\), pulling
-\(\langle r\rangle\) to \(0.386\)). Breaking both charges mixes resonant pairs
-into \((\ket A\pm\ket B)/\sqrt2\) hybrids separated by \(\Delta\varphi_{\min}\).
+\(\langle r\rangle\) to \(0.386\) \cite{berrytabor}). Breaking both charges mixes
+resonant pairs into \((\ket A\pm\ket B)/\sqrt2\) hybrids separated by
+\(\Delta\varphi_{\min}\).
 \item \textbf{Overlapping repulsion:} Once \(\Delta\varphi_{\min}\) reaches the
 mean level spacing, multi-level collisions iron out accidental doublets and
-stabilize \(\langle r\rangle\simeq0.531\).
+stabilize \(\langle r\rangle\simeq0.531\) \cite{bgs,atas}.
 \end{enumerate}
 
 \subsection{Macroscopic view: \texorpdfstring{\(\langle r\rangle(\theta)\)}{<r>(theta)}, single-step leakage, and symmetry ceilings}
@@ -4896,7 +4982,7 @@ stabilize \(\langle r\rangle\simeq0.531\).
 };
 
 \node[ink,font=\scriptsize,align=center] at (axis cs:0.048,0.418)
-  {\textbf{Zone I}\\cages melt};
+  {\textbf{Zone I}\\traps break};
 \node[accent!80!black,font=\scriptsize,align=center] at (axis cs:0.16,0.442)
   {\textbf{Zone II:} multi-hop\\percolation on 2D\\mode checkerboard};
 \node[red!70!black,font=\scriptsize,align=center] at (axis cs:0.34,0.468)
@@ -4913,7 +4999,7 @@ stabilize \(\langle r\rangle\simeq0.531\).
   axis background/.style={fill=none},
   width=12.6cm, height=2.8cm,
   xmin=0, xmax=0.44, ymin=0, ymax=0.58,
-  xlabel={Dipole-rotation angle \(\theta/\pi\)},
+  xlabel={Odd-channel mixing angle \(\theta/\pi\)},
   ylabel={\(\mathcal L_{\sw}(\theta)\)},
   xtick={0,0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40},
   xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
@@ -4949,18 +5035,21 @@ At \(\theta=\pi/32\), single-step leakage is only \(0.48\%\), yet infinite-time
 Floquet coherence already splits near-degenerate doublets and jumps
 \(\langle r\rangle\) to \(0.486\).
 \clnote{Audit 7.IV-2: needs recomputation, see audit}
-\item \textbf{Smooth finite-size Thouless crossover (Zone~II \(\to\) Zone~III):}
-As \(\mathcal L_{\sw}\) grows from \(\sim0.05\) to \(\sim0.25\), multi-hop
-diffusion across the \((m,n)\) web catches up with the finite-box Heisenberg
-time \(t_{\mathrm H}\sim2N\). Beyond \(\theta/\pi\gtrsim0.25\), eigenstates are
-already ergodic across \(\Omega\), and \(\langle r\rangle\) approaches the
-COE benchmark (\(0.530\pm0.010\)) even while \(\mathcal L_{\sw}\) keeps doubling.
+\item \textbf{Smooth finite-size ergodicity (Thouless) crossover (Zone~II \(\to\) Zone~III):}
+In a finite quantum billiard, full RMT level repulsion sets in once the
+diffusive mixing (Thouless) time across mode space drops below the Heisenberg
+time \(t_{\mathrm H}\sim2N\) fixed by the inverse mean level spacing
+\cite{stockmann,haake}. As \(\mathcal L_{\sw}\) grows from \(\sim0.05\) to
+\(\sim0.25\), multi-hop scattering across the \((m,n)\) grid overtakes
+\(t_{\mathrm H}\); beyond \(\theta/\pi\gtrsim0.25\), eigenstates are already
+ergodic across \(\Omega\), and \(\langle r\rangle\) approaches the COE benchmark
+(\(0.530\pm0.010\)) even while \(\mathcal L_{\sw}\) keeps doubling.
 \clnote{Audit 7.IV-3: needs recomputation, see audit}
 \item \textbf{Time-reversal symmetry and the \(\beta=1\) class:} Inside each
 \(\mathcal R=\pm1\) sector, \(A^2=+\Id\) (with \(\mathcal P_x K\)) provides a
 basis in which \(U_G(\theta)\) is symmetric, placing the walk in Dyson's
-orthogonal class (\(\beta=1\), COE \(\simeq0.531\)) and excluding the unitary
-CUE ceiling (\(0.600\)).
+orthogonal class (\(\beta=1\), COE \(\simeq0.531\)) \cite{bgs,haake} and
+excluding the unitary CUE ceiling (\(0.600\)).
 \end{enumerate}
 
 \begin{lesson}{Summary of Chapter 4: how Grover integrability gives way to quantum chaos}
@@ -4968,26 +5057,81 @@ Breaking only one spatial charge (\(\mathcal I_x\) or \(\mathcal I_y\)) slices
 the rectangle into \(N_y+1\) (or \(N_x+1\)) decoupled single-channel
 one-dimensional cavities and \emph{never} produces chaos. Rotating
 \(\ket{h_-}\leftrightarrow\ket{v_-}\) symmetrically in \(C_G(\theta)\) shatters
-both mirrors simultaneously with diagonal-gauge-irremovable leakage
-\(\mathcal L^*_{\sw}=\tfrac12\sin^2\theta\), melts the compact plaquette cages,
-destroys the node-filled standing-wave IPR tent so the mean moves to the
-\(3/(2N)\) COE random-wave value, and---because \(A^2=+\Id\) in each
-\(\mathcal R\) sector fixes symmetry class \(\beta=1\)---drives
-\(\langle r\rangle\) toward the Wigner--Dyson orthogonal value
-(\(\simeq0.531\)).
+both reflection symmetries simultaneously with diagonal-gauge-irremovable leakage
+\(\mathcal L^*_{\sw}=\tfrac12\sin^2\theta\), breaks up the compact four-site
+trapped states, washes out the \(\cos^2/\sin^2\)-overlapped standing-wave IPR
+tent so the mean moves to the \(3/(2N)\) COE random-wave value, and---because
+\(A^2=+\Id\) in each \(\mathcal R\) sector fixes symmetry class
+\(\beta=1\)---drives \(\langle r\rangle\) toward the Wigner--Dyson orthogonal
+value (\(\simeq0.531\)).
 \end{lesson}
 
 
 \clearpage
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \addcontentsline{toc}{chapter}{References}
 \raggedright
+
+\bibitem{berrytabor}
+M. V. Berry and M. Tabor,
+\emph{Level clustering in the regular spectrum},
+Proceedings of the Royal Society of London A \textbf{356}, 375--394 (1977).
+\url{https://doi.org/10.1098/rspa.1977.0140}.
+
+\bibitem{richensberry}
+P. J. Richens and M. V. Berry,
+\emph{Pseudointegrable systems in classical and quantum mechanics},
+Physica D \textbf{2}, 495--512 (1981).
+\url{https://doi.org/10.1016/0167-2789(81)90024-5}.
+
+\bibitem{bgs}
+O. Bohigas, M. J. Giannoni, and C. Schmit,
+\emph{Characterization of chaotic quantum spectra and universality of level
+fluctuation laws},
+Physical Review Letters \textbf{52}, 1--4 (1984).
+\url{https://doi.org/10.1103/PhysRevLett.52.1}.
+
+\bibitem{stockmann}
+H.-J. St\"ockmann,
+\emph{Quantum Chaos: An Introduction}
+(Cambridge University Press, Cambridge, 1999).
+\url{https://doi.org/10.1017/CBO9780511524622}.
+
+\bibitem{haake}
+F. Haake,
+\emph{Quantum Signatures of Chaos}, 3rd ed.
+(Springer, Berlin, 2010).
+\url{https://doi.org/10.1007/978-3-642-05428-0}.
 
 \bibitem{atas}
 Y. Y. Atas, E. Bogomolny, O. Giraud, and G. Roux,
 \emph{Distribution of the Ratio of Consecutive Level Spacings in Random
 Matrix Ensembles}, Physical Review Letters \textbf{110}, 084101 (2013).
 \url{https://doi.org/10.1103/PhysRevLett.110.084101}.
+
+\bibitem{aharonov}
+Y. Aharonov, L. Davidovich, and N. Zagury,
+\emph{Quantum random walks},
+Physical Review A \textbf{48}, 1687--1690 (1993).
+\url{https://doi.org/10.1103/PhysRevA.48.1687}.
+
+\bibitem{kempe}
+J. Kempe,
+\emph{Quantum random walks: An introductory overview},
+Contemporary Physics \textbf{44}, 307--327 (2003).
+\url{https://doi.org/10.1080/00107151031000110776}.
+
+\bibitem{inui}
+N. Inui, Y. Konishi, and N. Konno,
+\emph{Localization of two-dimensional quantum walks},
+Physical Review A \textbf{69}, 052323 (2004).
+\url{https://doi.org/10.1103/PhysRevA.69.052323}.
+
+\bibitem{kitagawa}
+T. Kitagawa, M. S. Rudner, E. Berg, and E. Demler,
+\emph{Exploring topological phases with quantum walks},
+Physical Review A \textbf{82}, 033429 (2010).
+\url{https://doi.org/10.1103/PhysRevA.82.033429}.
 
 \bibitem{spectralmapping}
 Y. Higuchi, E. Segawa, and A. Suzuki,
@@ -5002,6 +5146,30 @@ N. Konno, I. Sato, E. Segawa, and Y. Shikano,
 Quantum Studies: Mathematics and Foundations \textbf{10}, 41--65 (2023).
 \url{https://doi.org/10.1007/s40509-022-00281-1}.
 \clnote{Audit 7.IV-7: needs recomputation, see audit}
+
+\bibitem{vidal}
+J. Vidal, R. Mosseri, and B. Dou\c{c}ot,
+\emph{Aharonov--Bohm cages in two-dimensional structures},
+Physical Review Letters \textbf{81}, 5888--5891 (1998).
+\url{https://doi.org/10.1103/PhysRevLett.81.5888}.
+
+\bibitem{leykam}
+D. Leykam, A. Andreanov, and S. Flach,
+\emph{Artificial flat band systems: from lattice models to experiments},
+Advances in Physics: X \textbf{3}, 1473052 (2018).
+\url{https://doi.org/10.1080/23746149.2018.1473052}.
+
+\bibitem{vanhove}
+L. Van Hove,
+\emph{The occurrence of singularities in the elastic frequency distribution of a crystal},
+Physical Review \textbf{89}, 1189--1193 (1953).
+\url{https://doi.org/10.1103/PhysRev.89.1189}.
+
+\bibitem{peierls}
+R. Peierls,
+\emph{Zur Theorie des Diamagnetismus von Leitungselektronen},
+Zeitschrift f\"ur Physik \textbf{80}, 763--791 (1933).
+\url{https://doi.org/10.1007/BF01342591}.
 
 \bibitem{cgp}
 P. Zanardi, G. Styliaris, and L. Campos Venuti,
