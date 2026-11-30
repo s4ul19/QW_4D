@@ -113,7 +113,7 @@ Chapter & Central question & Main ingredients established\\\midrule
 2. Exact integrability of the Grover walk & Why is \(U_G=S(\Id_{\mathrm{pos}}\otimes G)\) solvable by local charges, why does its eigenstate IPR have a tent-cusp shape, and how does commensurability of \((N_x,N_y)\) shape the spectrum?
 & Reflection-parity decomposition of \(G\), billiard unfolding onto a torus, local commuting charges \((\mathcal I_x,\mathcal I_y)\), propagating vs.\ macroscopically degenerate (flat) quasi-energy bands, compact \(4\)-site trapped states, closed-form IPR and entanglement envelopes, and commensurate (\(\gcd>1\)) vs.\ coprime (\(\gcd=1\)) arithmetic\\
 3. Integrable coin families beyond \(G\) & Is the Grover coin unique, or do broader coin families stay integrable by the same or gauge-transformed local charges, and which spectral features change?
-& Six-parameter reflection-symmetric Class~I (\(\mathcal L_{\sw}=0\), unchanged \(\mathcal I_x,\mathcal I_y\)), anisotropic Grover reflections \(G(\gamma)\) with weighted \(4\)-site traps and split saddle-point cusps, proper rotations \(C_{\mathrm{mir}}(\eta)\) lifting degenerate bands, phase-gauge Class~II \(D_{a,b}C_0D_{a,b}\) (\(\mathcal L^*_{\sw}=0\), transformed \(\widetilde{\mathcal I}_x,\widetilde{\mathcal I}_y\)), and why conjugation \(D_{a,b}GD_{a,b}^\dagger\) breaks integrability\\
+& Six-parameter reflection-symmetric Class~I (\(\mathcal L_{\sw}=0\), unchanged \(\mathcal I_x,\mathcal I_y\)), anisotropic Grover reflections \(G(\gamma)\) with weighted \(4\)-site traps and split saddle-point cusps, proper rotations \(C_{\mathrm{mir}}(\eta)\) lifting degenerate bands, phase-gauge Class~II \(D_{a,b}C_0D_{a,b}\) (\(\mathcal L^*_{\sw}=0\), transformed \(\widetilde{\mathcal I}_x,\widetilde{\mathcal I}_y\)), and loss of the standing-wave reduction under generic equal-phase conjugation\\
 4. Integrability breaking and quantum chaos & How does a single continuous parameter destroy Grover integrability and drive \(\langle r\rangle\) from Poisson (\(0.386\)) toward Wigner--Dyson COE (\(0.531\))?
 & Odd-channel mixing coin \(C_G(\theta)\), exact diagonal-gauge leakage \(\tfrac12\sin^2\theta\), why breaking only one conserved charge leaves the walk single-channel, wall-node mismatch, breakup of \(4\)-site trapped states, schematic avoided-crossing dynamics, and the finite-size crossover\\\bottomrule
 \end{tabularx}
@@ -1652,7 +1652,7 @@ eigenspace subject to exactly one linear relation: their checkerboard-signed
 sum vanishes. Likewise, the \((N_x-1)(N_y-1)\) odd four-site traps
 \(\ket{\Phi^-_{x,y}}\) (vertex signs \(+,-,-,+\)) together with the single
 extended uniform state \(\ket u\otimes\ket d\) span the \(\lambda=-1\)
-eigenspace. Every \(\lambda=\pm1\) basis state except \(\ket u\otimes\ket d\) is
+eigenspace. In the resulting cage basis, every vector except \(\ket u\otimes\ket d\) is
 therefore strictly confined to \(1\), \(2\), or \(4\) sites.
 
 
@@ -2017,9 +2017,13 @@ Dispersive levels of different sectors coincide exactly whenever
 Besides swap pairs \((kp_x,lp_y)\leftrightarrow(lp_x,kp_y)\), this happens
 through rational identities among cosines (e.g.\ \(\cos\frac\pi5-\cos\frac{2\pi}5=\tfrac12\)),
 and it happens also on coprime rectangles (\(4\times3\), \(6\times5\),
-\(9\times4\)). If both sides are primes \(\ge7\) (such as \(19\times13\) and
-\(31\times23\)) there are no such coincidences, since the cosines are then
-linearly independent over \(\mathbb Q\). Coincidences within the same \(D_2\)
+\(9\times4\)). For distinct prime sides \(p,q\ge7\), a coincidence would equate two
+cosine differences in \(\mathbb Q(\zeta_p)\cap\mathbb Q(\zeta_q)=\mathbb Q\),
+where \(\zeta_p=e^{2\pi i/p}\). For either prime, the positive nonconstant
+cosines form a rational basis of the real cyclotomic subfield (by the
+prime cyclotomic polynomial), and the expansion of \(1\) uses all
+\((p-1)/2\ge3\) basis elements. Thus two distinct grid cosines cannot
+differ by a rational number. Coincidences within the same \(D_2\)
 parity sector \(((-1)^m,(-1)^n)\) create exact zero gaps (\(s_j=0\)) on the
 independent half circle \((0,\pi)\) (e.g.\ \(12\) zero gaps on \(20\times15\),
 of which interior swaps account for \(2\), and \(6\) on \(40\times35\), versus
@@ -3141,11 +3145,10 @@ charges transform explicitly into phase-dressed nearest-neighbor operators
 \(\big(\widetilde{\mathcal I}_x(a),\widetilde{\mathcal I}_y(b)\big)\)
 \cite{peierls}.
 \item \textbf{Congruence \(D_{a,b}GD_{a,b}\) versus unitary conjugation \(D_{a,b}GD_{a,b}^\dagger\):}
-Replacing the right factor \(D_{a,b}\) by \(D_{a,b}^\dagger\) leaves all single-site
-coin eigenvalues and entry moduli \(|C_{d'd}|=\tfrac12\) unchanged and produces
-the \emph{exact same} raw leakage \(\mathcal L_{\sw}\), yet wall reflections now
-double rather than cancel the directional phases, giving \(\mathcal L^*_{\sw}>0\),
-destroying wall traps, and breaking both local charges
+For equal phases \(a=b=\vartheta\), both coins have entry moduli
+\(|C_{d'd}|=\tfrac12\) and identical raw leakage. Conjugation preserves the
+coin eigenvalues of \(G\). For \(\vartheta\notin\tfrac\pi2\mathbb Z\), it
+gives \(\mathcal L^*_{\sw}>0\) and breaks both standing-wave charges
 (Section~\ref{sec:congruence_vs_conj}).
 \end{enumerate}
 
@@ -3462,10 +3465,10 @@ trapping hierarchy of Section~\ref{sec:caging} for \emph{all}
 arrows by \(\cos\gamma\) and vertical arrows by \(\sin\gamma\),
 \begin{align}
 \ket{\Phi^\pm_{x,y}(\gamma)}=\frac12\Big[
-&\big(\cos\gamma\ket{x,y,R}+\sin\gamma\ket{x,y,U}\big)\nonumber\\
-&\pm\big(\cos\gamma\ket{x+1,y,L}+\sin\gamma\ket{x+1,y,U}\big)\nonumber\\
-&\pm\big(\cos\gamma\ket{x,y+1,R}+\sin\gamma\ket{x,y+1,D}\big)\nonumber\\
-&+\big(\cos\gamma\ket{x+1,y+1,L}+\sin\gamma\ket{x+1,y+1,D}\big)\Big],
+&\big(\cos\gamma\ket{x,y,L}+\sin\gamma\ket{x,y,D}\big)\nonumber\\
+&\pm\big(\cos\gamma\ket{x+1,y,R}+\sin\gamma\ket{x+1,y,D}\big)\nonumber\\
+&\pm\big(\cos\gamma\ket{x,y+1,L}+\sin\gamma\ket{x,y+1,U}\big)\nonumber\\
+&+\big(\cos\gamma\ket{x+1,y+1,R}+\sin\gamma\ket{x+1,y+1,U}\big)\Big],
 \label{eq:weightedplaquette}
 \end{align}
 yields exact four-site trapped eigenstates
@@ -3474,8 +3477,9 @@ whose site weights remain \(\tfrac14\) on each of the four vertices
 (\(N\,\mathrm{IPR}=N/4\), identical to \(\gamma=\pi/4\)).
 \item Similarly, \(2(N_x-1)+2(N_y-1)\) two-site wall traps and all \(4\)
 single-site corner traps
-\(\ket{\Phi^{\mathrm{corner}}_{x_c,y_c}(\gamma)}=\ket{x_c,y_c}\otimes(\cos\gamma\ket{d_H^{\mathrm{out}}}+\sin\gamma\ket{d_V^{\mathrm{out}}})\)
-remain exact eigenstates at \(\lambda=+1\) (satisfying one global checkerboard
+\(\ket{\Phi^{\mathrm{corner}}_{x_c,y_c}(\gamma)}=\ket{x_c,y_c}\otimes(\cos\gamma\ket{d_H^{\mathrm{in}}}+\sin\gamma\ket{d_V^{\mathrm{in}}})\)
+with pre-coin directions pointing into the rectangle
+remain exact eigenstates at \(\lambda=+1\) (together with the even plaquette traps, satisfying one global checkerboard
 relation, spanning all \(N+N_x+N_y\) states of \(E_{+1}\)), while the uniform
 wall-even state \(\ket u\otimes\ket{d_\gamma}\) together with the
 \((N_x-1)(N_y-1)\) odd four-site traps \(\ket{\Phi^-_{x,y}(\gamma)}\) spans all
@@ -3536,21 +3540,22 @@ eigenstates in the joint \((\mathcal I_x,\mathcal I_y,U_{G(\gamma)})\) basis are
 +\cos\gamma\big(e^{\mp i\varphi}+c_y\big)\ket{b_{mn}}\nonumber\\
 &\hspace{2.3cm}-\sin\gamma\,s_x\ket{c_{mn}}+\cos\gamma\,s_y\ket{d_{mn}}\Big],\label{eq:Ggamma_psidisp}\\
 \ket{\psi_{mn}^{(+1)}(\gamma)}&=\frac{
-\cos\gamma(1-c_x)\ket{a_{mn}}+\sin\gamma(1-c_y)\ket{b_{mn}}
-+\cos\gamma\,s_x\ket{c_{mn}}+\sin\gamma\,s_y\ket{d_{mn}}}{2\,\sin(\varphi/2)},\label{eq:Ggamma_psiflatp}\\
+C_x C_y (\cos\gamma\ket{a_{mn}}+\sin\gamma\ket{b_{mn}})
++\cos\gamma\,T_x C_y\ket{c_{mn}}+\sin\gamma\,C_x T_y\ket{d_{mn}}}{\sin(\varphi/2)},\label{eq:Ggamma_psiflatp}\\
 \ket{\psi_{mn}^{(-1)}(\gamma)}&=\frac{
-\cos\gamma(1+c_x)\ket{a_{mn}}+\sin\gamma(1+c_y)\ket{b_{mn}}
--\cos\gamma\,s_x\ket{c_{mn}}-\sin\gamma\,s_y\ket{d_{mn}}}{2\,\cos(\varphi/2)}\label{eq:Ggamma_psiflatm}
+T_x T_y (\cos\gamma\ket{a_{mn}}+\sin\gamma\ket{b_{mn}})
+-\cos\gamma\,C_x T_y\ket{c_{mn}}-\sin\gamma\,T_x C_y\ket{d_{mn}}}{\cos(\varphi/2)}\label{eq:Ggamma_psiflatm}
 \end{align}
-(at \(\gamma=\pi/4\), Eq.~\eqref{eq:Ggamma_psidisp} matches
-Eq.~\eqref{eq:psidisp} up to the overall phase \(-e^{\mp i\varphi}\)). Taking the
+where \((C_x,T_x)=(\cos(k_m/2),\sin(k_m/2))\) and
+\((C_y,T_y)=(\cos(q_n/2),\sin(q_n/2))\). At \(\gamma=\pi/4\),
+Eq.~\eqref{eq:Ggamma_psidisp} agrees with Eq.~\eqref{eq:psidisp}. Taking the
 inner product with \(\ket{f_m^x f_n^y}\otimes\ket{d_\gamma}
 =\sin\gamma\ket{a_{mn}}-\cos\gamma\ket{b_{mn}}\) shows that
 \(|\langle f_m^x f_n^y;d_\gamma|\psi_{mn}^\pm(\gamma)\rangle|^2=\tfrac12\)
 identically for all \((m,n)\) and \(\gamma\), whereas \(\ket{d_\gamma}\) is
 strictly dark in both resolved flat states
 \(\ket{\psi_{mn}^{(\pm1)}(\gamma)}\) (capping their coin--position entanglement
-strictly below \(\log_2 3\simeq1.585\) bits).
+at \(\log_2 3\simeq1.585\) bits).
 
 \subsection{Twin saddle-point cusps, bowed floor/ceiling, and split axial tails}
 
@@ -3565,8 +3570,8 @@ w_{ab}=w_a+w_b=1-w_c-w_d=\frac12+\frac{\sin^2(2\gamma)\,\delta^2}{2\sin^2\varphi
 \end{equation}
 where \(\delta=\tfrac12(c_x-c_y)\) and the identity
 \(\sin^2\varphi-(\sin^2\gamma\,s_x^2+\cos^2\gamma\,s_y^2)
-=(\sin^2\gamma\,c_x+\cos^2\gamma\,c_y)^2-(\sin^2\gamma\,c_x^2+\cos^2\gamma\,c_y^2)
-=-\sin^2(2\gamma)\,\delta^2\le0\) reflects convexity of \(u\mapsto u^2\). In the
+=(\sin^2\gamma\,c_x^2+\cos^2\gamma\,c_y^2)-(\sin^2\gamma\,c_x+\cos^2\gamma\,c_y)^2
+=\sin^2(2\gamma)\,\delta^2\ge0\) reflects convexity of \(u\mapsto u^2\). In the
 joint \((\mathcal I_x,\mathcal I_y,U_{G(\gamma)})\) eigenbasis (which uniquely
 resolves any accidental spectral degeneracies), every generic interior mode
 \(m\notin\{0,N_x/2\}\), \(n\notin\{0,N_y/2\}\) satisfies the exact same
@@ -3617,15 +3622,15 @@ N\,\mathrm{IPR}_{\max}(\varphi;\gamma)=\frac94-3w_{\min}(\varphi;\gamma)\big(1-w
 S_{\mathrm{cp}}^{\min}(\varphi;\gamma)=h_2\big(w_{\min}(\varphi;\gamma)\big).
 \label{eq:Ggamma_envelopes}
 \end{equation}
-On any finite rectangle, \(w_c=w_d=0\) requires \(m=n=0\), so every dispersive
-state obeys \(N\,\mathrm{IPR}<9/4\) and \(S_{\mathrm{cp}}>0\) strictly, approaching
+On any finite rectangle, \(w_c=w_d=0\) requires \(m=n=0\), so every joint dispersive
+eigenmode obeys \(N\,\mathrm{IPR}<9/4\) and \(S_{\mathrm{cp}}>0\) strictly, approaching
 the twin \(9/4\) cusps and \(0\)-bit log-cusps at \(\varphi_{\mathrm{vH}}\) as
 \(N_x,N_y\to\infty\). Between the twin cusps, \(w_{\min}\) cannot vanish: at
 \(\varphi=\pm\pi/2\) (\(\cos\varphi=0\)), \(w_{\min}(\pm\pi/2;\gamma)=|\cos 2\gamma|/(2M)\),
 creating a central valley \(N\,\mathrm{IPR}_{\max}(\pm\pi/2;\pi/6)=\tfrac{19}{12}\simeq1.583\)
 and an upward arch \(S_{\mathrm{cp}}^{\min}(\pm\pi/2;\pi/6)=h_2(\tfrac13)\simeq0.918\)~bits,
 while the dispersive density of states splits into two logarithmic saddle-point
-(Van Hove) peaks \cite{vanhove} separated by a flat plateau
+(Van Hove) peaks \cite{vanhove}
 (Fig.~\ref{fig:anisotropic_grover}(c)).
 \item \textbf{Bowed lower IPR floor and upper entanglement ceiling:}
 Along the equal-wavenumber diagonal \(\delta=0\) (\(c_x=c_y=-\cos\varphi\)),
@@ -3649,10 +3654,10 @@ At \(\gamma=\pi/4\), the \(x\)-uniform (\(m=0\)) and \(y\)-uniform (\(n=0\))
 axial tails lay on top of one another on \(|\varphi|\in(\pi/2,\pi)\). When
 \(\gamma\neq\pi/4\), \(m=0\) (\(c_x=+1\)) spans
 \(\cos\varphi=-\sin^2\gamma-\cos^2\gamma\,c_y\in(-1,\cos 2\gamma)\) with odd-channel
-weight \(w_d=(1-\cos\varphi)(2\cos^2\gamma-1-\cos\varphi)/(2\cos^2\gamma\sin^2\varphi)\),
+weight \(w_d=(1+\cos\varphi)(2\cos^2\gamma-1-\cos\varphi)/(2\cos^2\gamma\sin^2\varphi)\),
 whereas \(n=0\) (\(c_y=+1\)) spans \(\cos\varphi\in(-1,-\cos 2\gamma)\) with
-\(w_c=(1-\cos\varphi)(2\sin^2\gamma-1-\cos\varphi)/(2\sin^2\gamma\sin^2\varphi)\),
-splitting into two distinct curves
+\(w_c=(1+\cos\varphi)(2\sin^2\gamma-1-\cos\varphi)/(2\sin^2\gamma\sin^2\varphi)\),
+giving, away from the quarter-wavelength axial index, the two curves
 \(N\,\mathrm{IPR}=\tfrac32-2w_{\mathrm{odd}}(1-w_{\mathrm{odd}})\in(1,3/2)\) and
 \(S_{\mathrm{cp}}=h_2(w_{\mathrm{odd}})\in(0,1]\) that terminate precisely at the
 two split saddle-point thresholds (dash-dotted and dotted curves in
@@ -3841,7 +3846,7 @@ envelope \(S_{\mathrm{cp}}^{\min}(\varphi;\pi/6)\) (central arch
 \(h_2(\tfrac13)\simeq0.918\)~bits).
 (c)~Normalized propagating-band DOS on \(31\times23\), showing how the single
 \(\gamma=\pi/4\) Van Hove peak at \(\varphi=\pi/2\) (gray) splits into twin
-peaks at \(\varphi/\pi=\tfrac13,\tfrac23\) separated by a flat plateau (teal).}
+peaks at \(\varphi/\pi=\tfrac13,\tfrac23\) (teal).}
 \label{fig:anisotropic_grover}
 \end{figure}
 
@@ -3906,8 +3911,8 @@ singletons \eqref{eq:classIterminals} give \(n(+1)=N_x+N_y\), while on the axial
 \(3\times3\) blocks (\(c_y=1\) or \(c_x=1\)),
 \(p_{m0}(u)=(u+1)\big(u-\cos^2\tfrac\eta2+\sin^2\tfrac\eta2\,c_x\big)\) factors
 to give one edge eigenvalue \(-1\) per axial sector, yielding
-\(n(-1)=N_x+N_y-2\) (and if the wall-odd phases in Eq.~\eqref{eq:classIdef} are
-also detuned to \(e^{i\alpha},e^{i\beta}\neq\pm1\), even \(\pm1\) is emptied).
+\(n(-1)=N_x+N_y-2\) (detuning the odd phases moves the terminal eigenvalues according to
+Eq.~\eqref{eq:classIterminals}).
 \item \textbf{Exact bulk band gap for \(\eta\in(0,\pi/2)\):}
 When \(\eta\in(0,\pi/2)\) (\(\cos\eta>0\)), evaluating \(p_{mn}(u)\) at
 \(u=\pm\cos\eta\) gives
@@ -3919,7 +3924,7 @@ interior block has one root in \((\cos\eta,1)\) and one root in \((-1,-\cos\eta)
 every axial dispersive pair lies in \((\cos\eta,1)\), and \(\mathcal K_{00}\)
 sits right at the gap edges \(e^{\pm i\eta}\) (\(N\,\mathrm{IPR}=1\)). Thus
 \(|\varphi|\in(\eta,\pi-\eta)\) is an \textbf{exact open spectral gap}
-(Fig.~\ref{fig:optical_and_peierls}(a); for \(\eta\in[\pi/2,\pi)\),
+(Fig.~\ref{fig:optical_and_peierls}(a); for \(\eta\in(\pi/2,\pi)\),
 \(\cot^2(\eta/2)\le1\) allows the two dispersive branches to overlap across
 \(\varphi=\pm\pi/2\) while \(\lambda=\pm1\) remains strictly lifted from all
 interior blocks).
@@ -4029,7 +4034,7 @@ sign-flipped ``sine--sine'' standing-wave family
 Class~I.
 \end{enumerate}
 
-\subsection{Why congruence \texorpdfstring{\(D_{a,b}GD_{a,b}\)}{DGD} is integrable while conjugation \texorpdfstring{\(D_{a,b}GD_{a,b}^\dagger\)}{DGD\^{}dag} breaks integrability}
+\subsection{Why congruence \texorpdfstring{\(D_{a,b}GD_{a,b}\)}{DGD} is integrable while conjugation \texorpdfstring{\(D_{\vartheta,\vartheta}GD_{\vartheta,\vartheta}^\dagger\)}{DGD\^{}dag} generically leaves the standing-wave gauge family}
 \label{sec:congruence_vs_conj}
 
 To appreciate how delicate boundary compatibility is on a reflecting domain,
@@ -4076,10 +4081,12 @@ exact diagonal-gauge minimum
 For every \(\vartheta\notin\tfrac\pi2\mathbb Z\), \(\mathcal L^*_{\sw}>0\)
 (peaking at \(5/8=0.625\) at \(\vartheta=\pi/4\), before returning to \(0\) at
 \(\vartheta=\pi/2\) where \(C_{\mathrm{conj}}(\pi/2)=ZGZ=-C_{\mathrm{cong}}(\pi/2)\);
-Fig.~\ref{fig:optical_and_peierls}(b)): all \(2(N_x+N_y)\) wall and corner
-traps at \(\lambda=+1\) break apart (\(n(+1)\) drops from \(N+N_x+N_y\) to
-\(N-N_x-N_y+2\) while interior \(2\times2\) four-site traps survive with
-phase-dressed legs), and both local charges fail to commute with the walk.
+Fig.~\ref{fig:optical_and_peierls}(b)). The two corners with equally phased inward directions retain
+single-site eigenstates: the lower-left pair \((R,U)\) acquires eigenvalue
+\(e^{-2i\vartheta}\), and the upper-right pair \((L,D)\) acquires
+\(e^{2i\vartheta}\). At each corner the coin sends the inward pair to the
+outward pair with this phase, and the shift reflects it back. Interior
+plaquette traps survive with phase-dressed legs.
 
 \begin{figure}[htbp]
 \centering
@@ -4177,7 +4184,7 @@ phase-dressed legs), and both local charges fail to commute with the walk.
 separation of Class~II congruence from integrability-breaking deformations.
 (a)~Dispersive \(N\cdot\mathrm{IPR}(\varphi)\) of the proper rotation coin
 \(C_{\mathrm{mir}}(\pi/3)\) on \(19\times13\): switching \(\det C_+=-1\to+1\)
-conserves \((\mathcal I_x,\mathcal I_y)\) while lifting all \(2(N-1)\) interior
+conserves \((\mathcal I_x,\mathcal I_y)\) while lifting all \(2(N_x-1)(N_y-1)\) interior
 \(\lambda=\pm1\) states into two propagating branches separated by the exact open
 bulk gap \(|\varphi|\in(\pi/3,2\pi/3)\) (pink shaded; teal diamonds mark the
 uniform \(\mathcal K_{00}\) modes at \(\varphi=\pm\pi/3\)).
@@ -4224,7 +4231,7 @@ the conserved charges into phase-dressed nearest-neighbor operators
 \(\big(\widetilde{\mathcal I}_x(a),\widetilde{\mathcal I}_y(b)\big)\) (including
 \(-ZGZ\) and compass Fourier \(F_c\)). By contrast, unitary conjugation
 \(D_{a,b}GD_{a,b}^\dagger\) doubles rather than cancels wall phases, giving
-\(\mathcal L^*_{\sw}>0\) and breaking wall traps.
+\(\mathcal L^*_{\sw}>0\) for equal phases outside \(\tfrac\pi2\mathbb Z\).
 \end{enumerate}
 \end{lesson}
 

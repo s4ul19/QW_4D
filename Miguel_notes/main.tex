@@ -2911,8 +2911,9 @@ algebra of dimension \(D=4N_xN_y\).
 caging:} on the entire Hilbert space, \(U_G\) obeys a fourth-order polynomial
 identity in \(\mathcal I_x+\mathcal I_y\) that splits \(\HH\) into a
 separable second-order dispersive recurrence (\(2N-2\) states) and \(2N+2\)
-flat-band states, all but one (\(\ket u\otimes\ket d\)) compactly localized in
-destructive-interference plaquette traps.
+flat-band states. Their combined eigenspaces admit a basis of compact
+plaquette, wall, and corner traps together with the extended state
+\(\ket u\otimes\ket d\).
 \end{enumerate}
 
 \section{The apparent paradox: maximal ray splitting without mode mixing}
@@ -2979,8 +2980,8 @@ Equation~\eqref{eq:Gmultipole} reveals the local scattering mechanism:
 =\spanof\{\ket s,\ket d\}\), \(G\) preserves the isotropic pressure
 \(\ket s\) with eigenvalue \(+1\) and flips the quadrupole \(\ket d\) with
 eigenvalue \(-1\), which is equivalent to exchanging \(\ket{h_+}\leftrightarrow\ket{v_+}\).
-Horizontal and vertical motions therefore communicate \emph{exclusively}
-through the scalar monopole \(\ket s\).
+The relative sign between the isotropic state \(\ket s\) and the
+axis-contrast state \(\ket d\) exchanges the two wall-even channels.
 \item On the wall-odd vector subspace \(\spanof\{\ket{h_-},\ket{v_-}\}\),
 \(G\) acts as \(-\Id_2\): it reverses both dipole currents equally and
 introduces \emph{zero transverse rotation} between \(p_x\) and \(p_y\).
@@ -3510,8 +3511,9 @@ on the single corner site (\(\mathrm{IPR}=1\)). The \((N_x-1)(N_y-1)\) bulk
 plaquettes \(\ket{\Phi^+_{x,y}}\), the \(2N_x+2N_y-4\) wall half-plaquettes,
 and the \(4\) corner traps supply \(N+N_x+N_y+1\) cages subject to a single
 linear relation (their checkerboard-signed sum vanishes), spanning the exact
-dimension \(n(+1)=N+N_x+N_y\). All flat-band states except the extended
-uniform quadrupole \(\ket u\otimes\ket d\) are therefore compact.
+dimension \(n(+1)=N+N_x+N_y\). Choosing an independent subset of the cages and adjoining the extended
+uniform axis-contrast state \(\ket u\otimes\ket d\) gives a basis for both
+flat bands together.
 \end{itemize}
 Standing-wave flat-band eigenstates \(\ket{\psi_{mn}^{(\pm1)}}\) are simply
 delocalized Fourier superpositions of these elementary real-space cages,
@@ -3647,8 +3649,8 @@ benchmark (\(\simeq0.531\)) over \(0\le\theta\lesssim0.4\pi\).
 
 Before following \(C_G(\theta)\), we must settle a foundational physical
 question. At \(\theta=0\) the walk possesses three commuting conserved
-quantities: the Floquet evolution \(U\) itself (quasi-energy \(\varphi\),
-playing the role of total energy) and the two longitudinal charges
+operators: the Floquet step \(U\), with eigenphase \(\varphi\) and
+quasi-energy \(\varepsilon=-\varphi/T\) modulo \(2\pi/T\), and the two longitudinal charges
 \(\mathcal I_x\) and \(\mathcal I_y\). Does breaking one spatial charge
 inevitably destroy the other? And if only one spatial charge is broken,
 does quantum chaos already set in?
@@ -3865,18 +3867,16 @@ a harmless site-dependent phase (Appendix~\ref{app:gauge}). For
 \(C_G(\theta)\), no phase twist can repair the boundary mismatch because
 two genuinely orthogonal currents are mixed.
 \item \textbf{Melting of the real-space plaquette cages (Fig.~\ref{fig:sine_cosine_vs_cages}(b)):}
-More than half of Grover's eigenstates at \(\theta=0\) are not extended
-sine--cosine waves at all, but compactly localized \(2\times2\) plaquette,
-wall, and corner cages at \(\lambda=\pm1\)
+At \(\theta=0\), the two flat bands have total dimension \(2N+2\).
+A basis contains \(2N+1\) compact plaquette, wall, and corner traps and
+one extended uniform state
 (Section~\ref{sec:acousticsplaquettes}). In real space, a cage traps
 amplitude because Grover's \(-1/2\) back-reflection and \(+1/2\) turn
-amplitudes cancel outgoing rays to zero at every corner of the square. As
-soon as \(\theta>0\) rotates \(\ket{h_-}\leftrightarrow\ket{v_-}\), the
-horizontal and vertical legs acquire unequal phases; destructive
-interference outside the square is spoiled, radiative leaks open at all
-four corners of the plaquette, and the \(2N+2\) frozen states dissolve into
-propagating bulk states (visible immediately at \(\theta=\pi/32\) in
-Fig.~\ref{fig:collagegrover}, where the red spikes at \(\pm1\) vanish).
+amplitudes cancel outgoing rays to zero at every corner of the square. Mixing the wall-odd channels spoils this cancellation for a plaquette
+trap and couples it to neighboring sites. The two spatially uniform
+wall-even states \(\ket u\otimes\ket s\) and \(\ket u\otimes\ket d\)
+retain eigenvalues \(+1\) and \(-1\), respectively, for every \(\theta\).
+Figure~\ref{fig:collagegrover} illustrates the splitting at \(\theta=\pi/32\).
 \end{enumerate}
 
 \begin{figure}[htbp]
@@ -4072,7 +4072,7 @@ its two companion insets on the right:
   width=8.2cm, height=6.4cm,
   xmin=0, xmax=1.0, ymin=0, ymax=1.18,
   xlabel={Dipole-rotation angle \(\theta\)},
-  ylabel={Quasi-energy \(\varphi\) (window)},
+  ylabel={Eigenphase \(\varphi\) (window)},
   xtick={0.07,0.36,0.78},
   xticklabels={\(\theta=0\),\(\text{Small }\theta\),\(\text{Chaotic }\theta\)},
   ytick=\empty,
@@ -4211,9 +4211,9 @@ apart so neighboring gaps become comparable (\(r\sim0.53\)).}
 \end{figure}
 
 \begin{enumerate}
-\item \textbf{Linear fan-out of the \(2N+2\) flat-band cages (bottom left, red rays):}
-At \(\theta=0\), all \(N+N_x+N_y\) positive-band plaquette, wall, and corner
-states sit at the exact same phase \(\varphi=0\) (and \(N-N_x-N_y+2\) flat
+\item \textbf{Linear splitting within the \(2N+2\)-dimensional flat-band subspace (bottom left, red rays):}
+At \(\theta=0\), the plaquette, wall, and corner traps span an
+\(N+N_x+N_y\)-dimensional eigenspace at \(\varphi=0\) (and \(N-N_x-N_y+2\) flat
 states sit at \(\varphi=\pi\)). For a unitary perturbation the first-order
 shift is generically nonzero; here it vanishes on the nondegenerate
 dispersive levels because \(\mathcal P_x(\Id_{\mathrm{pos}}\otimes V)\mathcal P_x
