@@ -77,6 +77,37 @@ Espectro físico:
 - Para reconstruir el espectro del billar, reunir valores de filas/columnas (o sus componentes conexas) contando multiplicidades. Filas con el mismo bloque comparten su fase; C_h y C_v pueden tener fases distintas. Los valores adicionales se repiten entre componentes aunque cambien las longitudes.
 - «Integrabilidad» se usa por acuerdo con los asesores en el sentido de solubilidad espectral exacta. Esto no demuestra por sí solo estadística poissoniana universal. El análisis estadístico corresponde a los resultados que se aporten, incluyendo 4.3.
 
+## Plazos y etapa actual (2026-11-29)
+
+- Fecha límite: enero de 2027. Objetivo: avanzar todo lo posible antes de que termine 2026.
+- Etapa actual: corrección de la sección 4.3. Saúl quiere añadir el caso del billar triangular y el caso de Poisson.
+- Decidido: no aclarar en la tesis las convenciones del código (orden del producto tensorial, orden de la moneda), porque el código no forma parte del trabajo de tesis.
+- Pospuesto hasta nuevo aviso: el muestreo de las fases de `upu` (cap. 5) y dónde va la solución exacta de Grover en el rectángulo.
+- Sección 4.3, aprobado por Saúl: comparar el billar de Sinaí y el triangular (0 ≤ y ≤ x ≤ L; el Sinaí es ese mismo triángulo sin el cuarto de disco). En cada billar se promedian las estadísticas sobre un conjunto de monedas aleatorias COE(2) ⊕ COE(2), lo que da un P(s) y un SFF por billar. Las figuras `*_RotationsCoin` no se usarán para la comparación.
+- Estructura de la 4.3 propuesta por Saúl: (1) degeneraciones y por qué no es inmediato obtener Poisson; (2) por qué un Sinaí y un triángulo, y qué tratamiento numérico se aplicó; (3) figuras; (4) párrafo de discusión.
+
+### Estado de la 4.3 (2026-11-30): redacción completa en `main.tex` y compila sin errores
+
+Párrafos: pregunta → billares y figura de geometrías → método → figura de resultados (`fig:bloques-billares-coe`) → discusión → cierre. Conclusión: semejanza parcial con Poisson y ninguna de las firmas de caos consideradas; el triángulo y el Sinaí se comportan igual. Pendiente: que Carlos revise la figura nueva y el argumento del SFF (solo alcanza la referencia RMT para τ ≳ 0.3), y responder su `\cpnote` sobre el análisis con y sin unfolding.
+
+### Avance de la redacción de la 4.3 (2026-11-30, histórico)
+
+Dinámica acordada: Claude entrega el código LaTeX en el chat (bloques `text`) y Saúl lo incorpora a `main.tex`. Se trabaja párrafo por párrafo.
+
+- **Párrafo 1, aprobado e incorporado por Saúl.** Contenido: integrabilidad como solubilidad del espectro; degeneraciones (caminatas de igual longitud con el mismo bloque tienen espectros idénticos; las de distinta longitud comparten los eigenvalores adicionales y los de banda con el mismo cociente m/n); conjetura de Berry y Tabor (`\cite{berry1977level}`) para sistemas cuyo análogo clásico es integrable; "no es inmediato que se obtenga esa distribución, aun después de eliminar las degeneraciones"; cierre: se examina en qué medida los espaciamientos entre las eigenfases distintas se aproximan a la exponencial. Saúl quitó la oración sobre la correlación entre espectros; no volver a proponerla.
+- **Párrafo 2, borrador pendiente.** Indicaciones de Saúl: no decir "el mismo marco"; ser breve con la construcción de los billares; no mencionar integrabilidad ni caos clásicos. Último borrador: el Sinaí es el billar que se usa en el resto del trabajo y el triángulo se obtiene al omitir su corte circular; en el triángulo ninguna fila repite la longitud de otra, ni ninguna columna, así que no hay espectros idénticos; en el Sinaí, el corte hace que algunas filas tengan la misma longitud. Pie de figura breve: "Sitios accesibles de los billares triangular (izquierda) y de Sinaí (derecha)."
+  - Verificado con L = 60, R = 30 (figura de geometrías): el triángulo tiene 1891 sitios y ninguna longitud repetida; el Sinaí tiene 1514 sitios, ninguna columna repetida y 22 de las 61 filas repiten la longitud de otra.
+- **Párrafo de método, borrador pendiente.** Realizaciones de C_h y C_v muestreadas de forma independiente del COE(2); eigenfases obtenidas de `BlockDiagonalWalkSpectrum` (falta confirmar si usa las fórmulas analíticas o diagonaliza); tolerancia 10^-10 para agrupar eigenfases coincidentes y conservar un representante; unfolding con `UnfoldCircular` (ajuste de Fourier de 25 armónicos, espaciamiento medio uno); P(s) con los espaciamientos de todas las realizaciones; SFF por realización, promediado sobre el conjunto y suavizado con un promedio móvil en τ (τ en unidades del tiempo de Heisenberg).
+- **Código corregido (2026-11-30), lo tiene Saúl en su notebook.** Antes, las realizaciones compartían monedas (pares i, i+1) y el SFF se calculaba sobre los espaciamientos en lugar de las fases. Ahora hay 16 pares disjuntos de monedas COE(2), los mismos para los dos billares; cada realización guarda sus eigenfases distintas; P(s) se obtiene con `QWPs[..., ReturnData -> True]` y el SFF con `QWSFF[..., ReturnData -> True]`, que hacen el unfolding; K(τ) se promedia sobre las realizaciones y se suaviza con `TimeAveragedSFF` (ventana: 2 % de D); referencias Poisson, COE y CUE. El cálculo usa L = 200 (triángulo: R = 0).
+- **Datos que faltan para cerrar el párrafo 2 y el de método:** R del Sinaí en el cálculo, D promedio por billar, número de realizaciones definitivo y cómo obtiene las eigenfases `BlockDiagonalWalkSpectrum`.
+- **Después:** figura de resultados (sugerencia: 2×2, con el triángulo y el Sinaí lado a lado, P(s) desplegada arriba y SFF abajo; decidir si se mantiene P(s) sin unfolding) y párrafo de discusión (describir el déficit cerca de s = 0 y el SFF; no mencionar Farey).
+
+## Por chequear después (NO incluir en el texto de la tesis)
+
+- Posible explicación del déficit cerca de s = 0 en la 4.3. Las eigenfases de banda distintas de un bloque son imágenes monótonas de las fracciones reducidas m/n, mediante ±arccos(|a| cos πm/n). En el triángulo, las filas y las columnas tienen longitudes 1, …, L+1, así que cada bloque reproduce la sucesión de Farey, cuyos huecos normalizados no bajan de 3/π² ≈ 0.30 (Hall, 1970). La superposición de los dos bloques llena en parte los espaciamientos pequeños, pero no al nivel de Poisson. Comprobación preliminar con las fórmulas analíticas (L = 60, monedas SU(2) aleatorias, unfolding local con artefactos en los bordes de banda): fracción con s < 0.3 de 0.11 a 0.13, frente a 0.26 de Poisson. [estimado] Falta un unfolding correcto y el caso del Sinaí. Consultar con los asesores antes de usarlo.
+- Resultado del 2026-11-30 (L = 170, R = 85, 16 realizaciones COE(2) ⊕ COE(2)): P(0) ≈ 0.55 en ambos billares, cercano al valor de 1/2 que se esperaría al superponer dos sucesiones con hueco (Berry–Robnik con dos componentes iguales). [supuesto] No verificado.
+- Resultados de la 4.3 en la misma fecha: el SFF baja hasta ≈0.5 en τ ≈ 0.3 y luego sube hacia 1. En el triángulo queda cerca de la curva COE; en el Sinaí, ligeramente por debajo hasta τ ≈ 1.2. La descripción anterior ("fluctúa alrededor de 1", "semejanza parcial con Poisson") venía de un error en el código (el SFF se calculaba sobre los espaciamientos). Esto pone en duda el "ausencia de firmas caóticas" del título de la 4.2; se le señaló a Saúl.
+
 ## Estado comprobado del capítulo 4
 
 - La sección 4.2 contiene la versión condensada de la derivación, con referencias cruzadas y cierre sobre solubilidad espectral. La reconstrucción del espectro con multiplicidades se explica en palabras.
