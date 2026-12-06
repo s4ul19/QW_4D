@@ -86,9 +86,34 @@ Espectro físico:
 - Sección 4.3, aprobado por Saúl: comparar el billar de Sinaí y el triangular (0 ≤ y ≤ x ≤ L; el Sinaí es ese mismo triángulo sin el cuarto de disco). En cada billar se promedian las estadísticas sobre un conjunto de monedas aleatorias COE(2) ⊕ COE(2), lo que da un P(s) y un SFF por billar. Las figuras `*_RotationsCoin` no se usarán para la comparación.
 - Estructura de la 4.3 propuesta por Saúl: (1) degeneraciones y por qué no es inmediato obtener Poisson; (2) por qué un Sinaí y un triángulo, y qué tratamiento numérico se aplicó; (3) figuras; (4) párrafo de discusión.
 
+### Inicio del capítulo 5 (2026-12-02)
+
+- Etapa: Saúl empieza la redacción del capítulo 5. La 4.3 queda pendiente solo de la revisión de Carlos.
+- Esqueleto actual: 5.1 con dos párrafos y notas de JA; 5.2 (rectángulo y Sinaí) y 5.3 (IPR) todavía son indicaciones con figuras provisionales.
+- Notas pendientes de JA en 5.1: «separa» mal redactado; no es solo estadística espectral (también IPR); especificar que el Sinaí es el desimetrizado (un octavo); matriz de Grover explícita; notación más formal que `g`/`upu`; justificar por qué se eligieron esas dos monedas; «correlaciones de largo alcance» para el SFF; remitir al cap. 3 (hoy vacío) y dejarse una nota allí.
+- Notas de CP: 5.2 tiene demasiadas figuras para lo que dice (basta con dos conjuntos de densidades); 5.3 debe incluir eigenfunciones representativas (familias aleatorias y una zona ordenada en Grover de Sinaí).
+- Discrepancia detectada: 5.1 dice que las fases de `upu` se muestrean «de una distribución de Poisson», pero en el código (`RandomMatrix["p"]`) son cuatro fases independientes uniformes en [0, 2π). El tema del muestreo sigue pospuesto por Saúl; solo se le señaló.
+
+- Decisión de Saúl (2026-12-02): por ahora solo se trabaja la 5.1, atendiendo las notas de JA; las demás secciones se desarrollan conforme lleguen correcciones.
+- Motivación de las monedas, según Saúl: Grover es fija (no se muestrea de un ensamble), se ha estudiado en la literatura en varios contextos (en particular por la localización que induce) y da estadística próxima a Poisson en el rectángulo y próxima a COE en el Sinaí. `upu` parte de una moneda diagonal, caso particular de diagonal por bloques, y la conjugación por V ∈ CUE(4) la vuelve una moneda que acopla direcciones horizontales y verticales; ese cambio basta para que aparezca caos en el Sinaí.
+- Propuesta entregada en el chat (pendiente de que Saúl la incorpore): notación G (Grover) y Λ̃ = VΛV† (Λ diagonal); etiqueta `cap:caos-indicadores` para el cap. 3, con una `\snnote` de preliminares; cita de localización de Grover en 2D (Inui, Konishi y Segawa, PRA 69, 052323, 2004) pendiente de verificar antes de añadirla a `ref.bib`.
+
+- 5.1, acuerdos (2026-12-02): el billar se sigue llamando «un octavo del billar de Sinaí» (no «desimetrizado»), por consistencia con la 4.3. JA autorizó borrar sus `\janote` una vez atendidas, así que en esta ronda el texto corregido se entrega sin ellas.
+
 ### Estado de la 4.3 (2026-11-30): redacción completa en `main.tex` y compila sin errores
 
-Párrafos: pregunta → billares y figura de geometrías → método → figura de resultados (`fig:bloques-billares-coe`) → discusión → cierre. Conclusión: semejanza parcial con Poisson y ninguna de las firmas de caos consideradas; el triángulo y el Sinaí se comportan igual. Pendiente: que Carlos revise la figura nueva y el argumento del SFF (solo alcanza la referencia RMT para τ ≳ 0.3), y responder su `\cpnote` sobre el análisis con y sin unfolding.
+Párrafos: pregunta → billares y figura de geometrías → método → figura de resultados (`fig:bloques-billares-coe`) → discusión → cierre. La figura de resultados tiene tres paneles: P(s) sin unfolding (s en radianes, archivo `BlockDiagonal_Billards_Ps_NOunfold_COEs_Analytical.pdf`), P(s) desplegada y SFF. La discusión explica que, sin unfolding, la densidad no uniforme hace que P(s) parezca exponencial; con unfolding aparece un déficit de espaciamientos pequeños. Conclusión (anterior; ver «Correcciones de CP»): semejanza parcial con Poisson. Pendiente: que Carlos revise la figura nueva y el argumento del SFF (solo alcanza la referencia RMT para τ ≳ 0.3), y responder su `\cpnote` sobre el análisis con y sin unfolding.
+
+### Correcciones de CP a la 4.3 (recibidas por correo, 2026-12-06)
+
+- Figura `fig:bloques-billares-coe` (6 paneles): en los paneles sin unfolding, normalizar el área y la variable s (s dividido entre el espaciamiento medio). Quitar los bordes negros de las barras. No repetir «Triángulo» y «Sinaí» en cada fila. Poner la referencia de Poisson en todos los paneles. Mejorar la estadística y fijar el mismo número de bins en los cuatro paneles de P(s).
+- Caption: según CP, «desplegado» no es el término correcto.
+- Discusión: CP sí ve cierta repulsión de niveles, mientras que el texto dice que no hay. Lo quiere platicar.
+- CP propone ver el espectro de una sola línea (caminata 1D). Queda para platicarlo con calma.
+- Pendiente: los comentarios de Saúl sobre estas correcciones.
+- Hecho (2026-12-06), con permiso de Saúl para editar `TesisFigs.nb`: se rehízo la figura con 64 realizaciones COE(2) ⊕ COE(2) (SeedRandom[2026]), las mismas para las tres filas; L = 170, R = 85. D (eigenfases distintas) es igual en todas las realizaciones: 35 752 en el triángulo y 25 308 en el Sinaí. Sin unfolding, los espaciamientos se dividen entre 2π/D. Bins de 0.1 hasta s = 4, sin bordes, Poisson en todos los paneles y títulos solo en la fila superior. Subsubsección nueva «Figura 4.3 con correcciones de CP» en `TesisFigs.nb`; respaldo en `TesisFigs.before_fig43_CP.20261206.nb.bak`. Se sobrescribieron los tres PDF de `Imgs/` con los mismos nombres.
+- Resultado: P(s) con unfolding tiene P(0) ≈ 0.48 y un máximo cerca de s ≈ 0.6 (repulsión parcial, como dice CP). El SFF baja a ≈ 0.5 en τ ≈ 0.3; para τ > 0.4 el del triángulo sigue al COE y el del Sinaí queda entre COE y CUE. Antes, el notebook tenía nReal = 10, aunque el caption decía 16.
+- Texto actualizado (2026-12-06): Saúl incorporó el caption nuevo («con unfolding» en lugar de «desplegado»). Claude editó, a pedido de Saúl, la discusión, el método (64 realizaciones, sin «despliegan»), el cierre de la 4.3 y el párrafo 1 de la 5.1. Conclusión vigente: las eigenfases distintas tienen una estadística intermedia entre Poisson y RMT, con repulsión parcial (P(0) ≈ 0.5), pero sin las firmas de caos consideradas, porque P(0) ≠ 0 y el SFF no sigue a RMT a tiempos cortos. El triángulo y el Sinaí se comportan de forma cualitativamente igual. El título de la 4.2 («…y ausencia de firmas caóticas») no se tocó; está aprobado.
 
 ### Avance de la redacción de la 4.3 (2026-11-30, histórico)
 
