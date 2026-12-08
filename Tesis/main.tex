@@ -137,9 +137,9 @@ El operador $S$ es unitario porque permuta los estados de la base de posición y
 
 % *}}}
 \chapter{Caos cuántico e indicadores espectrales} % {{{*
-% *}}}
 \label{cap:caos-indicadores}
 \snnote{Incluir los preliminares que usa el capítulo 5: estadística de Poisson, ensambles circulares COE y CUE, densidad de eigenfases, \textit{unfolding}, $P(s)$, SFF e IPR.}
+% *}}}
 \chapter{Integrabilidad con monedas diagonales por bloques} % {{{*
 \section{Descomposición de la caminata bidimensional en caminatas unidimensionales} % {{{*
 
@@ -431,7 +431,6 @@ Las expresiones \eqref{eq:espectro-banda-tramo} y \eqref{eq:espectro-extremos-tr
 
 Estos resultados establecen la integrabilidad de la caminata con moneda diagonal por bloques, entendida como la solubilidad analítica de su espectro. Para cualquier geometría del billar con las condiciones de frontera consideradas, el problema se reduce a caminatas unidimensionales cuyos eigenvalores se conocen explícitamente. La geometría determina sus longitudes y multiplicidades, pero no introduce acoplamiento entre ellas.
 % *}}}
-% *}}}
 \section{Análisis espectral} % {{{*
 \cpnote{Aca haría una seccion dedicada al analisis espectral con y sin unfolding del sistema. Osea P(s) y las otras que vayamos a usar por ahi mas adelante.}
 
@@ -443,7 +442,8 @@ Se consideran un octavo del billar de Sinaí y el billar triangular que se obtie
 \begin{figure}[htbp] % {{{*
   \centering
   \includegraphics[width=0.9\textwidth]{SinaiAndTriangGeometry.pdf}
-  \caption{Sitios accesibles de los billares triangular (izquierda) y de Sinaí (derecha).}
+  \caption{Sitios accesibles de los billares triangular (izquierda) y de Sinaí (derecha).
+  \cpnote{porque estudias estas geometrías? No las vas a mencionar antes?}}
   \label{fig:geometrias-triangulo-sinai}
 \end{figure} % *}}}
 Se generan 64 realizaciones de la moneda, con bloques $C_{\mathrm{h}}$ y $C_{\mathrm{v}}$ muestreados de forma independiente del COE de $2\times2$, y se emplean las mismas en ambos billares. En cada realización, las eigenfases se obtienen a partir de las ecuaciones~\eqref{eq:espectro-banda-tramo} y~\eqref{eq:espectro-extremos-tramo}, se agrupan las que difieren en menos de $10^{-10}$ y se conserva un solo representante de cada grupo. A las eigenfases distintas se les aplica el procedimiento de \textit{unfolding}. La distribución $P(s)$ se construye con los espaciamientos de todas las realizaciones, y el SFF se promedia sobre el conjunto de realizaciones.
@@ -460,6 +460,7 @@ Se generan 64 realizaciones de la moneda, con bloques $C_{\mathrm{h}}$ y $C_{\ma
 En la figura~\ref{fig:bloques-billares-coe}, sin \textit{unfolding} y con los espaciamientos divididos entre su valor medio, la distribución $P(s)$ decrece desde $s=0$ y es próxima a la exponencial en ambos billares. Con \textit{unfolding}, la distribución $P(s)$ se aparta de la exponencial: disminuye para espaciamientos pequeños, con $P(0)\approx0.5$ y un máximo cerca de $s\approx0.6$. Se observa así una repulsión de niveles parcial, que no llega a anular $P(s)$ en $s=0$. El SFF desciende desde valores mayores que uno hasta un mínimo $K\approx0.5$ en $\tau\approx0.3$ y después crece hacia uno. Antes del mínimo permanece por encima de las referencias de matrices aleatorias, a diferencia de un sistema caótico, cuyo SFF sigue la referencia desde tiempos cortos. La estadística de las eigenfases distintas resulta así intermedia entre la de Poisson y la de las matrices aleatorias, y ambos billares presentan un comportamiento cualitativamente similar.
 
 Los resultados de esta sección muestran que la integrabilidad de la caminata con moneda diagonal por bloques se refleja en la estadística de su espectro, aunque no en una forma simple. Las degeneraciones originadas por las caminatas unidimensionales que comparten un bloque de la moneda impiden comparar directamente el espectro completo con las referencias de RMT, por lo que el análisis se restringe a las eigenfases distintas. Para estas, la estadística es intermedia entre la de Poisson y la de las matrices aleatorias: presenta una repulsión de niveles parcial, pero no reproduce las firmas de caos cuántico consideradas, pues $P(s)$ no se anula en $s=0$ y el SFF no sigue las referencias de matrices aleatorias a tiempos cortos. Este comportamiento es cualitativamente el mismo en el triángulo y en el billar de Sinaí, de modo que, con una moneda que no acopla las direcciones horizontales y verticales, la geometría del billar no basta para producir caos cuántico. En el capítulo siguiente se estudian monedas que sí acoplan ambas direcciones.
+% *}}}
 % *}}}
 \chapter{Huellas de caos cuántico en billares} % {{{*
 \snnote{Modficado.}\cpnote{quiza mejor Huellas?} 
@@ -667,8 +668,7 @@ Se presentan $P(s)$ y SFF para los dos billares y para monedas del ensamble COE 
 % *}}}
 % *}}}
 \chapter{Conclusiones} % {{{*
-
+% *}}}
 \bibliographystyle{unsrt}
 \bibliography{ref}
-% *}}}
 \end{document}
