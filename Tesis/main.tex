@@ -137,6 +137,8 @@ El operador $S$ es unitario porque permuta los estados de la base de posición y
 
 % *}}}
 \chapter{Caos cuántico e indicadores espectrales} % {{{*
+\label{cap:caos-indicadores}
+\snnote{Incluir los preliminares que usa el capítulo 5: estadística de Poisson, ensambles circulares COE y CUE, densidad de eigenfases, \textit{unfolding}, $P(s)$, SFF e IPR.}
 % *}}}
 \chapter{Integrabilidad con monedas diagonales por bloques} % {{{*
 \section{Descomposición de la caminata bidimensional en caminatas unidimensionales} % {{{*
@@ -253,14 +255,8 @@ Cada bloque representa la evolución sobre una fila o columna en su base corresp
 \end{equation}
 donde las sumas recorren las filas y columnas que contienen sitios del billar. En cada fila solo varía la coordenada $x$ y participan las direcciones $\mathrm{R}$ y $\mathrm{L}$; en cada columna solo varía $y$ y participan $\mathrm{U}$ y $\mathrm{D}$. Así, cada bloque describe una caminata unidimensional independiente. El problema espectral del billar queda reducido a obtener el espectro de estas caminatas.
 
-\snnote{He hecho el cambio del font para distinguir.}
-\cpnote{La $U$ denota tanto el operador de evolucion como la direccion arriba up. Lo mismo con la $v$, que denota tanto vertical como un par $(x,y)$. Quizá con un cambio de font o algo asi se arregla}
 % *}}}
 \section{Derivación del espectro 1D y ausencia de firmas caóticas} % {{{*
-
-\snnote{Párrafo añadido.}
-\cpnote{sugiero un parrafo conectando la seccion anterior con este, a pesar de la ultima frase de 
-la seccion anterior. quizá tambien explicando para que queremos esta seccion}
 
 En la sección anterior se mostró que, para una moneda diagonal por bloques, la caminata en el billar se descompone en caminatas unidimensionales independientes. Aquí se obtienen expresiones analíticas para los eigenvalores de una caminata unidimensional en función de su número de sitios y de su moneda. Estas expresiones permiten reconstruir el espectro del billar y explicar por qué algunos eigenvalores se repiten incluso entre caminatas de distinta longitud.
 
@@ -429,42 +425,68 @@ Las expresiones \eqref{eq:espectro-banda-tramo} y \eqref{eq:espectro-extremos-tr
 
 Estos resultados establecen la integrabilidad de la caminata con moneda diagonal por bloques, entendida como la solubilidad analítica de su espectro. Para cualquier geometría del billar con las condiciones de frontera consideradas, el problema se reduce a caminatas unidimensionales cuyos eigenvalores se conocen explícitamente. La geometría determina sus longitudes y multiplicidades, pero no introduce acoplamiento entre ellas.
 % *}}}
-% *}}}
 \section{Análisis espectral} % {{{*
-\cpnote{Aca haría una seccion dedicada al analisis espectral con y sin unfolding del sistema. Osea P(s) y las otras que vayamos a usar por ahi mas adelante.}
 
-El espectro de la caminata bidimensional con una moneda diagonal por bloques resulta de la superposición de los espectros de varias caminatas unidimensionales. Para examinar en qué medida los espaciamientos de las eigenfases distintas se aproximan a la estadística de Poisson, se considera una caminata en el billar de Sinaí con una moneda formada por dos matrices unitarias de $2\times2$ del ensamble circular ortogonal (COE).
+En la sección anterior se mostró que una caminata bidimensional con una moneda diagonal por bloques es integrable en el sentido de que su espectro puede obtenerse analíticamente. Esta solución también identifica las degeneraciones del espectro. Por un lado, las caminatas unidimensionales de igual longitud que comparten un bloque de la moneda tienen espectros idénticos. Por otro, las caminatas de distinta longitud que comparten ese bloque también tienen eigenvalores en común: los eigenvalores adicionales de la ecuación~\eqref{eq:espectro-extremos-tramo}, que no dependen de la longitud, y los eigenvalores de banda de la ecuación~\eqref{eq:espectro-banda-tramo} con el mismo cociente $m/n$. En sistemas cuyo análogo clásico es integrable, la conjetura de Berry y Tabor predice que, de forma genérica, los espaciamientos entre niveles vecinos siguen la distribución exponencial de la estadística de Poisson~\cite{berry1977level}. En la caminata con moneda diagonal por bloques no es inmediato que se obtenga esa distribución, aun después de eliminar las degeneraciones. En esta sección se examina si la integrabilidad de la caminata, entendida como la solubilidad analítica de su espectro, se refleja en la estadística de sus eigenfases distintas.
 
-Se escoge el billar de Sinaí porque la variedad de longitudes de sus filas y columnas reduce la repetición de espectros completos de las caminatas unidimensionales. Aun cuando sus longitudes difieren, las caminatas que comparten un mismo bloque de la moneda aportan los mismos dos eigenvalores adicionales, dados por la ecuación~\eqref{eq:espectro-extremos-tramo}. Para el análisis se conserva una sola copia de cada eigenfase coincidente antes de calcular la distribución de espaciamientos $P(s)$ y el factor de forma espectral (SFF). La distribución $P(s)$ se calcula con y sin \textit{unfolding}, y el SFF se calcula a partir de las eigenfases desplegadas y se promedia en el tiempo.
+
+Para reducir las degeneraciones\janote{Cómo estás seguro que aparecen degeneraciones si se consideran las geometrías completas?} en el espectro se consideran un octavo del billar de Sinaí y el billar triangular que se obtiene al omitir su corte circular, mostrados en la figura~\ref{fig:geometrias-triangulo-sinai}. El triángulo evita las degeneraciones debidas a caminatas unidimensionales de igual longitud: sus filas tienen longitudes distintas entre sí, y lo mismo ocurre con las columnas, de modo que ningún par de caminatas unidimensionales que comparten un bloque de la moneda tiene espectros idénticos. En el billar de Sinaí, el corte circular hace que algunas filas tengan la misma longitud.
+\begin{figure}[htbp] % {{{*
+  \centering
+  \includegraphics[width=0.9\textwidth]{SinaiAndTriangGeometry.pdf}
+  \caption{Sitios accesibles de los billares triangular (izquierda) y \janote{$1/8$ del billar} de Sinaí (derecha). En el triángulo, ninguna fila (ni columna) comparten la misma longitud con otra, así que no hay caminatas unidimensionales con el mismo espectro. En el billar de Sinaí\janote{también el octavo}, el corte circular hace que varias filas tengan la misma longitud.}
+  \label{fig:geometrias-triangulo-sinai}
+\end{figure} % *}}}
+
+Se generan 64 realizaciones de la moneda, con bloques $C_{\mathrm{h}}$ y $C_{\mathrm{v}}$ muestreados de forma independiente del COE de $2\times2$, y se emplean las mismas en ambos billares. En cada realización, las eigenfases se obtienen a partir de las ecuaciones~\eqref{eq:espectro-banda-tramo} y~\eqref{eq:espectro-extremos-tramo}, se agrupan las que difieren en menos de $10^{-10}$ y se conserva un solo representante de cada grupo\janote{Esto es un problema que creo que discutimos hace tiempo. El criterio de tomar un representante de las degeneraciones me parece arbitrario y no se justifica físicamente aquí.}. A las eigenfases distintas se les aplica el procedimiento de \textit{unfolding}. La distribución $P(s)$ se construye con los espaciamientos de todas las realizaciones, y el SFF se promedia sobre el conjunto de realizaciones.
 
 \begin{figure}[H] % {{{*
   \centering
-  \includegraphics[width=\textwidth]{BlockDiagonal_Sinai_Ps_COEs_Analytical.pdf}\par\smallskip
-  \includegraphics[width=0.86\textwidth]{BlockDiagonal_Sinai_SFF_COEs_Analytical.pdf}
-  \caption{Estadística espectral de las eigenfases distintas de la caminata en el billar de Sinaí con una moneda diagonal por bloques formada por dos matrices del COE. Arriba se muestra $P(s)$ sin \textit{unfolding} (izquierda) y con \textit{unfolding} (derecha). La línea roja discontinua indica la referencia de Poisson. Abajo se muestra el SFF promediado en el tiempo del espectro desplegado, junto con las referencias COE y CUE.}
-  \label{fig:bloques-sinai-coe}
+  \includegraphics[width=\textwidth]{BlockDiagonal_Billards_Ps_NOunfold_COEs_Analytical.pdf}\par\medskip
+  \includegraphics[width=\textwidth]{BlockDiagonal_Billards_Ps_COEs_Analytical.pdf}\par\medskip
+  \includegraphics[width=\textwidth]{BlockDiagonal_Billards_SFF_COEs_Analytical.pdf}
+   \caption{Estadística espectral de las eigenfases distintas de la caminata con moneda diagonal por bloques en los billares triangular (izquierda) y de Sinaí (derecha), con $L=170$ y radio del corte circular $R=85$, promediada sobre 64 realizaciones de la moneda con bloques del COE de $2\times2$. Arriba: distribución de espaciamientos $P(s)$ sin \textit{unfolding}. Centro: $P(s)$ con \textit{unfolding}. Abajo: SFF promediado sobre las realizaciones.}
+  \label{fig:bloques-billares-coe}
 \end{figure} % *}}}
 
-En la figura~\ref{fig:bloques-sinai-coe}, la distribución $P(s)$ del espectro desplegado sigue aproximadamente la caída exponencial de la referencia de Poisson para espaciamientos intermedios y presenta un déficit cerca de $s=0$. El SFF promediado cae rápidamente a tiempos cortos y luego fluctúa alrededor de la unidad. Las eigenfases distintas muestran una semejanza parcial con la estadística de Poisson. 
+En la figura~\ref{fig:bloques-billares-coe}, sin \textit{unfolding}\janote{*sin* unfolding? Esto parece un error} y con los espaciamientos divididos entre su valor medio, la distribución $P(s)$ decrece desde $s=0$ y es próxima a la exponencial en ambos billares. Con \textit{unfolding}\janote{cuál es cuál? Creo que me estoy confundiendo porque no estás diciendo qué paneles de la figura estás discutiendo, a o b o el que sea}, la distribución $P(s)$ se aparta de la exponencial: disminuye para espaciamientos pequeños, con $P(0)\approx0.5$ y un máximo cerca de $s\approx0.6$. Se observa así una repulsión de niveles parcial, que no llega a anular $P(s)$ en $s=0$. El SFF desciende desde valores mayores que uno hasta un mínimo $K\approx0.5$ en $\tau\approx0.3$ y después crece hacia uno. Antes del mínimo permanece por encima de las referencias de matrices aleatorias, a diferencia de un sistema caótico, cuyo SFF sigue la referencia desde tiempos cortos. La estadística de las eigenfases distintas resulta así intermedia entre la de Poisson y la de las matrices aleatorias, y ambos billares presentan un comportamiento cualitativamente similar.
+
+Los resultados de esta sección muestran que la integrabilidad de la caminata con moneda diagonal por bloques se refleja en la estadística de su espectro\janote{Tiendo a discrepar... La $P(s)$ no muestra repulsión, pero el SFF tiene bastante rampa}, aunque no en una forma simple. Las degeneraciones originadas por las caminatas unidimensionales que comparten un bloque de la moneda impiden comparar directamente el espectro completo con las referencias de RMT, por lo que el análisis se restringe a las eigenfases distintas. Para estas, la estadística es intermedia entre la de Poisson y la de las matrices aleatorias: presenta una repulsión de niveles parcial, pero no reproduce las firmas de caos cuántico consideradas, pues $P(s)$ no se anula en $s=0$ y el SFF no sigue las referencias de matrices aleatorias a tiempos cortos\janote{pero sí la rampa todavía antes del tiempo de Heisenberg... O sea, aquí lo que se ve es que el tiempo de Thouless es grande}. Este comportamiento es cualitativamente el mismo en el triángulo y en el billar de Sinaí, de modo que, con una moneda que no acopla las direcciones horizontales y verticales, la geometría del billar no basta para producir caos cuántico. En el capítulo siguiente se estudian monedas que sí acoplan ambas direcciones.
+% *}}}
 % *}}}
 \chapter{Huellas de caos cuántico en billares} % {{{*
 \snnote{Modficado.}\cpnote{quiza mejor Huellas?} 
 \section{Configuraciones y monedas seleccionadas} % {{{*
 
 %Se inicia comentando que la dinámica de la caminata es sensible a la elección del operador moneda. En este trabajo se consideran dos monedas: la de Grover %(\texttt{g}) y una matriz diagonal rotada metidante una matriz unitaria del CUE (\texttt{upu}).
-En el capítulo anterior se mostró que una moneda diagonal por bloques separa la caminata en multiples caminatas unidimensionales independientes\janote{La redacción de este enunciado no me parece buena. La moneda no ``separa'' a la DTQW. La DTQW se separa en DTQWs 1D porque la moneda es diagonal por bloques. Arreglá la redacción}. En este capítulo se estudia cómo cambia la estadística espectral\janote{Creo que no sólo vas a presentar la estadística espectral, no? Vas a incluir también cosas del IPR y no sé si algo más. Si es así, arreglá el enunciado} al emplear monedas que acoplan las direcciones horizontales y verticales. Para ello, se consideran dos monedas y se estudia cada una en el billar rectangular y en el de Sinaí\janote{específicamente, es le versión desimetrizada espacialmente del Sinaí. Especificá}, con el motivo de poder comparar el efecto de cambiar la moneda en un mismo billar y el de cambiar la geometría para una misma moneda.
 
-La primera moneda es la de Grover, denotada por \texttt{g}. En la base de direcciones, sus elementos diagonales son $-1/2$ y los demás son $1/2$'\janote{Vas a poner la ecuación matricial en un capítulo anterior? Si no, poné aquí la ecuación matricial}. La segunda moneda, denotada por \texttt{upu}\janote{No es estilístico esta notación de g y upu. Sugiero pensar en una forma más formal, como un símbolo matemático para grover y otra para la otra moneda}, se construye mediante la conjugación de una matriz diagonal unitaria $D$ por una matriz unitaria $V$ del ensamble circular unitario (CUE), de modo que
+En el capítulo anterior se mostró que, cuando la moneda es diagonal por bloques, la caminata se descompone en caminatas unidimensionales independientes. Con esa moneda, la estadística de las eigenfases distintas es intermedia entre la de Poisson y la de las matrices aleatorias: presenta una repulsión de niveles parcial, pero no reproduce las firmas de caos cuántico. En este capítulo se estudia cómo cambian la estadística espectral y la localización de los eigenestados al emplear monedas que acoplan las direcciones horizontales y verticales. Para ello, se consideran dos monedas y se estudia cada una en el billar rectangular y en el octavo del billar de Sinaí, con el motivo de poder comparar el efecto de cambiar la moneda en un mismo billar y el de cambiar la geometría para una misma moneda.
+
+La primera moneda es la de Grover, que en la base de direcciones $\{\mathrm{R},\mathrm{L},\mathrm{U},\mathrm{D}\}$ se escribe
 \begin{equation}
-  C_{\mathrm{upu}} = V D V^\dagger,
+  G = \frac{1}{2}
+  \begin{pmatrix}
+    -1 & 1 & 1 & 1\\
+    1 & -1 & 1 & 1\\
+    1 & 1 & -1 & 1\\
+    1 & 1 & 1 & -1
+  \end{pmatrix}.
+  \label{eq:moneda-grover}
+\end{equation}
+Esta moneda no se muestrea de ningún ensamble aleatorio y ha sido estudiada en la literatura en diversos contextos~\cite{Inui_2004,shenvi2003quantum,portugal2018quantum}, en particular por la localización que induce en las caminatas. Se eligió porque la caminata presenta una estadística espectral próxima a la de Poisson en el rectángulo y próxima a la del COE en el octavo del billar de Sinaí.
+
+La segunda moneda se construye al conjugar una moneda diagonal con una matriz unitaria $V$ muestreada del ensamble circular unitario (CUE) de $4\times4$,
+\begin{equation}
+  \tilde{\Lambda} = V \Lambda V^\dagger,
   \qquad
-  D = \operatorname{diag}\!\left(
+  \Lambda = \operatorname{diag}\!\left(
     e^{i\phi_1}, e^{i\phi_2}, e^{i\phi_3}, e^{i\phi_4}
   \right),
+  \label{eq:moneda-diagonal-conjugada}
 \end{equation}
-donde las fases $\phi_j$ se muestrean de una distribución de Poisson. \janote{Agregá una discusión de cómo son de diferentes ambas monedas. Parece arbitraria la elección de estas monedas. Contale al lector porqué las escogiste}
+donde las fases $\phi_j$ son independientes y están distribuidas uniformemente en $[0,2\pi]$. La moneda $\Lambda$ es un caso particular de moneda diagonal por bloques y $\tilde{\Lambda}$ conserva sus eigenvalores, pero para una matriz $V$ genérica, acopla las direcciones horizontales y verticales. Se eligió esta moneda porque la caminata en el rectángulo presenta repulsión de niveles y una estadística próxima a la del COE, y en el octavo del billar de Sinaí una estadística próxima a la del CUE, distinta de la obtenida con la moneda de Grover. Ambas monedas difieren en varios aspectos: $G$ es real, no es aleatoria y tiene eigenvalores $1$ y $-1$, este último con multiplicidad tres, mientras que $\tilde{\Lambda}$ es aleatoria, en general compleja, y sus eigenvalores son distintos.
 
-Para cada configuración se calcula la densidad de eigenfases, la distribución de espaciamientos entre eigenfases consecutivas $P(s)$ y el factor de forma espectral (SFF). La densidad muestra cómo se distribuyen las eigenfases, mientras que $P(s)$ y el SFF permiten examinar la repulsión entre niveles vecinos y las correlaciones espectrales\janote{de largo alcance, agregar}, respectivamente. En la sección siguiente se comparan estos indicadores con las referencias de Poisson, COE y CUE\janote{agregá ``discutidas en la sección tal'' y anda a poner una nota para recordarte en el capítulo de marco teórico de poner los preliminares necesarios}.
+Para cada configuración se calculan la densidad de eigenfases, la distribución de espaciamientos entre eigenfases consecutivas $P(s)$ y el factor de forma espectral (SFF). La densidad muestra cómo se distribuyen las eigenfases, mientras que $P(s)$ y el SFF permiten examinar la repulsión entre niveles vecinos y las correlaciones espectrales de largo alcance, respectivamente. Además, se calcula el IPR de los eigenestados para examinar su localización espacial. En la sección siguiente se comparan estos indicadores con las referencias de Poisson, COE y CUE, discutidas en el capítulo~\ref{cap:caos-indicadores}.
 
 % *}}}
 \section{Estadística espectral en los dos billares} % {{{*
@@ -638,8 +660,7 @@ Se presentan $P(s)$ y SFF para los dos billares y para monedas del ensamble COE 
 % *}}}
 % *}}}
 \chapter{Conclusiones} % {{{*
-
+% *}}}
 \bibliographystyle{unsrt}
 \bibliography{ref}
-% *}}}
 \end{document}
