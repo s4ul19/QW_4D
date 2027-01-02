@@ -460,9 +460,9 @@ Los resultados de esta sección muestran que la solubilidad analítica de la cam
 %Se inicia comentando que la dinámica de la caminata es sensible a la elección del operador moneda. En este trabajo se consideran dos monedas: la de Grover %(\texttt{g}) y una matriz diagonal rotada metidante una matriz unitaria del CUE (\texttt{upu}).
 
 En el capítulo anterior se mostró que, cuando la moneda es diagonal por bloques, la caminata se descompone en caminatas unidimensionales independientes cuyo espectro se obtiene analíticamente, de modo que el problema es integrable.
-\snnote{He agregado ese detalle.}\cpnote{lo importante es que el problema se vuelve integrable}.
+\snnote{He agregado ese detalle.}\cpnote{lo importante es que el problema se vuelve integrable}
 Aun así, la estadística de las eigenfases distintas es intermedia entre la de Poisson y la de las matrices aleatorias: presenta una repulsión de niveles parcial, sin reproducir las firmas de caos cuántico. En este capítulo se estudia cómo cambia la dinámica de la caminata al emplear monedas que acoplan las direcciones horizontales y verticales. 
-Con este acoplamiento, la descomposición anterior deja de ser válida y, de manera genérica, se rompe la integrabilidad.\snnote{Añadido.}\cpnote{y por ende se rompe la integrabilidad, de manera genérica}.
+Con este acoplamiento, la descomposición anterior deja de ser válida y, de manera genérica, se rompe la integrabilidad.\snnote{Añadido.}\cpnote{y por ende se rompe la integrabilidad, de manera genérica}
 Para ello, se exploraron varias monedas, tanto fijas como muestreadas de ensambles aleatorios, y se seleccionaron dos: la moneda de Grover y una moneda diagonal conjugada con una matriz unitaria aleatoria. Estas representan los dos comportamientos más frecuentes entre las monedas estudiadas. Con la primera, la repulsión de niveles aparece en el octavo del billar de Sinaí, pero no en el rectángulo; con la segunda, aparece en ambos billares. Cada moneda se estudia en las dos geometrías, lo que permite comparar el efecto de cambiar la moneda en un mismo billar y el de cambiar el billar para una misma moneda.
 \snnote{He ordenado las ideas y la coherencia.}\cpnote{Esta rara la construccion de esta frase. Dices que vas a seleccionar monedas pones dos puntos y hablas de una geometría. Reconstruye la manera de presentar los casos}
 \cpnote{Muy bien. Esta chida la intro}
@@ -478,7 +478,7 @@ La primera moneda es la de Grover, que en la base de direcciones $\{\mathrm{R},\
   \end{pmatrix}.
   \label{eq:moneda-grover}
 \end{equation}
-Esta moneda no se muestrea de ningún ensamble aleatorio y ha sido estudiada en la literatura en diversos contextos~\cite{Inui_2004,shenvi2003quantum,portugal2018quantum}, en particular por la localización que induce en las caminatas. Se eligió porque la caminata presenta una estadística espectral próxima a la de Poisson en el rectángulo y próxima a la del COE en el octavo del billar de Sinaí. A diferencia de algunas de las otras monedas estudiadas, con las que se observa repulsión de niveles en el rectángulo, con la de Grover la repulsión aparece solo al cambiar la geometría del billar.
+Esta moneda no se muestrea de ningún ensamble aleatorio y ha sido estudiada en la literatura en diversos contextos~\cite{Inui_2004,shenvi2003quantum,portugal2018quantum}, en particular por la localización que induce en las caminatas. Se eligió porque la caminata presenta una estadística espectral próxima a la de Poisson en el rectángulo y próxima a la del COE en el octavo del billar de Sinaí.
 
 La segunda moneda se construye al conjugar una moneda diagonal con una matriz unitaria $V$ muestreada del ensamble circular unitario (CUE) de $4\times4$,
 \begin{equation}
@@ -491,7 +491,7 @@ La segunda moneda se construye al conjugar una moneda diagonal con una matriz un
 \end{equation}
 donde las fases $\phi_j$ son independientes y están distribuidas uniformemente en $[0,2\pi]$. La moneda $\Lambda$ es un caso particular de las monedas diagonales por bloques estudiadas en el capítulo anterior\cpnote{falso}, donde al conjugarla con una matriz $V$ genérica, se conservan sus eigenvalores, pero se acoplan las direcciones horizontales y verticales, la monedad deja de ser diagonal por bloques. Se eligió esta moneda porque permite estudiar el efecto del acoplamiento sin modificar los eigenvalores de la moneda. Con ella, la caminata presenta en el rectángulo una estadística cercana a la del COE, y en el octavo del billar de Sinaí una próxima a la del CUE. Ambas monedas difieren en varios aspectos: $G$ es real, no es aleatoria y tiene eigenvalores $1$ y $-1$, este último con multiplicidad tres, mientras que $\tilde{\Lambda}$ es aleatoria, en general compleja, y sus eigenvalores son distintos.
 
-Para cada configuración se calculan la densidad de eigenfases, la distribución de espaciamientos entre eigenfases consecutivas $P(s)$ y el factor de forma espectral (SFF). La densidad muestra cómo se distribuyen las eigenfases, mientras que $P(s)$ y el SFF permiten examinar la repulsión entre niveles vecinos y las correlaciones espectrales de largo alcance, respectivamente. Además, se calcula el IPR de los eigenestados para examinar su localización espacial. En la sección siguiente se comparan estos indicadores con las referencias de Poisson, COE y CUE, discutidas en el capítulo~\ref{cap:caos-indicadores}.
+Para cada configuración se calculan la densidad de eigenfases, la distribución de espaciamientos entre eigenfases consecutivas $P(s)$ y el factor de forma espectral (SFF). La densidad muestra cómo se distribuyen las eigenfases, mientras que $P(s)$ y el SFF permiten examinar la repulsión entre niveles vecinos y las correlaciones espectrales de largo alcance, respectivamente. Además, se calcula la razón de participación inversa (IPR) de los eigenestados para examinar su localización espacial. En la sección siguiente se comparan estos indicadores con las referencias de Poisson, COE y CUE, discutidas en el capítulo~\ref{cap:caos-indicadores}.
 
 % *}}}
 \section{Estadística espectral en los dos billares} % {{{*
@@ -501,7 +501,7 @@ Para cada configuración se calculan la densidad de eigenfases, la distribución
 
 La estadística espectral de la caminata depende tanto de la moneda como de la geometría del billar. En el rectángulo, la repulsión de niveles aparece con la moneda $\tilde{\Lambda}$, pero no con la de Grover. En el octavo del billar de Sinaí aparece con ambas, aunque las estadísticas se aproximan a referencias distintas: la del COE con la moneda de Grover y la del CUE con $\tilde{\Lambda}$. Antes de examinar estas diferencias, se presenta la densidad de eigenfases, en la que se identifican las degeneraciones en $0$ y $\pi$ que aparecen con la moneda de Grover y que se excluyen del análisis posterior. Después se comparan la distribución de espaciamientos $P(s)$ y el SFF de cada moneda en los dos billares.
 
-Los cálculos se realizaron en un rectángulo de $60\times38$ sitios y en un octavo del billar de Sinaí de $2259$ sitios, con $L=90$ y $R=69$. Los espacios de Hilbert correspondientes tienen dimensiones similares, $9120$ y $9036$, asegurando que las diferencias entre ambos billares no sean a causa del tamaño del sistema. Con la moneda de Grover, al excluir las eigenfases degeneradas quedan $4554$ en el rectángulo y $4516$ en el billar de Sinaí. Con la moneda $\tilde{\Lambda}$ se usan todas las eigenfases de cada una de las $16$ realizaciones consideradas. En todos los casos, $P(s)$ y el SFF se calculan después de aplicar \textit{unfolding} al espectro.
+Los cálculos se realizaron en un rectángulo de $60\times38$ sitios y en un octavo del billar de Sinaí de $2259$ sitios, con $L=90$ y $R=69$. Los espacios de Hilbert correspondientes tienen dimensiones similares, $9120$ y $9036$, de modo que las diferencias entre ambos billares no se deben al tamaño del sistema. Con la moneda de Grover, al excluir las eigenfases degeneradas quedan $4554$ en el rectángulo y $4516$ en el billar de Sinaí. Con la moneda $\tilde{\Lambda}$ se usan todas las eigenfases de cada una de las $16$ realizaciones consideradas. En todos los casos, $P(s)$ y el SFF se calculan después de aplicar \textit{unfolding} al espectro.
 
 \subsection{Densidad de eigenfases} % {{{*
 
@@ -519,7 +519,7 @@ La figura~\ref{fig:dos-monedas} muestra la densidad de eigenfases en el octavo d
 % *}}}
 \subsection{Espaciamientos y factor de forma espectral} % {{{*
 
-La figura~\ref{fig:ps-monedas-billares} muestra la distribución de espaciamientos $P(s)$ para cada moneda y cada billar. Con la moneda de Grover, el cambio de geometría modifica por completo la distribución: en el rectángulo decrece desde $s=0$ y es próxima a la de Poisson, mientras que en el octavo del billar de Sinaí la $P(s)$ sigue de cerca la distribución del COE. Con la moneda $\tilde{\Lambda}$, la repulsión de niveles está presente en ambos billares, aunque en distinta medida. En el rectángulo es parcial: $P(s)$ disminuye para espaciamientos pequeños sin anularse en $s=0$, su máximo se encuentra en un valor de $s$ menor que el del COE y su cola decae más lentamente. En el octavo del billar de Sinaí, la repulsión es más marcada y $P(s)$ se aproxima a la distribución del CUE.
+La figura~\ref{fig:ps-monedas-billares} muestra la distribución de espaciamientos $P(s)$ para cada moneda y cada billar. Con la moneda de Grover, el cambio de geometría modifica por completo la distribución: en el rectángulo decrece desde $s=0$ y es próxima a la de Poisson, mientras que en el octavo del billar de Sinaí $P(s)$ sigue de cerca la distribución del COE. Con la moneda $\tilde{\Lambda}$, la repulsión de niveles está presente en ambos billares, aunque en distinta medida. En el rectángulo es parcial: $P(s)$ disminuye para espaciamientos pequeños sin anularse en $s=0$, su máximo se encuentra en un valor de $s$ menor que el del COE y su cola decae más lentamente. En el octavo del billar de Sinaí, la repulsión es más marcada y $P(s)$ se aproxima a la distribución del CUE.
 
 \begin{figure}[H] % {{{*
   \centering
@@ -529,7 +529,7 @@ La figura~\ref{fig:ps-monedas-billares} muestra la distribución de espaciamient
   \includegraphics[width=0.49\textwidth]{Ps_Grover_Sinai.pdf}\par\medskip
   \includegraphics[width=0.49\textwidth]{Ps_upu_Rect.pdf}\hfill
   \includegraphics[width=0.49\textwidth]{Ps_upu_Sinai.pdf}
-  \caption{Distribución de espaciamientos $P(s)$ con unfolding en el rectángulo (izquierda) y en el octavo del billar de Sinaí (derecha). Fila superior: moneda de Grover, sin las eigenfases degeneradas; fila inferior: moneda $\tilde{\Lambda}$, con los espaciamientos de varias realizaciones.}
+  \caption{Distribución de espaciamientos $P(s)$ con \textit{unfolding} en el rectángulo (izquierda) y en el octavo del billar de Sinaí (derecha). Fila superior: moneda de Grover, sin las eigenfases degeneradas; fila inferior: moneda $\tilde{\Lambda}$, con los espaciamientos de varias realizaciones.}
   \label{fig:ps-monedas-billares}
 \end{figure} % *}}}
 
@@ -543,7 +543,7 @@ El SFF, mostrado en la figura~\ref{fig:sff-monedas-billares}, es consistente con
   \includegraphics[width=0.49\textwidth]{SFF_Grover_Sinai.pdf}\par\medskip
   \includegraphics[width=0.49\textwidth]{SFF_upu_Rect.pdf}\hfill
   \includegraphics[width=0.49\textwidth]{SFF_upu_Sinai.pdf}
-  \caption{Factor de forma espectral $K(\tau)$ con unfolding para los mismos casos de la figura~\ref{fig:ps-monedas-billares}. Fila superior: moneda de Grover; fila inferior: moneda $\tilde{\Lambda}$, promediado sobre varias realizaciones.}
+  \caption{Factor de forma espectral $K(\tau)$ con \textit{unfolding} para los mismos casos de la figura~\ref{fig:ps-monedas-billares}. Fila superior: moneda de Grover; fila inferior: moneda $\tilde{\Lambda}$, promediado sobre varias realizaciones.}
   \label{fig:sff-monedas-billares}
 \end{figure} % *}}}
 
